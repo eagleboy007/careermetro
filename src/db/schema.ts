@@ -362,9 +362,20 @@ export const resumes = pgTable(
     fileDeleteAfter: timestamp("file_delete_after", { withTimezone: true }),
     /** "builder" for a resume made from answers at /builder (FR-36): no file, no storage key, its draft in resume_drafts. */
     source: text("source", { enum: ["upload", "builder"] }).notNull().default("upload"),
+    /**
+     * C26 "Not quite right?" on Where you stand: one step down (-1) or up (1), saved once per resume, with its time.
+     * The shown level is the level worked out from the latest profile plus this step, kept within L1 to L8.
+     */
+    levelStep: smallint("level_step"),
+    levelSteppedAt: timestamp("level_stepped_at", { withTimezone: true }),
+    /** C26: the title the person picked or typed on Where you stand. A label only: never read by the matcher or the level code. */
+    titleLabel: text("title_label"),
   },
   (t) => [
     check("resumes_source", sql`${t.source} in ('upload', 'builder')`),
+    check("resumes_level_step", sql`${t.levelStep} is null or ${t.levelStep} in (-1, 1)`),
+    check("resumes_level_stepped_at", sql`(${t.levelStep} is null) = (${t.levelSteppedAt} is null)`),
+    check("resumes_title_label_length", sql`${t.titleLabel} is null or char_length(${t.titleLabel}) between 1 and 80`),
     index("resumes_anonymous_session").on(t.anonymousSessionId),
     index("resumes_client_hash").on(t.clientHash, t.createdAt),
     index("resumes_user").on(t.userId),

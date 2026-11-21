@@ -633,6 +633,10 @@ export const PROFILE_EDUCATION_MAX = 20;
 export const PROFILE_CERTIFICATIONS_MAX = 30;
 /** C26 level facts: the short labels "this kind of work" and "reports to". Quotes use PROFILE_HIGHLIGHT_MAX. */
 export const LEVEL_FACT_TEXT_MAX = 60;
+/** C26: the title picked or typed on Where you stand, a label only (resumes.title_label CHECK). */
+export const TITLE_LABEL_MAX = 80;
+/** C26 career levels L1 to L8 (docs/plans/signup-levels-plan.md). Here so a screen can draw the ladder without Zod. */
+export const LEVELS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"] as const;
 
 /** Caps from the plan, section 4. */
 export const BUILDER_ROWS_MAX = 20;

@@ -94,8 +94,8 @@ describe.skipIf(!db)("Timetable rows (database)", () => {
     for (const r of t.rsvps) expect(eventRsvpExport.safeParse(r).error).toBeUndefined();
 
     const data = await exportAccountData(me, d());
-    expect(EXPORT_VERSION).toBe(40);
-    expect(data!.exportVersion).toBe(40);
+    expect(EXPORT_VERSION).toBe(41);
+    expect(data!.exportVersion).toBe(41);
     expect(data!.timetable).toEqual(t);
     expect((await exportTimetable(other, d())).rsvps).toHaveLength(1);
   });
