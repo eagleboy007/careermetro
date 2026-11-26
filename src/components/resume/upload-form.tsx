@@ -7,7 +7,6 @@ import { useEffect, useRef, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { readApiReply } from "@/lib/api-reply";
 import { PARSE_GAVE_UP, PARSE_GIVE_UP_FILE_MS, PARSE_GIVE_UP_MS, PARSE_STEPS, SLOW_PARSE_MS, currentParseStep, parseWaitNote } from "@/lib/resume/parse-steps";
-import { TARGET_ROLE_CHIPS, saveTargetRole } from "@/lib/target-role";
 
 type Mode = "file" | "text";
 /** `signedIn` comes with a refusal from /api/resume: /builder needs an account, so a signed-out visitor is sent to the roles instead. */
@@ -20,26 +19,20 @@ const BUDGET_SPENT = "busy";
 
 const MAX_MB = 4;
 const field = "rounded-sm border border-line-strong bg-surface px-3 py-2.5 text-ink";
-const CHIP =
-  "inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-3.5 text-[0.84rem] font-[550] text-ink hover:border-ink aria-pressed:border-ink aria-pressed:bg-ink aria-pressed:text-bg";
-/** "More roles": no chip role; the role step after the parse shows them all. */
-const MORE = "more";
 
 /** Upload a resume or paste it (FR-4). Consent is required before anything is sent (SEC-1). `demo` never uploads, for /design. */
-/** `builder` shows "No resume yet? Build one" (FR-36), only where the signed-in screens exist. `rolePick` shows the */
-/** target role chips (Today, No resume): the picked role is carried to the role step in this tab (src/lib/target-role.ts). */
+/** `builder` shows "No resume yet? Build one" (FR-36), only where the signed-in screens exist. A read resume opens */
+/** Where you stand (C26): no target role is asked before the resume. */
 /** `example` opens /design on a slow reading or on a refusal, with its message, code and whether the visitor is signed in. */
 /** `sample` shows "Try a sample resume" (v44 gap item 3): the checked-in sample, opened with no model call. */
 export function UploadForm({
   demo = false,
   builder = false,
-  rolePick = false,
   example,
   sample = false,
 }: {
   demo?: boolean;
   builder?: boolean;
-  rolePick?: boolean;
   example?: "slow" | { message: string; code?: string; signedIn?: boolean };
   sample?: boolean;
 }) {
@@ -49,7 +42,6 @@ export function UploadForm({
   const [state, setState] = useState<State>(() =>
     example === "slow" ? { kind: "reading" } : example ? { kind: "error", ...example } : { kind: "idle" },
   );
-  const [role, setRole] = useState<string | null>(null);
   const [step, setStep] = useState(0);
   const [elapsed, setElapsed] = useState(0);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -91,8 +83,6 @@ export function UploadForm({
     setElapsed(0);
     setState({ kind: "reading" });
     if (demo) return;
-    // A pick from an earlier, unfinished visit to Today never carries into an upload from elsewhere.
-    saveTargetRole(rolePick && role !== MORE ? role : null);
     // A reply that never comes (a connection dropped without an error) ends the wait instead of spinning for ever.
     const giveUp = new AbortController();
     // A file has to arrive before the route's own limit starts, and fetch can't say when it has, so it gets longer.
@@ -101,7 +91,7 @@ export function UploadForm({
       const res = await fetch("/api/resume", { method: "POST", body: form, signal: giveUp.signal });
       const data = await readApiReply(res, giveUp.signal);
       if (data.ok && typeof data.resumeId === "string") {
-        router.push(`/resume/${data.resumeId}`);
+        router.push(`/resume/${data.resumeId}/stand`);
         return;
       }
       const code =
@@ -125,12 +115,11 @@ export function UploadForm({
       return;
     }
     setState({ kind: "sample" });
-    saveTargetRole(rolePick && role !== MORE ? role : null);
     try {
       const res = await fetch("/api/resume/sample", { method: "POST" });
       const data = await readApiReply(res);
       if (data.ok && typeof data.resumeId === "string") {
-        router.push(`/resume/${data.resumeId}`);
+        router.push(`/resume/${data.resumeId}/stand`);
         return;
       }
       setState({ kind: "error", message: data.error ?? "Something went wrong. Please try again." });
@@ -141,18 +130,6 @@ export function UploadForm({
 
   return (
     <form onSubmit={onSubmit} className="flex flex-col gap-5" noValidate>
-      {rolePick && (
-        <div className={reading ? "hidden" : "flex flex-col gap-2"}>
-          <span className="font-mono text-[0.7rem] uppercase tracking-[0.06em] text-muted">Target role</span>
-          <div role="group" aria-label="Target role" className="flex flex-wrap gap-2">
-            {[...TARGET_ROLE_CHIPS, { slug: MORE, title: "More roles" }].map((c) => (
-              <button key={c.slug} type="button" aria-pressed={role === c.slug} onClick={() => setRole(c.slug)} className={CHIP}>
-                {c.title}
-              </button>
-            ))}
-          </div>
-        </div>
-      )}
       {/* Hidden, not removed, while reading: a failed reading leaves the chosen file in place for another try. */}
       <div className={reading ? "hidden" : "flex flex-col gap-5"}>
         <div role="group" aria-label="How to add your resume" className="flex gap-2">

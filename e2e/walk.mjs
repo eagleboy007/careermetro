@@ -160,7 +160,10 @@ await step("upload", async () => {
   const consent = p.locator('input[type="checkbox"]');
   for (const c of await consent.all()) await c.check().catch(() => {});
   await p.locator('button[type="submit"]').click();
-  await p.waitForURL(/\/resume\/[0-9a-f-]+$/, { timeout: 30000 });
+  // C26: a read resume opens Where you stand; "your profile" there opens the check page.
+  await p.waitForURL(/\/resume\/[0-9a-f-]+\/stand$/, { timeout: 30000 });
+  await p.getByRole("link", { name: "your profile", exact: true }).click();
+  await p.waitForURL(/\/resume\/[0-9a-f-]+$/, { timeout: 15000 });
   await p.waitForLoadState("networkidle");
   await shot("review");
   await a11y("review");
@@ -2042,7 +2045,8 @@ await step("nearby lines: a switcher sees them on Me and as an interchange on th
     await q.locator('input[type="file"]').setInputFiles(file);
     for (const c of await q.locator('input[type="checkbox"]').all()) await c.check().catch(() => {});
     await q.locator('button[type="submit"]').click();
-    await q.waitForURL(/\/resume\/[0-9a-f-]+$/, { timeout: 30000 });
+    await q.waitForURL(/\/resume\/[0-9a-f-]+\/stand$/, { timeout: 30000 });
+    await q.goto(q.url().replace(/\/stand$/, ""));
     await q.getByRole("button", { name: "Looks right", exact: true }).click();
     const next = q.locator('main a[href$="/role"]').first();
     await next.waitFor({ timeout: 15000 });
@@ -5516,7 +5520,7 @@ const fitsPhone = async (q, what) => {
   // 1px of slack for sub-pixel rounding, as "phone + dark today" allows.
   if (over > 1) throw new Error(`${what} scrolls sideways at 390px (${over}px)`);
 };
-await step("hardening: Today with no resume, the role chips and the drop zone by keyboard, light, dark and phone", async () => {
+await step("hardening: Today with no resume and the drop zone by keyboard, light, dark and phone", async () => {
   const fresh = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
   const q = await fresh.newPage();
   q.on("pageerror", (e) => problems.push(`pageerror@${q.url()}: ${e.message.slice(0, 200)}`));
@@ -5524,20 +5528,13 @@ await step("hardening: Today with no resume, the role chips and the drop zone by
   try {
     await signInAs(q, "Nisha Rao", `nores-${testEmail}`);
     await q.goto(BASE + "/today");
-    const chips = q.getByRole("group", { name: "Target role", exact: true });
-    await chips.waitFor({ timeout: 15000 });
-    await q.waitForLoadState("networkidle");
-    // Space presses a chip; Tab goes on to the next one; Enter presses that one instead.
-    await chips.getByRole("button", { name: "Cyber Security Analyst", exact: true }).focus();
-    await q.keyboard.press("Space");
-    await chips.getByRole("button", { name: "Cyber Security Analyst", exact: true, pressed: true }).waitFor({ timeout: 5000 });
-    await q.keyboard.press("Tab");
-    await q.waitForFunction(() => document.activeElement?.textContent?.trim() === "Data Analyst", null, { timeout: 5000 });
-    await q.keyboard.press("Enter");
-    await chips.getByRole("button", { name: "Data Analyst", exact: true, pressed: true }).waitFor({ timeout: 5000 });
-    if ((await chips.getByRole("button", { pressed: true }).count()) !== 1) throw new Error("more than one target role is pressed");
-    // Paste text and back by keyboard, then Tab reaches the file box, which shows where focus is.
+    // C26: no target role chips above the upload box any more; the form starts with how to add the resume.
     const how = q.getByRole("group", { name: "How to add your resume" });
+    const chips = how;
+    await how.waitFor({ timeout: 15000 });
+    await q.waitForLoadState("networkidle");
+    if (await q.getByRole("group", { name: "Target role", exact: true }).count()) throw new Error("the target role chips are still above the upload box");
+    // Paste text and back by keyboard, then Tab reaches the file box, which shows where focus is.
     await how.getByRole("button", { name: "Paste text", exact: true }).focus();
     await q.keyboard.press("Enter");
     await q.getByRole("textbox", { name: "Your resume" }).waitFor({ timeout: 5000 });

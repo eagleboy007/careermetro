@@ -390,10 +390,13 @@ await step("3.1 upload the synthetic resume on Today: the review page", async ()
   await p.getByRole("checkbox", { name: /^I agree that CareerMetro reads my resume/ }).check();
   await p.getByRole("button", { name: "Read my resume", exact: true }).click();
   try {
-    await p.waitForURL(/\/resume\/[0-9a-f-]+$/, { timeout: upTo(90000) });
+    // C26: a read resume opens Where you stand; "your profile" there opens the review page.
+    await p.waitForURL(/\/resume\/[0-9a-f-]+\/stand$/, { timeout: upTo(90000) });
   } catch (e) {
-    throw new Error(`no review page after 90 s${await alertText()}`, { cause: e });
+    throw new Error(`no Where you stand page after 90 s${await alertText()}`, { cause: e });
   }
+  await p.getByRole("link", { name: "your profile", exact: true }).click();
+  await p.waitForURL(/\/resume\/[0-9a-f-]+$/, { timeout: upTo(30000) });
   await p.waitForLoadState("networkidle");
   await p.getByRole("button", { name: "Looks right", exact: true }).waitFor();
 }, { critical: true });

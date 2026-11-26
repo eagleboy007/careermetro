@@ -80,7 +80,7 @@ The file is `fixtures/resumes/priya-sharma.pdf` in the repo (an invented person;
 
 | # | Do this | You should see | If not, look at |
 |---|---|---|---|
-| 3.1 | On Today (or `/start`), choose the file, tick the consent box ("I agree that CareerMetro reads my resume…") and press **Read my resume** | The reading steps, then within about 30 seconds the review page `/resume/<id>` with her roles and skills | "Our resume reader is unavailable": the Claude key, credit or the parse budget (health `claude`, Vercel `ai_call_failed`). "This resume shows a different name": the account isn't named Priya Sharma. Any other error: Vercel `resume_upload_failed` |
+| 3.1 | On Today (or `/start`), choose the file, tick the consent box ("I agree that CareerMetro reads my resume…") and press **Read my resume** | The reading steps, then within about 30 seconds Where you stand `/resume/<id>/stand` with her level, the facts behind it and her skills; "your profile" there opens the review page `/resume/<id>` | "Our resume reader is unavailable": the Claude key, credit or the parse budget (health `claude`, Vercel `ai_call_failed`). "This resume shows a different name": the account isn't named Priya Sharma. Any other error: Vercel `resume_upload_failed` |
 | 3.2 | Press **Looks right**, then **Pick a role** in the "Saved" box | "Closest to your resume" with 1 to 3 roles, each saying "Your resume shows N of its N key skills, like …" | Vercel `profile_save_failed` |
 
 ## 4. Gaps and Path (3 minutes)

@@ -237,7 +237,12 @@ async function DeparturesScreen({ searchParams }: PageProps<"/departures">) {
   const hasResume = account ? analysis !== null : state !== "no_resume";
   // A resume read but with no gaps yet: "Add a job you found" sends the person to finish it, not to upload (T134).
   const unfinished = account && !analysis ? await todayStateFor(account.id, now, undefined, null) : null;
-  const finishHref = unfinished?.state === "no_resume" && unfinished.unfinishedResumeId ? `/resume/${unfinished.unfinishedResumeId}` : null;
+  const finishHref =
+    unfinished?.state === "no_resume" && unfinished.unfinishedResumeId
+      ? `/resume/${unfinished.unfinishedResumeId}`
+      : unfinished?.state === "no_destination"
+        ? `/resume/${unfinished.resumeId}/stand`
+        : null;
   const noFit = account && analysis ? noFitWords(fit) : account ? "Add your resume to see your fit for each role." : null;
   // Interview prep for each role, locked on the server: on Free, only the first question's text reaches the browser.
   const prep = prepForJobs(jobs, mockQuestions, roleProfiles, elite);

@@ -80,3 +80,14 @@ export async function confirmProfile(
   }
   return { ok: true, version };
 }
+
+/**
+ * C26 Where next: confirms the latest profile as it was read, as "Looks right" does (FR-6), before the person picks a
+ * role, pastes a posting or decides later. A profile that is already confirmed is left as it is, so no version is added.
+ */
+export async function confirmAsRead(resumeId: string, owner: Owner, db: Db = getDb()): Promise<ConfirmResult> {
+  const current = await getResumeForOwner(resumeId, owner, db);
+  if (!current) return { ok: false, reason: "not_found" };
+  if (current.confirmed) return { ok: true, version: current.version };
+  return confirmProfile(resumeId, owner, current.profile, db, current.version);
+}

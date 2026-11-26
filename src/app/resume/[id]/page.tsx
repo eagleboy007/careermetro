@@ -31,8 +31,8 @@ async function Review({ params }: { params: Promise<{ id: string }> }) {
       {resume.confirmed && (
         <p className="rounded-lg border border-line bg-surface p-4 text-sm">
           You&apos;ve already confirmed this resume.{" "}
-          <Link href={`/resume/${resume.resumeId}/role`} className="font-medium underline underline-offset-2">
-            Pick a role
+          <Link href={`/resume/${resume.resumeId}/stand`} className="font-medium underline underline-offset-2">
+            See where you stand
           </Link>{" "}
           or change anything below and confirm again.
         </p>

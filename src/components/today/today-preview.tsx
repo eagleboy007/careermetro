@@ -21,7 +21,7 @@ import { USER_STATE_LABELS } from "@/lib/today/fixtures";
 import { JobSearchBoardSlot } from "@/components/job-search/job-search";
 import { DeparturesBoard } from "./departures-board";
 import { GoalsCard } from "./goals-card";
-import { NoResumeHero, WhileYouDecide } from "./no-resume-hero";
+import { NoResumeHero, SetDestinationCard, WhileYouDecide, type DestinationPrompt } from "./no-resume-hero";
 import { NextInterviewCard, OnYourLineCard, TimetableTeaser, type NextInterview } from "./rail-cards";
 import { RideCard } from "./ride-card";
 import { SignalCheckCard } from "./signal-check";
@@ -64,6 +64,8 @@ export type TodayData = {
   greeting: string;
   /** No resume state: a resume that was read but whose gaps were never shown. */
   unfinishedHref?: string | null;
+  /** C26 No destination ("Decide later"): drawn as No resume with Set your destination in place of the upload. */
+  destination?: DestinationPrompt | null;
 };
 
 /**
@@ -138,7 +140,12 @@ export function TodayView({
   return (
     <div className="grid items-start gap-4 min-[960px]:grid-cols-[minmax(0,1.45fr)_minmax(0,1fr)] min-[960px]:gap-[22px]">
       <div className="min-w-0 min-[960px]:col-span-2">
-        {state === "no_resume" && <NoResumeHero name={data.name} upload={upload} unfinishedHref={data.unfinishedHref} />}
+        {state === "no_resume" &&
+          (data.destination ? (
+            <SetDestinationCard destination={data.destination} />
+          ) : (
+            <NoResumeHero name={data.name} upload={upload} unfinishedHref={data.unfinishedHref} />
+          ))}
         {state === "first" && (
           <WelcomeHero
             name={data.name}
@@ -180,8 +187,11 @@ export function TodayView({
         {/* Hidden on the first day and with no resume (C20). */}
         {state === "returning" && data.nextInterview && <NextInterviewCard next={data.nextInterview} />}
         {/* Inside a JobSearchProvider, job search off shows "Job search is off" in the board's place (handoff 6). */}
+        {/* No destination (C26): departures wait for a line, so no board. */}
         {state === "no_resume" ? (
-          <DeparturesBoard rows={data.departures} locked allHref={departuresHref} />
+          data.destination ? null : (
+            <DeparturesBoard rows={data.departures} locked allHref={departuresHref} />
+          )
         ) : (
           <JobSearchBoardSlot>
             <DeparturesBoard rows={data.departures} allHref={departuresHref} />

@@ -100,7 +100,9 @@ import { EliteView } from "@/components/elite/elite-view";
 import { MePlanCard } from "@/components/elite/me-plan-card";
 import { PlanCard } from "@/components/settings/plan-card";
 import { MockView } from "@/components/mock/mock-view";
+import { WhereNext } from "@/components/levels/where-next";
 import { WhereYouStand } from "@/components/levels/where-you-stand";
+import { SetDestinationCard } from "@/components/today/no-resume-hero";
 import { buildStandView, levelNames } from "@/lib/levels/stand";
 import { exampleDeparturesPrep, exampleJobPrep, exampleMockFollowUp, exampleMockPage, exampleMockResult, exampleMockSession, exampleTimedReview, exampleTimedTest } from "@/lib/mock/fixtures";
 import { CompanyAudit } from "@/components/corporate/audit-view";
@@ -628,7 +630,7 @@ export default function DesignPage() {
           <StreakChip days={11} todayCounted={false} />
           <StreakChip days={12} todayCounted />
         </div>
-        <TodayStatePreview data={exampleToday} upload={<UploadForm demo rolePick sample />} />
+        <TodayStatePreview data={exampleToday} upload={<UploadForm demo sample />} />
         <p className="text-sm text-muted">
           Live cards for a signed-in person: the signal check is checked on the server (waiting for the answer, and after a try that didn&apos;t go
           through); the board is grouped by role and city from live posts, or says why it is empty; On your line on the first day has no tip until
@@ -1133,8 +1135,28 @@ export default function DesignPage() {
           step once, Your strengths with their resume lines, Behind your level, Skills we found and the title picker (a label only). Ink and grey
           only. Then the same screen after One step up: the move, its date and no more buttons. Example data, so nothing saves.
         </p>
-        <WhereYouStand view={standPlain} name="Priya" levelNames={levelNames()} steppedAtText={null} />
+        <WhereYouStand
+          view={standPlain}
+          name="Priya"
+          levelNames={levelNames()}
+          steppedAtText={null}
+          next={
+            <WhereNext
+              level="L3"
+              atLevel={[
+                { slug: "security-analyst", title: "Security Analyst", level: "L3", reason: "Uses your Vulnerability scans and Linux" },
+                { slug: "it-support-engineer", title: "IT Support Engineer", level: "L3", reason: "Uses your Active Directory and Ticketing" },
+              ]}
+              oneUp={[{ slug: "soc-lead", title: "SOC Lead", level: "L4", reason: "Uses your Incident notes and Vulnerability scans" }]}
+            />
+          }
+        />
         <WhereYouStand view={standStepped} name="Priya" levelNames={levelNames()} steppedAtText="18 Nov 2026" />
+        <p className="text-sm text-muted">
+          Today after Decide later (Returning, no destination): Set your destination with the level and title, See roles near your level and
+          Paste a job description; While you decide and the Timetable sit beside it, and the ride, goals and departures wait for a destination.
+        </p>
+        <SetDestinationCard destination={{ level: "L3", levelName: "Professional", titleLabel: "IT Support and Security Associate", resumeId: "example" }} />
       </section>
 
       <section className="flex flex-col gap-4">
