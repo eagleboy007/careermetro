@@ -1,0 +1,2624 @@
+{
+  "fetchedOn": "2026-12-01",
+  "totalPostings": 13710,
+  "sources": [
+    {
+      "ats": "greenhouse",
+      "board": "airbnb",
+      "jobs": 191,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "stripe",
+      "jobs": 765,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "dropbox",
+      "jobs": 53,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "databricks",
+      "jobs": 886,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "figma",
+      "jobs": 137,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "gitlab",
+      "jobs": 243,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "cloudflare",
+      "jobs": 534,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "datadog",
+      "jobs": 387,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "mongodb",
+      "jobs": 425,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "twilio",
+      "jobs": 110,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "okta",
+      "jobs": 367,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "coinbase",
+      "jobs": 250,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "robinhood",
+      "jobs": 179,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "reddit",
+      "jobs": 150,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "pinterest",
+      "jobs": 157,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "lyft",
+      "jobs": 149,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "instacart",
+      "jobs": 93,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "asana",
+      "jobs": 102,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "elastic",
+      "jobs": 364,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "grammarly",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "duolingo",
+      "jobs": 55,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "squarespace",
+      "jobs": 20,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "affirm",
+      "jobs": 214,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "brex",
+      "jobs": 261,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "gusto",
+      "jobs": 81,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "chime",
+      "jobs": 78,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "discord",
+      "jobs": 28,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "airtable",
+      "jobs": 8,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "webflow",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "intercom",
+      "jobs": 132,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "postman",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "browserstack",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "phonepe",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "razorpaysoftwareprivatelimited",
+      "jobs": 21,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "groww",
+      "jobs": 9,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "inmobi",
+      "jobs": 65,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "sharechat",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "druva",
+      "jobs": 17,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "chargebee",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "hackerrank",
+      "jobs": 33,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "whatfix",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "innovaccer",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "sprinklr",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "uber",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "toast",
+      "jobs": 285,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "samsara",
+      "jobs": 302,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "zscaler",
+      "jobs": 387,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "hubspot",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "wise",
+      "jobs": 19,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "monzo",
+      "jobs": 61,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "n26",
+      "jobs": 22,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "canonical",
+      "jobs": 318,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "celonis",
+      "jobs": 256,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "contentful",
+      "jobs": 48,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "miro",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "personio",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "deliveroo",
+      "jobs": 197,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "skyscanner",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "agoda",
+      "jobs": 324,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "grab",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "abnormalsecurity",
+      "jobs": 86,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "wizinc",
+      "jobs": 97,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "huntress",
+      "jobs": 48,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "arcticwolf",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "netskope",
+      "jobs": 124,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "lookout",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "exabeam",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "tanium",
+      "jobs": 64,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "sumologic",
+      "jobs": 26,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "rubrik",
+      "jobs": 233,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "cockroachlabs",
+      "jobs": 8,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "singlestore",
+      "jobs": 38,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "yugabyte",
+      "jobs": 19,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "couchbase",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "redis",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "imperva",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "onetrust",
+      "jobs": 95,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "securonix",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "cyble",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "meltplan",
+      "jobs": 4,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "poppulo",
+      "jobs": 12,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "atomicwork",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "earnin",
+      "jobs": 27,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "sigmoid",
+      "jobs": 44,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "ibkrexternal",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "energytechglobal",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "greenhouse",
+      "board": "mitsogoinc",
+      "jobs": 39,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "appviewx",
+      "jobs": 17,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "suki",
+      "jobs": 10,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "flywheeldigital",
+      "jobs": 1,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "adyen",
+      "jobs": 239,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "smartbear",
+      "jobs": 13,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "merqube",
+      "jobs": 5,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "bswiftindia",
+      "jobs": 1,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "crashplan",
+      "jobs": 2,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "bugcrowd",
+      "jobs": 10,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "cloudsek",
+      "jobs": 18,
+      "ok": true
+    },
+    {
+      "ats": "greenhouse",
+      "board": "alphasenseindia",
+      "jobs": 25,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "cred",
+      "jobs": 12,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "spotify",
+      "jobs": 104,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "palantir",
+      "jobs": 301,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "plaid",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "zeta",
+      "jobs": 37,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "upstox",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "jupiter",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "slice",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "dream11",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "swiggy",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "paytm",
+      "jobs": 190,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "zoomcar",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "atlan",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "rippling",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "eventbrite",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "kpmg",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "outreach",
+      "jobs": 0,
+      "ok": false,
+      "error": "502"
+    },
+    {
+      "ats": "lever",
+      "board": "highspot",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "mistral",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "anyscale",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "binance",
+      "jobs": 4,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "snyk",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "appsecure",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "sprinto",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "safe",
+      "jobs": 16,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "gushwork",
+      "jobs": 13,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "keyloop",
+      "jobs": 54,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "sonatype",
+      "jobs": 11,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "meesho",
+      "jobs": 65,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "kobie",
+      "jobs": 30,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "cyderes",
+      "jobs": 9,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "nium",
+      "jobs": 38,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "greenlight",
+      "jobs": 12,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "coupa",
+      "jobs": 38,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "mindtickle",
+      "jobs": 17,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "neuron7",
+      "jobs": 20,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "brillio-2",
+      "jobs": 206,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "fampay",
+      "jobs": 12,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "bazaarvoice",
+      "jobs": 10,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "acceldata",
+      "jobs": 41,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "genesis",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "employ",
+      "jobs": 2,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "valgenesis",
+      "jobs": 12,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "hevodata",
+      "jobs": 42,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "moonpay",
+      "jobs": 21,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "sophos",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "dnb",
+      "jobs": 93,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "100ms",
+      "jobs": 11,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "levelai",
+      "jobs": 19,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "ConverseNow",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "lever",
+      "board": "stable-money1",
+      "jobs": 16,
+      "ok": true
+    },
+    {
+      "ats": "lever",
+      "board": "factor",
+      "jobs": 14,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "zepto",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "notion",
+      "jobs": 178,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "ramp",
+      "jobs": 181,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "linear",
+      "jobs": 30,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "openai",
+      "jobs": 865,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "vercel",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "supabase",
+      "jobs": 82,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "deel",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "posthog",
+      "jobs": 9,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "retool",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "confluent",
+      "jobs": 0,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "clickhouse",
+      "jobs": 211,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "perplexity",
+      "jobs": 148,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "cohere",
+      "jobs": 119,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "replit",
+      "jobs": 39,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "sentry",
+      "jobs": 40,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "neon",
+      "jobs": 1,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "plane",
+      "jobs": 35,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "hasura",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "multiplier",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "atlys",
+      "jobs": 29,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "tide",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "1password",
+      "jobs": 84,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "vanta",
+      "jobs": 60,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "drata",
+      "jobs": 5,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "chainguard",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "semgrep",
+      "jobs": 13,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "socket",
+      "jobs": 23,
+      "ok": true
+    },
+    {
+      "ats": "ashby",
+      "board": "planetscale",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "timescale",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    },
+    {
+      "ats": "ashby",
+      "board": "scrut",
+      "jobs": 0,
+      "ok": false,
+      "error": "404"
+    }
+  ],
+  "roles": {
+    "director-information-security": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "head-of-risk": {
+      "postings": 4,
+      "indiaPostings": 1,
+      "companies": 4
+    },
+    "director-grc": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "director-of-engineering": {
+      "postings": 14,
+      "indiaPostings": 0,
+      "companies": 11
+    },
+    "director-data-ai": {
+      "postings": 10,
+      "indiaPostings": 2,
+      "companies": 10
+    },
+    "director-cloud-infrastructure": {
+      "postings": 2,
+      "indiaPostings": 1,
+      "companies": 2
+    },
+    "head-of-it": {
+      "postings": 3,
+      "indiaPostings": 0,
+      "companies": 3
+    },
+    "director-of-product": {
+      "postings": 29,
+      "indiaPostings": 0,
+      "companies": 19
+    },
+    "ciso": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "head-of-ai": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "chief-risk-officer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "cto": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "cyber-risk-manager": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "cyber-risk-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "operational-risk-manager": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "operational-risk-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "presales-engineer": {
+      "postings": 59,
+      "indiaPostings": 7,
+      "companies": 24
+    },
+    "developer-advocate": {
+      "postings": 21,
+      "indiaPostings": 1,
+      "companies": 13
+    },
+    "forward-deployed-engineer": {
+      "postings": 130,
+      "indiaPostings": 3,
+      "companies": 25
+    },
+    "malware-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "security-architect": {
+      "postings": 8,
+      "indiaPostings": 1,
+      "companies": 7
+    },
+    "cloud-security-engineer": {
+      "postings": 7,
+      "indiaPostings": 0,
+      "companies": 6
+    },
+    "sap-security-grc-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "grc-manager": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "storage-backup-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "privacy-analyst": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "ot-security-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "devsecops-engineer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "pam-engineer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "dlp-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "iam-engineer": {
+      "postings": 17,
+      "indiaPostings": 2,
+      "companies": 13
+    },
+    "third-party-risk-analyst": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "it-auditor": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "information-security-analyst": {
+      "postings": 21,
+      "indiaPostings": 5,
+      "companies": 19
+    },
+    "red-team-operator": {
+      "postings": 5,
+      "indiaPostings": 1,
+      "companies": 4
+    },
+    "penetration-tester": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 6
+    },
+    "vulnerability-management-analyst": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "appsec-engineer": {
+      "postings": 49,
+      "indiaPostings": 3,
+      "companies": 28
+    },
+    "soc-lead": {
+      "postings": 3,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "soc-analyst-l2": {
+      "postings": 6,
+      "indiaPostings": 1,
+      "companies": 5
+    },
+    "siem-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "threat-intelligence-analyst": {
+      "postings": 9,
+      "indiaPostings": 0,
+      "companies": 5
+    },
+    "digital-forensics-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "incident-response-analyst": {
+      "postings": 7,
+      "indiaPostings": 0,
+      "companies": 7
+    },
+    "noc-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "contact-center-developer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "unified-communications-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "telecom-ran-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "m365-administrator": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "network-security-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "cyber-security-analyst": {
+      "postings": 85,
+      "indiaPostings": 18,
+      "companies": 44
+    },
+    "cloud-network-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "network-engineer": {
+      "postings": 13,
+      "indiaPostings": 2,
+      "companies": 9
+    },
+    "salesforce-administrator": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "servicenow-administrator": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "sap-basis-administrator": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "workday-consultant": {
+      "postings": 10,
+      "indiaPostings": 1,
+      "companies": 7
+    },
+    "sap-successfactors-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "euc-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "virtualization-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "data-center-engineer": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "middleware-administrator": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "system-administrator": {
+      "postings": 11,
+      "indiaPostings": 5,
+      "companies": 8
+    },
+    "customer-support-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "it-support-engineer": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 7
+    },
+    "cloud-support-engineer": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 2
+    },
+    "application-support-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "technical-account-manager": {
+      "postings": 45,
+      "indiaPostings": 6,
+      "companies": 19
+    },
+    "customer-success-manager": {
+      "postings": 89,
+      "indiaPostings": 2,
+      "companies": 26
+    },
+    "technical-support-engineer": {
+      "postings": 86,
+      "indiaPostings": 22,
+      "companies": 41
+    },
+    "database-administrator": {
+      "postings": 7,
+      "indiaPostings": 2,
+      "companies": 4
+    },
+    "data-governance-analyst": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "data-quality-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "data-architect": {
+      "postings": 9,
+      "indiaPostings": 7,
+      "companies": 2
+    },
+    "core-banking-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "odoo-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-ewm-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-hcm-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "oracle-hcm-cloud-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "oracle-soa-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "oracle-fusion-technical-consultant": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "oracle-ebs-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "database-architect": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "data-annotation-specialist": {
+      "postings": 6,
+      "indiaPostings": 1,
+      "companies": 2
+    },
+    "computer-vision-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "functional-safety-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "infotainment-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "hil-test-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "adas-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "automotive-diagnostics-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "clinical-sas-programmer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "actuarial-analyst": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "biostatistician": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "clinical-data-manager": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "analytics-engineer": {
+      "postings": 10,
+      "indiaPostings": 2,
+      "companies": 10
+    },
+    "kafka-streaming-engineer": {
+      "postings": 5,
+      "indiaPostings": 1,
+      "companies": 4
+    },
+    "etl-developer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "database-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "data-engineer": {
+      "postings": 75,
+      "indiaPostings": 23,
+      "companies": 39
+    },
+    "ai-research-scientist": {
+      "postings": 6,
+      "indiaPostings": 1,
+      "companies": 5
+    },
+    "nlp-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "mlops-engineer": {
+      "postings": 7,
+      "indiaPostings": 1,
+      "companies": 7
+    },
+    "ai-engineer": {
+      "postings": 76,
+      "indiaPostings": 10,
+      "companies": 31
+    },
+    "ml-engineer": {
+      "postings": 133,
+      "indiaPostings": 25,
+      "companies": 44
+    },
+    "hpc-gpu-engineer": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "search-engineer": {
+      "postings": 27,
+      "indiaPostings": 0,
+      "companies": 5
+    },
+    "sap-bw-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "bi-developer": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "cloud-finops-analyst": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "data-analyst": {
+      "postings": 30,
+      "indiaPostings": 9,
+      "companies": 19
+    },
+    "business-analyst": {
+      "postings": 13,
+      "indiaPostings": 5,
+      "companies": 12
+    },
+    "performance-test-engineer": {
+      "postings": 12,
+      "indiaPostings": 0,
+      "companies": 7
+    },
+    "qa-manager": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "qa-lead": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "manual-test-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "rpa-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "ecommerce-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "salesforce-developer": {
+      "postings": 11,
+      "indiaPostings": 4,
+      "companies": 7
+    },
+    "servicenow-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-mm-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-sd-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-pp-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-qm-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-pm-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-fico-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-abap-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-fiori-ui5-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "sap-btp-integration-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "guidewire-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "duck-creek-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "pega-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "dynamics-365-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "siebel-crm-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "zoho-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "murex-consultant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "power-platform-developer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "sharepoint-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "low-code-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "plm-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "implementation-consultant": {
+      "postings": 33,
+      "indiaPostings": 8,
+      "companies": 15
+    },
+    "mainframe-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "build-release-engineer": {
+      "postings": 4,
+      "indiaPostings": 2,
+      "companies": 4
+    },
+    "linux-kernel-developer": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "autosar-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "ev-powertrain-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "integration-developer": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "post-silicon-validation-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "dft-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "analog-layout-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "bms-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "mes-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "analog-ic-design-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "motor-control-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "cae-simulation-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "rf-ic-design-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "fpga-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "physical-design-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "design-verification-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "vlsi-design-engineer": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "hardware-design-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "plc-scada-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "robotics-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "embedded-software-engineer": {
+      "postings": 10,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "ar-vr-developer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "game-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "blockchain-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "php-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "iot-engineer": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "gis-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "quant-developer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "rust-developer": {
+      "postings": 5,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "cpp-developer": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "ruby-on-rails-developer": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "android-developer": {
+      "postings": 36,
+      "indiaPostings": 2,
+      "companies": 17
+    },
+    "ios-developer": {
+      "postings": 19,
+      "indiaPostings": 1,
+      "companies": 14
+    },
+    "cross-platform-mobile-developer": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "tech-lead": {
+      "postings": 28,
+      "indiaPostings": 19,
+      "companies": 12
+    },
+    "senior-backend-engineer": {
+      "postings": 251,
+      "indiaPostings": 41,
+      "companies": 64
+    },
+    "python-developer": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "nodejs-developer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "golang-developer": {
+      "postings": 7,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "dotnet-developer": {
+      "postings": 3,
+      "indiaPostings": 3,
+      "companies": 2
+    },
+    "payments-engineer": {
+      "postings": 7,
+      "indiaPostings": 0,
+      "companies": 4
+    },
+    "java-backend-developer": {
+      "postings": 24,
+      "indiaPostings": 3,
+      "companies": 8
+    },
+    "frontend-architect": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "frontend-developer": {
+      "postings": 37,
+      "indiaPostings": 4,
+      "companies": 21
+    },
+    "full-stack-developer": {
+      "postings": 104,
+      "indiaPostings": 15,
+      "companies": 33
+    },
+    "it-service-delivery-manager": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "technical-program-manager": {
+      "postings": 89,
+      "indiaPostings": 6,
+      "companies": 31
+    },
+    "scrum-master": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "ml-engineering-manager": {
+      "postings": 25,
+      "indiaPostings": 3,
+      "companies": 20
+    },
+    "data-engineering-manager": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 7
+    },
+    "platform-engineering-manager": {
+      "postings": 17,
+      "indiaPostings": 4,
+      "companies": 12
+    },
+    "delivery-manager": {
+      "postings": 7,
+      "indiaPostings": 0,
+      "companies": 3
+    },
+    "it-program-manager": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "it-project-manager": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "engineering-manager": {
+      "postings": 266,
+      "indiaPostings": 37,
+      "companies": 55
+    },
+    "senior-data-scientist": {
+      "postings": 82,
+      "indiaPostings": 19,
+      "companies": 26
+    },
+    "data-scientist": {
+      "postings": 46,
+      "indiaPostings": 9,
+      "companies": 20
+    },
+    "ai-product-manager": {
+      "postings": 23,
+      "indiaPostings": 3,
+      "companies": 21
+    },
+    "product-manager": {
+      "postings": 271,
+      "indiaPostings": 33,
+      "companies": 69
+    },
+    "ux-researcher": {
+      "postings": 6,
+      "indiaPostings": 2,
+      "companies": 6
+    },
+    "ui-ux-designer": {
+      "postings": 86,
+      "indiaPostings": 15,
+      "companies": 44
+    },
+    "technical-writer": {
+      "postings": 8,
+      "indiaPostings": 3,
+      "companies": 7
+    },
+    "qa-automation-engineer": {
+      "postings": 36,
+      "indiaPostings": 18,
+      "companies": 20
+    },
+    "production-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "maintenance-engineer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "mechanical-design-engineer": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "graduate-engineer-trainee-mechanical": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "graduate-engineer-trainee-electrical": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "site-engineer-civil": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "billing-quantity-engineer-civil": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "site-reliability-engineer": {
+      "postings": 53,
+      "indiaPostings": 12,
+      "companies": 22
+    },
+    "ai-architect": {
+      "postings": 16,
+      "indiaPostings": 1,
+      "companies": 5
+    },
+    "cloud-architect": {
+      "postings": 6,
+      "indiaPostings": 2,
+      "companies": 4
+    },
+    "solutions-architect": {
+      "postings": 233,
+      "indiaPostings": 13,
+      "companies": 34
+    },
+    "cloud-engineer": {
+      "postings": 21,
+      "indiaPostings": 3,
+      "companies": 10
+    },
+    "platform-engineer": {
+      "postings": 98,
+      "indiaPostings": 5,
+      "companies": 39
+    },
+    "devops-engineer": {
+      "postings": 82,
+      "indiaPostings": 13,
+      "companies": 42
+    },
+    "software-engineer": {
+      "postings": 328,
+      "indiaPostings": 39,
+      "companies": 58
+    },
+    "marketing-automation-specialist": {
+      "postings": 16,
+      "indiaPostings": 0,
+      "companies": 11
+    },
+    "social-media-manager": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "seo-specialist": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "digital-marketing-executive": {
+      "postings": 44,
+      "indiaPostings": 9,
+      "companies": 28
+    },
+    "product-marketing-manager": {
+      "postings": 62,
+      "indiaPostings": 2,
+      "companies": 29
+    },
+    "key-account-manager": {
+      "postings": 11,
+      "indiaPostings": 7,
+      "companies": 5
+    },
+    "fmcg-sales-officer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "area-sales-manager": {
+      "postings": 6,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "field-sales-team-leader": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 3
+    },
+    "inside-sales-executive": {
+      "postings": 145,
+      "indiaPostings": 5,
+      "companies": 42
+    },
+    "financial-analyst": {
+      "postings": 10,
+      "indiaPostings": 1,
+      "companies": 8
+    },
+    "accounts-executive": {
+      "postings": 7,
+      "indiaPostings": 2,
+      "companies": 7
+    },
+    "credit-risk-analyst": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "aml-kyc-analyst": {
+      "postings": 8,
+      "indiaPostings": 0,
+      "companies": 5
+    },
+    "industrial-relations-officer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "hr-generalist": {
+      "postings": 8,
+      "indiaPostings": 2,
+      "companies": 7
+    },
+    "talent-acquisition-specialist": {
+      "postings": 55,
+      "indiaPostings": 10,
+      "companies": 27
+    },
+    "supply-chain-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "relationship-manager-banking": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "business-development-executive": {
+      "postings": 4,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "content-writer": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "tax-associate": {
+      "postings": 3,
+      "indiaPostings": 0,
+      "companies": 3
+    },
+    "audit-associate": {
+      "postings": 6,
+      "indiaPostings": 1,
+      "companies": 6
+    },
+    "collections-officer": {
+      "postings": 19,
+      "indiaPostings": 5,
+      "companies": 3
+    },
+    "treasury-analyst": {
+      "postings": 1,
+      "indiaPostings": 1,
+      "companies": 1
+    },
+    "hr-business-partner": {
+      "postings": 25,
+      "indiaPostings": 4,
+      "companies": 16
+    },
+    "payroll-executive": {
+      "postings": 11,
+      "indiaPostings": 0,
+      "companies": 10
+    },
+    "procurement-executive": {
+      "postings": 4,
+      "indiaPostings": 1,
+      "companies": 4
+    },
+    "export-import-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "logistics-coordinator": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "medical-representative": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "channel-sales-manager": {
+      "postings": 9,
+      "indiaPostings": 1,
+      "companies": 4
+    },
+    "brand-manager": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "equity-research-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "insurance-underwriter": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "company-secretary-associate": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "compensation-benefits-analyst": {
+      "postings": 5,
+      "indiaPostings": 0,
+      "companies": 3
+    },
+    "learning-development-specialist": {
+      "postings": 2,
+      "indiaPostings": 1,
+      "companies": 2
+    },
+    "warehouse-operations-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "process-excellence-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "retail-store-manager": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "real-estate-sales-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "home-loan-sales-officer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "category-manager-ecommerce": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "market-research-analyst": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "event-marketing-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "investment-banking-analyst": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "cost-accountant": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "admin-facilities-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "customer-service-team-leader": {
+      "postings": 3,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "quality-control-inspector": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "bank-probationary-officer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "management-trainee": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "article-assistant-ca": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "back-office-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "corporate-legal-associate": {
+      "postings": 31,
+      "indiaPostings": 3,
+      "companies": 24
+    },
+    "contract-management-specialist": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "regulatory-compliance-officer": {
+      "postings": 14,
+      "indiaPostings": 3,
+      "companies": 10
+    },
+    "litigation-paralegal": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "medical-coder": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "medical-billing-specialist": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "hospital-operations-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "health-insurance-claims-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "front-office-executive-hotel": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "food-beverage-executive": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "hotel-revenue-manager": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "housekeeping-supervisor": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "fraud-analyst": {
+      "postings": 10,
+      "indiaPostings": 2,
+      "companies": 7
+    },
+    "trust-and-safety-analyst": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "graphic-designer": {
+      "postings": 13,
+      "indiaPostings": 5,
+      "companies": 10
+    },
+    "software-asset-manager": {
+      "postings": 2,
+      "indiaPostings": 0,
+      "companies": 2
+    },
+    "ad-operations-specialist": {
+      "postings": 1,
+      "indiaPostings": 0,
+      "companies": 1
+    },
+    "video-editor": {
+      "postings": 3,
+      "indiaPostings": 1,
+      "companies": 3
+    },
+    "game-designer": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "game-artist-3d": {
+      "postings": 0,
+      "indiaPostings": 0,
+      "companies": 0
+    },
+    "motion-graphics-designer": {
+      "postings": 6,
+      "indiaPostings": 0,
+      "companies": 6
+    }
+  }
+}
