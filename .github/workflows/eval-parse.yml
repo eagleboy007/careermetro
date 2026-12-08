@@ -1,7 +1,9 @@
 name: Parse eval
 
-# Runs the real resume-parse prompt over the synthetic eval resumes (AI-4). It costs about $1 a run,
-# so it runs only when the parser, its prompt or the eval set changes, or by hand.
+# Runs the real resume-parse prompt over the synthetic eval resumes (AI-4). It costs about 5 cents a resume
+# (about $17 for the ~370 resumes as of 2026-12-08), so a pull request runs a fixed sample of 40 (about $2), and only when
+# the parser, its prompt or the eval set changes. Run the full set by hand (Actions > Parse eval > Run workflow) before a
+# prompt change goes live.
 on:
   pull_request:
     paths:
@@ -16,6 +18,11 @@ on:
       - "src/evals/**"
       - "fixtures/evals/**"
   workflow_dispatch:
+    inputs:
+      sample:
+        description: "How many eval resumes to run (empty runs all, about $17)"
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -30,6 +37,7 @@ jobs:
     runs-on: ubuntu-latest
     env:
       ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      EVAL_SAMPLE: ${{ github.event_name == 'pull_request' && '40' || inputs.sample }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0

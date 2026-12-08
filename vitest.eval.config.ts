@@ -5,5 +5,6 @@ import base from "./vitest.config";
 // never with `npm test`.
 export default defineConfig({
   resolve: base.resolve,
-  test: { include: ["src/evals/**/*.eval.ts"], testTimeout: 15 * 60_000 },
+  // The parse eval set has grown to about 370 resumes; at 8 calls at a time it takes about 10 minutes.
+  test: { include: ["src/evals/**/*.eval.ts"], testTimeout: 45 * 60_000 },
 });
