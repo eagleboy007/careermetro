@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { EvalCase, Profile } from "@/lib/schemas";
 import { loadEvalCases } from "./cases";
-import { formatParseEval, resolveSkillId, runParseEval } from "./parse-eval";
+import { formatParseEval, resolveSkillId, runParseEval, sampleCases } from "./parse-eval";
 
 const cases = loadEvalCases();
 const call = { purpose: "parse-resume", model: "m", promptVersion: "parse-resume/v1", inputRefs: {}, inputTokens: 1, outputTokens: 1, costUsd: 0.05, latencyMs: 2000, ok: true };
@@ -47,5 +47,22 @@ describe("resolveSkillId", () => {
   it("matches names and aliases regardless of case and spacing", () => {
     expect(resolveSkillId("  SQL ")).toBe("sql");
     expect(resolveSkillId("No such skill")).toBeUndefined();
+  });
+});
+
+describe("sampleCases", () => {
+  it("picks the same evenly spread cases every time, in id order", () => {
+    const a = sampleCases(cases, 40);
+    expect(a).toHaveLength(Math.min(40, cases.length));
+    expect(sampleCases([...cases].reverse(), 40).map((c) => c.id)).toEqual(a.map((c) => c.id));
+    expect(new Set(a.map((c) => c.id)).size).toBe(a.length);
+    const ids = a.map((c) => c.id);
+    expect(ids).toEqual([...ids].sort());
+  });
+
+  it("returns every case when the sample is missing, zero or at least the set", () => {
+    expect(sampleCases(cases, undefined)).toHaveLength(cases.length);
+    expect(sampleCases(cases, 0)).toHaveLength(cases.length);
+    expect(sampleCases(cases, cases.length + 5)).toHaveLength(cases.length);
   });
 });

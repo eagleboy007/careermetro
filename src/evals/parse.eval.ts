@@ -4,7 +4,7 @@ import { loadPrompt } from "@/lib/ai/prompts";
 import { maskPii } from "@/lib/resume/mask";
 import { PARSE_MODEL, parseResume } from "@/lib/resume/parse";
 import { loadEvalCases } from "./cases";
-import { formatParseEval, runParseEval, type ParseOutcome } from "./parse-eval";
+import { formatParseEval, runParseEval, sampleCases, type ParseOutcome } from "./parse-eval";
 
 /**
  * Lowest mean skill recall that passes. Set below the first measured baseline so a prompt change that loses
@@ -30,7 +30,8 @@ async function parseCase(text: string): Promise<ParseOutcome> {
 describe.skipIf(!process.env.ANTHROPIC_API_KEY)("parse eval", () => {
   it("parses every case without claiming skills the resume doesn't support", async () => {
     const report = await runParseEval(
-      loadEvalCases(),
+      // EVAL_SAMPLE runs a fixed, evenly spread subset (pull requests use 40); unset runs every case.
+      sampleCases(loadEvalCases(), process.env.EVAL_SAMPLE ? Number(process.env.EVAL_SAMPLE) : undefined),
       parseCase,
       { promptVersion: loadPrompt("parse-resume").id, model: PARSE_MODEL },
       // 8 calls at a time keeps the ~370 cases inside the eval timeout; EVAL_CONCURRENCY overrides it.

@@ -53,6 +53,16 @@ export function resolveSkillId(name: string): string | undefined {
   return skillIdByTerm.get(normalizeSkillTerm(name));
 }
 
+/**
+ * An evenly spread, stable sample of the eval set: the same n cases every run, in id order, so pull requests can run a
+ * cheap check (about 5 cents a case) and the full set runs by hand. No n, 0 or n at least the set size means every case.
+ */
+export function sampleCases(cases: EvalCase[], n: number | undefined): EvalCase[] {
+  const sorted = [...cases].sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+  if (!n || n <= 0 || n >= sorted.length) return sorted;
+  return Array.from({ length: n }, (_, i) => sorted[Math.floor((i * sorted.length) / n)]);
+}
+
 async function mapLimit<T, R>(items: T[], limit: number, fn: (item: T) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
   let next = 0;
