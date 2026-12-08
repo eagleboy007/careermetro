@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { connection } from "next/server";
 import { Suspense } from "react";
+import { WhereNext } from "@/components/levels/where-next";
 import { WhereYouStand } from "@/components/levels/where-you-stand";
 import { ResumeNotFound } from "@/components/resume/resume-not-found";
 import { SiteHeader } from "@/components/site/site-header";
 import { SampleResumeNote } from "@/components/ui/sample-tag";
 import { resumeName } from "@/lib/account/name";
 import { currentAccount } from "@/lib/auth/server";
+import { roleProfiles } from "@/content";
+import { roleLevels } from "@/lib/levels/data";
+import { rolesNearLevel } from "@/lib/levels/near";
 import { buildStandView, levelNames } from "@/lib/levels/stand";
 import { stepDateText } from "@/lib/levels/step-date";
 import { getStandState } from "@/lib/levels/store";
@@ -25,18 +28,8 @@ async function Stand({ params }: { params: Promise<{ id: string }> }) {
   if (!resume || !state) return <ResumeNotFound />;
   const name = owner?.userId ? resumeName(await currentAccount()) : null;
   const view = buildStandView(resume.profile, state, new Date());
-  // Until Where next arrives (C26 part 4), the next step is the existing check and role steps.
-  const next = (
-    <div className="flex flex-col gap-2">
-      <h2 className="font-sans text-[1.05rem] font-semibold">Where next?</h2>
-      <Link
-        href={resume.confirmed ? `/resume/${id}/role` : `/resume/${id}`}
-        className="inline-flex min-h-11 items-center justify-center rounded-full bg-ink px-4 text-[0.88rem] font-[550] text-bg hover:opacity-90"
-      >
-        {resume.confirmed ? "Pick a role" : "Check your resume"}
-      </Link>
-    </div>
-  );
+  const near = rolesNearLevel(resume.profile, view.level, roleProfiles, roleLevels);
+  const next = <WhereNext resumeId={id} atLevel={near.atLevel} oneUp={near.oneUp} level={view.level} />;
   return (
     <div className="flex flex-col gap-4">
       {resume.sample && <SampleResumeNote />}

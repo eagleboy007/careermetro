@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { Check, ChevronDown, Plus, Quote, X } from "lucide-react";
 import { useId, useState } from "react";
 import { ResumeDownload } from "@/components/resume/resume-download";
@@ -390,11 +391,14 @@ export function ProfileEditor({
                 <Check size={18} strokeWidth={1.75} className="text-accent" aria-hidden="true" />
                 Saved
               </p>
-              <p className="text-sm text-muted">Next, pick the role you&apos;re aiming for and see your gaps.</p>
+              <p className="text-sm text-muted">Next, see where you stand and choose where you&apos;re headed.</p>
               {!demo && (
-                <ButtonLink href={`/resume/${resumeId}/role`} className="mt-2 self-start">
-                  Pick a role
-                </ButtonLink>
+                <div className="mt-2 flex flex-wrap items-center gap-3">
+                  <ButtonLink href={`/resume/${resumeId}/stand`}>Back to where you stand</ButtonLink>
+                  <Link href={`/resume/${resumeId}/role`} className="text-sm font-medium underline underline-offset-2">
+                    Pick a role
+                  </Link>
+                </div>
               )}
             </div>
             {download && !demo && <ResumeDownload resumeId={resumeId} named={download.named} />}

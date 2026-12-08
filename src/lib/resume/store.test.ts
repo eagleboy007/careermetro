@@ -7,7 +7,7 @@ import * as schema from "@/db/schema";
 import type { Profile } from "@/lib/schemas";
 import { ingestResume } from "./ingest";
 import type { ParseClient } from "./parse";
-import { confirmProfile, getResumeForOwner } from "./store";
+import { confirmAsRead, confirmProfile, getResumeForOwner } from "./store";
 
 // Runs against a real Postgres with migrations applied, like ingest.test.ts.
 const url = process.env.TEST_DATABASE_URL;
@@ -106,5 +106,14 @@ describe.skipIf(!db)("resume store (database)", () => {
     await db!.update(schema.resumes).set({ createdAt: new Date(Date.now() - 25 * 3600_000) }).where(eq(schema.resumes.id, id));
     expect(await getResumeForOwner(id, { sessionId: `${session}-old` }, db!)).toBeNull();
     expect(await confirmProfile(id, { sessionId: `${session}-old` }, parsed, db!)).toEqual({ ok: false, reason: "not_found" });
+  });
+
+  it("confirms the profile as it was read once, and adds no version when it is already confirmed (C26 Where next)", async () => {
+    const s = `${session}-asread`;
+    const id = await upload(s);
+    expect(await confirmAsRead(id, { sessionId: s }, db!)).toEqual({ ok: true, version: 2 });
+    expect(await getResumeForOwner(id, { sessionId: s }, db!)).toMatchObject({ version: 2, confirmed: true });
+    expect(await confirmAsRead(id, { sessionId: s }, db!)).toEqual({ ok: true, version: 2 });
+    expect(await confirmAsRead(id, { sessionId: `${s}-other` }, db!)).toEqual({ ok: false, reason: "not_found" });
   });
 });

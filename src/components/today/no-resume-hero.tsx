@@ -85,3 +85,40 @@ function Get({ Icon, title, detail }: { Icon: typeof Route; title: string; detai
     </li>
   );
 }
+
+/** What Today knows when the person chose "Decide later" on Where you stand (C26). */
+export type DestinationPrompt = { level: string; levelName: string; titleLabel: string | null; resumeId: string };
+
+/**
+ * C26 Returning, no destination (handoff section 4): the resume is read but no line is drawn yet. The level and title
+ * label, and the two ways to choose: roles near the level or a pasted job description, both on Where you stand.
+ */
+export function SetDestinationCard({ destination }: { destination: DestinationPrompt }) {
+  const stand = `/resume/${destination.resumeId}/stand`;
+  return (
+    <section aria-labelledby="set-destination" className="flex min-w-0 flex-col gap-3.5 rounded-[18px] border border-line bg-surface p-4 md:rounded-[20px] md:px-[22px] md:py-5">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <h2 id="set-destination" className="flex items-center gap-2 text-[1.08rem] font-semibold tracking-[-0.01em]">
+          <Target size={18} strokeWidth={1.75} aria-hidden="true" />
+          Set your destination
+        </h2>
+        <span className="font-mono text-[0.7rem] uppercase tracking-[0.06em] text-muted">No line yet</span>
+      </div>
+      <p className="text-[0.92rem] text-muted">
+        You stand at{" "}
+        <b className="font-semibold text-ink">
+          {destination.level} · {destination.levelName}
+        </b>
+        {destination.titleLabel ? `, ${destination.titleLabel}` : ""}. Your line, goals and departures appear once you pick where to go.
+      </p>
+      <div className="flex flex-wrap gap-2">
+        <Link href={`${stand}#where-next`} className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[0.86rem] font-[550] text-on-accent hover:opacity-90">
+          See roles near your level
+        </Link>
+        <Link href={`/resume/${destination.resumeId}/role/other`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-[0.86rem] font-[550] text-ink hover:bg-surface-2">
+          Paste a job description
+        </Link>
+      </div>
+    </section>
+  );
+}

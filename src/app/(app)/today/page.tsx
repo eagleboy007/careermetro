@@ -98,7 +98,7 @@ async function Today({ searchParams }: PageProps<"/today">) {
   const [found, sample] = await Promise.all([todayStateFor(account.id, now, undefined, analysis), analysis ? isSampleResumeId(analysis.resumeId) : false]);
   // The live cards never fail the page: a card that can't be read is left out (the board shows it has no rows).
   const [board, line, interview]: [Departure[], OnYourLine | null, NextInterviewView | null] =
-    found.state === "no_resume"
+    found.state === "no_resume" || found.state === "no_destination"
       ? [[], null, null]
       : await Promise.all([
           // Job search off sends no board rows; the card says how to turn it on (handoff 6).
@@ -129,7 +129,7 @@ async function Today({ searchParams }: PageProps<"/today">) {
           .catch(failed<string[]>("today_interview_skills_failed", []))
       : [];
   const nextUp = interview ? { ...interview, days: daysUntil(interview.interviewAt, now), leadSkills: lead } : null;
-  const signal = found.state === "no_resume" ? null : found.signal;
+  const signal = found.state === "no_resume" || found.state === "no_destination" ? null : found.signal;
   const events = await teaser;
   const own: TodayData =
     found.state === "first"
@@ -166,7 +166,15 @@ async function Today({ searchParams }: PageProps<"/today">) {
             nextInterview: nextUp,
             events,
           }
-        : { ...data, name, greeting, events, unfinishedHref: found.unfinishedResumeId ? `/resume/${found.unfinishedResumeId}` : null };
+        : found.state === "no_destination"
+          ? {
+              ...data,
+              name,
+              greeting,
+              events,
+              destination: { level: found.level, levelName: found.levelName, titleLabel: found.titleLabel, resumeId: found.resumeId },
+            }
+          : { ...data, name, greeting, events, unfinishedHref: found.unfinishedResumeId ? `/resume/${found.unfinishedResumeId}` : null };
   return (
     <div className="flex flex-col gap-4">
       {params.notice === NAME_NOTICE && (
@@ -177,13 +185,16 @@ async function Today({ searchParams }: PageProps<"/today">) {
       <Banner>
         {found.state === "no_resume"
           ? "Add your resume to start. The departures below are example data until then."
-          : "Everything here is your own."}
+          : found.state === "no_destination"
+            ? "Your resume is read. Choose where you're headed and your own line appears here."
+            : "Everything here is your own."}
       </Banner>
       {sample && found.state !== "no_resume" && <SampleLineNote />}
       {/* Job search off hides the Departures board (handoff 6): no board rows are sent, and the card says how to turn it on. */}
       <JobSearchProvider initialOn={searching} action={switchJobSearch}>
         <TodayView
-          state={found.state}
+          // No destination (C26) draws as No resume with the Set your destination card in the hero's place.
+          state={found.state === "no_destination" ? "no_resume" : found.state}
           data={{ ...own, junction: junctionEnabled() }}
           // Only the No resume state shows the upload form; leaving it out otherwise keeps it out of the page's payload.
           upload={found.state === "no_resume" ? <Upload key="upload" /> : null}
@@ -212,7 +223,7 @@ function Upload() {
   return (
     <div className="flex flex-col gap-3">
       <LocalTestNotice />
-      <UploadForm builder rolePick sample />
+      <UploadForm builder sample />
     </div>
   );
 }

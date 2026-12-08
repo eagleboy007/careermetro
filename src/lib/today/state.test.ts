@@ -188,6 +188,16 @@ describe.skipIf(!db)("todayStateFor (database)", () => {
     expect(await todayStateFor(userId, now, db!)).toMatchObject({ state: "first", resumeId: r.resumeId });
   });
 
+  it("says No destination after Decide later: a confirmed profile with no destination drawn from it (C26)", async () => {
+    const userId = await user("later");
+    const owner = { userId };
+    const r = await ingestResume({ bytes, as: "text", owner, clientHash: `h-${run}-later` }, { db: db!, client });
+    if (!r.ok) throw new Error(r.code);
+    await confirmProfile(r.resumeId, owner, parsed, db!);
+    await db!.update(schema.resumes).set({ titleLabel: "Data Analyst" }).where(eq(schema.resumes.id, r.resumeId));
+    expect(await todayStateFor(userId, now, db!)).toMatchObject({ state: "no_destination", resumeId: r.resumeId, titleLabel: "Data Analyst" });
+  });
+
   it("sends the person back to their gaps after they correct the profile", async () => {
     const userId = await user("corrected");
     const owner = { userId };
