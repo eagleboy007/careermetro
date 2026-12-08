@@ -238,7 +238,7 @@ export function MetroMap({
         {!showLife && line && (line.choiceGoals?.length ?? 0) > 0 && (
           <ChoiceGoals
             goals={line.choiceGoals!}
-            pathHref={line.resumeId ? `/resume/${line.resumeId}/path/${line.role.slug}` : null}
+            pathHref={line.resumeId ? pathOf(line) : null}
             onAddCertificate={line.resumeId ? onAddCertificate : undefined}
             onShowOwn={(skillId) => show(`own-${skillId}`)}
           />
@@ -885,8 +885,8 @@ function Sheet({
   const links = line.resumeId
     ? {
         resume: `/resume/${line.resumeId}`,
-        gaps: `/resume/${line.resumeId}/gaps/${line.role.slug}`,
-        path: `/resume/${line.resumeId}/path/${line.role.slug}`,
+        gaps: line.role.postingId ? `/resume/${line.resumeId}/job/destination/${line.role.postingId}` : `/resume/${line.resumeId}/gaps/${line.role.slug}`,
+        path: pathOf(line),
       }
     : null;
 
@@ -1213,4 +1213,9 @@ function NearbyOnMap({ nearby, layout, onShow }: { nearby: NonNullable<MapLine["
       )}
     </section>
   );
+}
+
+/** The path of a line: a pasted job's own path when the destination is one (C26 part 5), else the role's. */
+function pathOf(line: Pick<MapLine, "resumeId" | "role">): string {
+  return `/resume/${line.resumeId}/path/${line.role.slug}${line.role.postingId ? `?posting=${line.role.postingId}` : ""}`;
 }

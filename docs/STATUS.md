@@ -2,7 +2,7 @@
 
 This page is the current state only: read it first, then the one plan file the task needs. At the end of every task, change it in 2–3 lines in the same PR. Facts carry a PR or doc link. Everything this page held up to 2026-10-31 (each merged feature, test-run fix and feed change, word for word) is in [`docs/plans/status-history-2026-10.md`](plans/status-history-2026-10.md). How to work is in `.claude/skills/careermetro-dev/SKILL.md`.
 
-Last updated: 2026-12-08 (Edit my resume: "Edit in builder" next to Download fills Build your resume from the confirmed upload, no model, no migration; FR-36 addendum, `docs/plans/edit-resume-plan.md`)
+Last updated: 2026-12-08 (C26 part 5: from L6 up a pasted job can be the destination; its gaps are the goals, a closest role keys the role screens; no migration, no model; FR-59 addendum, `docs/plans/signup-levels-plan.md` section 7. Edit my resume merged in PR 329)
 
 ## Live (https://careermetro.vercel.app)
 
@@ -16,7 +16,7 @@ Last updated: 2026-12-08 (Edit my resume: "Edit in builder" next to Download fil
 
 ## In progress
 
-- C26 sign-up without a target role (`docs/plans/signup-levels-plan.md`): parts 1 to 4 merged (PRs 320, 321, 326, 327). Part 5 next: an addendum first, then a pasted job as the main destination for L6 and up.
+- C26 sign-up without a target role (`docs/plans/signup-levels-plan.md`): parts 1 to 5 built (PRs 320, 321, 326, 327 and part 5: a pasted job as the destination from L6 up, section 7). No walk step yet for part 5 (needs an L6 synthetic upload in CI); the DB tests cover it.
 - AI eval spend cap (Milin 2026-12-08): $50 in total; $19.21 used. PRs run the 40-resume parse sample (about $2); the full set (about $17) only by hand and only within the cap.
 - Scale check (`docs/scale-check.md`, `.github/workflows/scale.yml`, CI Postgres only): 10,000 synthetic members, page p95 budget 2.5 s, crons at 80% of maxDuration. Open: the events digest may never reach people behind opted-in members with no event that week.
 - CSP: the host allow-list policy is report-only (`src/proxy.ts`, `src/lib/csp.ts`); the walk prints `CSP: none` or each violation. Enforcing waits on the log drain and on Milin (`docs/dev/security-sweep-2026-10-20.md`).

@@ -1,4 +1,5 @@
 import "server-only";
+import { destinationTitle } from "@/lib/gaps/destination-title";
 import { and, asc, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { paths, pathSteps, resources, users } from "@/db/schema";
@@ -188,7 +189,7 @@ export async function mapLineFor(
     ? earlierLine({
         previous: before.result,
         analysisId: before.id,
-        title: roleProfiles.find((r) => r.slug === before.result.roleSlug)?.title ?? before.result.roleSlug,
+        title: destinationTitle(before.result),
         currentRoleSlug: result.roleSlug,
         lineSkillIds: new Set(gapGoals.map((g) => g.skillId)),
         learnDone: new Set(gapGoals.filter((g) => g.learnDone).map((g) => g.skillId)),
@@ -198,7 +199,7 @@ export async function mapLineFor(
       })
     : null;
   return {
-    role: { slug: result.roleSlug, title: role?.title ?? result.roleSlug },
+    role: { slug: result.roleSlug, title: result.posting ? destinationTitle(result) : (role?.title ?? result.roleSlug), ...(result.posting ? { postingId: result.posting.jobCheckId } : {}) },
     resumeId: analysis.resumeId,
     // What the resume shows against the whole role, as on the Gaps page; the track changes the line, not the reading.
     skillsFound: analysis.base.metSkillIds.length,
@@ -228,11 +229,10 @@ export async function lifeLineFor(userId: string, now: Date, db: Db = getDb(), r
     interestsOf(userId, db),
   ]);
   if (!resume || !user) return null;
-  const role = roleProfiles.find((r) => r.slug === analysis.result.roleSlug);
   return lifeFromProfile(resume.profile, {
     joinedAt: user.createdAt,
     now,
-    destination: role?.title ?? analysis.result.roleSlug,
+    destination: destinationTitle(analysis.result),
     metSkillIds: analysis.result.metSkillIds,
     interests,
   });

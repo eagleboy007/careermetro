@@ -4,16 +4,17 @@
  */
 
 /** The person's destination as the Gaps page sees it: its analysis, its role, and whether it is the sample resume's. */
-export type DestinationNow = { id: string; roleSlug: string; sample: boolean } | null;
+export type DestinationNow = { id: string; roleSlug: string; sample: boolean; posting?: boolean } | null;
 
 /**
  * Whether opening a role's Gaps page may make its analysis the destination without asking. Only when the person has no
  * destination yet (their first analysis, as before), when it is the sample resume's (a made-up person's, so their own
  * resume takes over, as before), or when it is the same role (another resume of theirs for it: not a change of
- * destination). Any other role shows its gaps and "Make this my destination".
+ * destination). Any other role shows its gaps and "Make this my destination". A pasted posting as the destination
+ * (C26 part 5) is never replaced silently, not even by its own closest role.
  */
 export function picksSilently(current: DestinationNow, roleSlug: string): boolean {
-  return current === null || current.sample || current.roleSlug === roleSlug;
+  return current === null || current.sample || (current.roleSlug === roleSlug && !current.posting);
 }
 
 /**

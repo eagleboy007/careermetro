@@ -83,6 +83,8 @@ async function storedAnalysis(
       and(
         eq(gapAnalyses.profileId, profileId),
         roleRowId ? eq(gapAnalyses.roleProfileId, roleRowId) : sql`${gapAnalyses.result}->>'roleSlug' = ${role.slug}`,
+        // A posting destination (C26 part 5) carries its closest role's slug but the posting's gaps: never this role's.
+        sql`(${gapAnalyses.result}->'posting') is null`,
       ),
     )
     .orderBy(sql`${gapAnalyses.matcherVersion} = ${MATCHER_VERSION} desc`, desc(gapAnalyses.createdAt))
@@ -194,7 +196,12 @@ export function keepChoices(rebuilt: GapAnalysis, stored: GapAnalysis): GapAnaly
 async function destinationNow(tx: Tx, userId: string): Promise<DestinationNow> {
   const current = await currentAnalysis(userId, tx as unknown as CurrentDb);
   if (!current) return null;
-  return { id: current.id, roleSlug: current.result.roleSlug, sample: await isSampleResumeId(current.resumeId, tx as unknown as CurrentDb) };
+  return {
+    id: current.id,
+    roleSlug: current.result.roleSlug,
+    sample: await isSampleResumeId(current.resumeId, tx as unknown as CurrentDb),
+    posting: current.result.posting !== undefined,
+  };
 }
 
 /**

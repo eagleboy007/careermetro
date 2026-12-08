@@ -60,10 +60,11 @@ export async function trackedCurrentAnalysis(
   const analysis = read === undefined ? await currentAnalysis(userId, db) : read;
   if (!analysis) return null;
   const role = roleProfiles.find((r) => r.slug === analysis.result.roleSlug) ?? null;
-  const tracks = role ? allowedTracks(role.slug, allowUnreviewed) : [];
+  // A pasted job as the destination (C26 part 5) has the posting's gaps, never a track of its closest role.
+  const tracks = role && !analysis.result.posting ? allowedTracks(role.slug, allowUnreviewed) : [];
   const id = role && tracks.length ? await savedTrackId(userId, role.slug, db) : null;
   const track = tracks.find((t) => t.id === id) ?? null;
-  return { ...analysis, base: analysis.result, result: role ? applyTrack(analysis.result, role, track) : analysis.result, role, track, tracks };
+  return { ...analysis, base: analysis.result, result: role && !analysis.result.posting ? applyTrack(analysis.result, role, track) : analysis.result, role, track, tracks };
 }
 
 export const TRACK_ERRORS = ["invalid", "limit"] as const;
@@ -90,7 +91,7 @@ export async function setTrack(userId: string, raw: unknown, deps: { db?: Db; no
     await lockPerson(tx, userId);
     if (!(await takeShared(LIMITS.trackChangesPerUserDay, userId, { db: tx, now: now.getTime() }))) return { ok: false, error: "limit" };
     const analysis = await currentAnalysis(userId, tx as unknown as ReadDb);
-    if (!analysis) return { ok: false, error: "invalid" };
+    if (!analysis || analysis.result.posting) return { ok: false, error: "invalid" };
     const tracks = allowedTracks(analysis.result.roleSlug, allowUnreviewed);
     if (!tracks.length || (choice.data !== null && !tracks.some((t) => t.id === choice.data))) return { ok: false, error: "invalid" };
     const own = tx.select({ id: profiles.id }).from(profiles).innerJoin(resumes, eq(resumes.id, profiles.resumeId)).where(eq(resumes.userId, userId));

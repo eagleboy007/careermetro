@@ -65,3 +65,38 @@ The result is `{ level, basis, facts }`, where basis lists which rules moved it.
 5. A pasted job description as the main destination for L6 and up: a short addendum here first, because goals and the path come from a role profile today.
 
 Each merge goes to Project manager 2 for Thursday's Testing round.
+
+## 7. Part 5 addendum: a pasted job description as the main destination for L6 and up
+
+Date: 2026-12-08, Development 5. Milin's change to the 2026-10-12 rule (a pasted company job description is a check, the library role holds the goals) applies from L6 up only. This addendum needs Project manager 2's approval before code, because it changes what an analysis can hold and where goals come from. Choices are **Decided by Development** unless quoted.
+
+### What the person sees
+- Where next? at L6 and up: "Paste a job description" opens a new page `/resume/[id]/job/destination` (company, job title, posting text; the existing job-check form and limits). Below L6 it keeps opening the existing check (`/resume/[id]/role/other`), unchanged.
+- After the read, the person sees the posting's gaps (the stand-in view: same matcher, fixed sentences, no model) and **"Make this my destination"**. Pressing it draws the line to the posting: the Map, Today and Me show "Head of Security · Example Bank" as the destination, and the goals are the posting's required skills that the resume doesn't show.
+- A **closest role** line under the title: "Jobs, market and practice follow Chief Information Security Officer", with "Change" (a select of roles at the level and one step up). Departures, Market, Practice, Mock, tracks and Nearby lines key off a library role today, so they use this one.
+- Change of destination (C25) works as now: a library role or another posting can replace it, and Switch back returns to it.
+
+### Data (no migration)
+- The posting is the existing `job_checks` row (company, title, required and nice skill ids, text hash; the text is never stored). Its `role_slug` holds the closest role.
+- The destination is a `gap_analyses` row as today, with `roleSlug` = the closest role and a new optional `posting: { jobCheckId, company, title }` in the result (Zod, jsonb, so no migration). `role_profile_id` stays null. Gaps, met skills and nice-to-haves come from `matchProfile(profile, postingRole(check))`, the readiness from the stand-in's fixed sentences. **No model call, no prompt change, no paid eval.**
+- `storedAnalysis` and every "analysis for this role" lookup skip rows with `posting`, so the closest role's own Gaps page never shows the posting's gaps (and the reverse).
+- Closest role: plain code, the role at the person's shown level or one step up whose required skills overlap the posting's required skills most (ties: the role's level nearer the person's, then title). Logged as the slug only.
+- Goals follow the analysis's gaps as today (`currentGapsOf`), so proof, Not for me (keyed to the closest role's skill groups), the path and the ride work unchanged. A matcher update rebuilds a posting analysis from its job check, never from the closest role.
+- Download your data already has job checks and analyses; `posting` rides inside the analysis (the export version stays 41: the field rides inside the analysis it belongs to).
+
+### Rules kept
+- Only L6 and up (the shown level, after any step), only an account's own confirmed resume, never the sample. A posting for a lower level can't be made the destination; the page explains and offers the check.
+- Posting text never in logs, analytics or URLs; the company and title show only to the person.
+- Only proof fills a goal. The library role stays the "ideal" layer for everyone below L6.
+
+### Build (one PR)
+1. Zod `posting` field and tests; `closestRole` with tests; `postingAnalysis(check, profile)` with tests.
+2. Store: `makePostingDestination(userId, jobCheckId, roleSlug?)` under the Gaps lock and the destination-change limit; `storedAnalysis` exclusion; matcher-update rebuild. DB tests.
+3. Page, Where next branch, the destination label on Map, Today and Me, closest-role Change; `/design`, walk, REQUIREMENTS (FR-59 addendum, the 2026-10-12 rule note), STATUS.
+
+### Built (2026-12-08, Development 5)
+- A posting destination takes no track of its closest role (Switch track refuses it), so its goals stay the posting's gaps.
+- A posting analysis is made fresh from its check each time "Make this my destination" is pressed; a matcher update leaves it as stored until then (as any older analysis stands, `src/lib/gaps/current.ts`). Pressing it again with nothing changed uses none of the day's 20 changes.
+- The path-writing call gets the job title only, never the company.
+- Known limits, left for later: Switch back between a posting and its own closest role (both carry the same `roleSlug`) isn't offered; re-pasting the same posting reads it again (one more parse call), because the saved check now carries its closest role; no walk step yet (it needs an L6 synthetic upload in CI).
+

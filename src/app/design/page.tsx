@@ -8,6 +8,7 @@ import { JobCheck, KeepInMyJobs } from "@/components/gaps/job-check";
 import { JobCheckResult } from "@/components/gaps/job-check-result";
 import { RolePicker, type RoleOption } from "@/components/gaps/role-picker";
 import { ApplyHere } from "@/components/route/apply-here";
+import { MakePostingDestination, PostingDestinationForm } from "@/components/gaps/posting-destination";
 import { StandInForm } from "@/components/gaps/stand-in-form";
 import { StandInNote, UnknownSkills } from "@/components/gaps/stand-in-note";
 import { GapCard } from "@/components/route/gap-card";
@@ -1840,6 +1841,25 @@ export default function DesignPage() {
             roleTitle="Data Analyst"
             planHref="/design"
             goals={{ skills: [], here: "/design" }}
+            demo
+          />
+        </div>
+      </section>
+      <section className="grid gap-8 md:grid-cols-2">
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-semibold">Paste the job you want (L6 and up)</h2>
+          <PostingDestinationForm resumeId="example" demo />
+        </div>
+        <div className="flex flex-col gap-4">
+          <h2 className="text-2xl font-semibold">Make this job your destination</h2>
+          <MakePostingDestination
+            checkId="example"
+            roleSlug="ciso"
+            choices={[
+              { slug: "ciso", title: "Chief Information Security Officer" },
+              { slug: "director-information-security", title: "Director of Information Security" },
+            ]}
+            current={false}
             demo
           />
         </div>

@@ -1,6 +1,7 @@
 import { roleProfiles } from "@/content";
 import { countRoleRequest } from "@/lib/jobs/role-requests";
-import { createJobCheck, JOB_CHECK_LIMITS, type CreateJobCheckResult } from "@/lib/jobs/store";
+import { JOB_CHECK_FAILURES as FAILURES, NOT_FOUND, TOO_LONG } from "@/lib/jobs/check-failures";
+import { createJobCheck } from "@/lib/jobs/store";
 import { jobCheckRequest, JOB_TEXT_MAX } from "@/lib/schemas";
 import { clientHash, clientIp, isSameOrigin, readOwner } from "@/lib/session";
 import { errorFields, logEvent } from "@/lib/log";
@@ -12,21 +13,6 @@ export const maxDuration = 120;
 const MAX_BODY_BYTES = JOB_TEXT_MAX * 4 + 4 * 1024;
 
 const fail = (status: number, error: string) => Response.json({ ok: false, error }, { status });
-const TOO_LONG = `This posting is too long. Paste up to ${JOB_TEXT_MAX.toLocaleString("en-IN")} characters.`;
-const NOT_FOUND = "We couldn't find this resume. It may have expired.";
-
-const FAILURES: Record<Exclude<CreateJobCheckResult, { ok: true }>["reason"], [number, string]> = {
-  not_found: [404, NOT_FOUND],
-  not_confirmed: [409, "First check your resume and press Looks right."],
-  limit: [429, `You've checked ${JOB_CHECK_LIMITS.perOwnerPerDay} jobs today, the most for one day. Nothing was saved. Please try again tomorrow.`],
-  sample_limit: [429, "You've checked a lot of jobs against the sample resume today. Nothing was saved. Please try again tomorrow, or upload your own resume."],
-  budget: [503, "We've reached today's capacity for job checks. Nothing was saved. Please try again tomorrow."],
-  busy: [503, "Another check is still running. Please try again in a minute."],
-  unavailable: [503, "We couldn't read the posting just now. Nothing was saved. Please try again in a few minutes."],
-  refused: [422, "We couldn't read this posting. Check that you pasted a job posting, then try again."],
-  malformed: [503, "We couldn't read the posting just now. Nothing was saved. Please try again."],
-  no_skills: [422, "We couldn't find any skills in this posting. Paste the part that lists what the job asks for."],
-};
 
 /**
  * "Check against a job" (role-suggest-plan.md part B): reads the skills a pasted posting asks for and saves them for

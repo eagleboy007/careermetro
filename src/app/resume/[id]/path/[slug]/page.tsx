@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { destinationTitle } from "@/lib/gaps/destination-title";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { connection } from "next/server";
@@ -19,7 +20,7 @@ import { currentAnalysis } from "@/lib/gaps/current";
 import { inPathOrder } from "@/lib/jobs/groups";
 import { goalSkillsOf, ownJobCheck, type OwnJobCheck } from "@/lib/jobs/store";
 import type { Owner } from "@/lib/owner";
-import { getPathForOwner } from "@/lib/path/store";
+import { getPathForOwner, getPathForPosting } from "@/lib/path/store";
 import { DEFAULT_WEEKLY_HOURS, WEEKLY_HOURS } from "@/lib/schemas";
 import { readOwner } from "@/lib/session";
 import { errorFields, logEvent } from "@/lib/log";
@@ -64,9 +65,16 @@ async function Path({ params, searchParams }: PageProps<"/resume/[id]/path/[slug
   const account = owner && "userId" in owner ? await currentAccount() : null;
   const query = await searchParams;
   const hours = readHours(query.hours, account?.weeklyHours);
+  // C26 part 5: the path to a pasted job that is the person's destination is built over that job's own gaps.
+  const postingId = typeof query.posting === "string" && account ? query.posting : null;
   let result: Awaited<ReturnType<typeof getPathForOwner>>;
+  let title = role.title;
   try {
-    result = owner ? await getPathForOwner(id, owner, role, hours) : { ok: false, reason: "not_found" };
+    if (postingId && account) {
+      const built = await getPathForPosting(id, account.id, postingId, hours);
+      title = built.title ?? title;
+      result = built;
+    } else result = owner ? await getPathForOwner(id, owner, role, hours) : { ok: false, reason: "not_found" };
   } catch (error) {
     // Database errors carry query parameters; errorFields keeps only the name and code.
     logEvent("error", "path_failed", { route: "/resume/[id]/path/[slug]", role: slug, hours, ...errorFields(error) });
@@ -87,14 +95,14 @@ async function Path({ params, searchParams }: PageProps<"/resume/[id]/path/[slug
   if (!result.ok) {
     return (
       <p className="rounded-lg border border-line bg-surface p-5 text-sm">
-        Your resume already shows every required skill for {role.title}, so there is nothing to add to a path.
+        Your resume already shows every required skill for {title}, so there is nothing to add to a path.
       </p>
     );
   }
 
   const { path } = result;
   const share = path.steps.length ? path.doneCount / path.steps.length : 0;
-  const here = `/resume/${id}/path/${slug}`;
+  const here = `/resume/${id}/path/${slug}${postingId ? `?posting=${postingId}` : ""}`;
   const finished = path.steps.length > 0 && path.doneCount === path.steps.length;
   // The way on stands below the steps until the last is done (then PathEnd); a path with no steps shows neither.
   const [plan, onward]: [{ own: OwnJobCheck; skills: string[] | null; chosen?: Record<string, string> } | null, PathOnwardNext | null] =
@@ -102,11 +110,11 @@ async function Path({ params, searchParams }: PageProps<"/resume/[id]/path/[slug
       owner ? jobPlan(query.job, owner, id, slug) : null,
       path.steps.length > 0 && !finished ? onwardNext(account?.id ?? null, id, slug, here) : null,
     ]);
-  const jobQuery = plan ? `&job=${plan.own.view.id}` : "";
+  const jobQuery = plan ? `&job=${plan.own.view.id}` : postingId ? `&posting=${postingId}` : "";
   return (
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3">
-        <p className="font-mono text-xs uppercase tracking-wider text-muted">{role.title}</p>
+        <p className="font-mono text-xs uppercase tracking-wider text-muted">{title}</p>
         <h1 className="text-4xl font-semibold leading-[1.05]">Your path</h1>
         <p className="text-muted">
           {path.steps.length} {path.steps.length === 1 ? "step" : "steps"}, about {path.totalHours} hours: roughly {path.weeks}{" "}
@@ -213,7 +221,7 @@ async function onwardNext(userId: string | null, resumeId: string, slug: string,
     else if (current.resumeId === resumeId && current.result.roleSlug === slug) ride = { is: "this-path" };
     // The same role on another resume (the newest check, which may be an older resume; T123): naming the role would read as if it were this path's check.
     else if (current.result.roleSlug === slug) ride = { is: "other-resume" };
-    else ride = { is: "other-check", roleTitle: roleProfiles.find((r) => r.slug === current.result.roleSlug)?.title ?? null };
+    else ride = { is: "other-check", roleTitle: destinationTitle(current.result) };
   } catch (error) {
     logEvent("error", "path_today_check_failed", { route: "/resume/[id]/path/[slug]", role: slug, ...errorFields(error) });
     ride = { is: "unknown" };

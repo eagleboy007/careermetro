@@ -10,6 +10,7 @@ import { resumeName } from "@/lib/account/name";
 import { currentAccount } from "@/lib/auth/server";
 import { roleProfiles } from "@/content";
 import { roleLevels } from "@/lib/levels/data";
+import { pasteJobHref } from "@/lib/jobs/posting-level";
 import { rolesNearLevel } from "@/lib/levels/near";
 import { buildStandView, levelNames } from "@/lib/levels/stand";
 import { stepDateText } from "@/lib/levels/step-date";
@@ -29,7 +30,9 @@ async function Stand({ params }: { params: Promise<{ id: string }> }) {
   const name = owner?.userId ? resumeName(await currentAccount()) : null;
   const view = buildStandView(resume.profile, state, new Date());
   const near = rolesNearLevel(resume.profile, view.level, roleProfiles, roleLevels);
-  const next = <WhereNext resumeId={id} atLevel={near.atLevel} oneUp={near.oneUp} level={view.level} />;
+  // From L6 up a pasted job can be the destination (C26 part 5), on the person's own resume only.
+  const pasteHref = owner?.userId && !resume.sample ? pasteJobHref(id, view.level) : undefined;
+  const next = <WhereNext resumeId={id} atLevel={near.atLevel} oneUp={near.oneUp} level={view.level} pasteHref={pasteHref} />;
   return (
     <div className="flex flex-col gap-4">
       {resume.sample && <SampleResumeNote />}
