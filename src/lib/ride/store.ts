@@ -148,7 +148,7 @@ export async function rideGoalsFor(
     result: analysis.result,
     goals,
     chosen,
-    path: { href: `/resume/${analysis.resumeId}/path/${analysis.result.roleSlug}`, built: Boolean(path) },
+    path: { href: `/resume/${analysis.resumeId}/path/${analysis.result.roleSlug}${analysis.result.posting ? `?posting=${analysis.result.posting.jobCheckId}` : ""}`, built: Boolean(path) },
     track: {
       base: analysis.base,
       role: analysis.role,

@@ -54,6 +54,20 @@ export const gapAnalysis = z.object({
    * sets it.
    */
   notChosen: z.literal(true).optional(),
+  /**
+   * C26 part 5 (docs/plans/signup-levels-plan.md section 7): set when the destination is a job posting the person pasted
+   * (L6 and up). The gaps are the posting's required skills against the resume; `roleSlug` is then the closest library
+   * role, which Departures, Market, Practice and the other role-keyed screens follow. Company and title as the person
+   * typed them, shown only to them. Absent on every analysis of a library role.
+   */
+  posting: z
+    .object({
+      jobCheckId: z.uuid(),
+      company: z.string().trim().min(1).max(200),
+      title: z.string().trim().min(1).max(200),
+    })
+    .strict()
+    .optional(),
 });
 export type GapAnalysis = z.infer<typeof gapAnalysis>;
 

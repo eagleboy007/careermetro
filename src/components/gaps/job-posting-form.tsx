@@ -15,7 +15,8 @@ type Field = "company" | "title" | "text";
  * The posting form of "Check against a job" (role-suggest-plan.md part B): company, job title and the pasted posting,
  * sent to /api/job-checks. `roleSlug` null checks the posting standing in for a role our library doesn't have. The
  * text is sent once and never kept here after a save. `busy` holds the form while the caller shows the result;
- * `demo` skips the network call (for /design).
+ * `demo` skips the network call (for /design). `endpoint` is /api/job-checks/destination for a posting that may become
+ * the destination (C26 part 5).
  */
 export function JobPostingForm({
   resumeId,
@@ -27,6 +28,7 @@ export function JobPostingForm({
   onStart,
   onSaved,
   demo = false,
+  endpoint = "/api/job-checks",
 }: {
   resumeId: string;
   roleSlug: string | null;
@@ -38,6 +40,7 @@ export function JobPostingForm({
   onStart?: () => void;
   onSaved: (check: { id: string; reused: boolean }) => void;
   demo?: boolean;
+  endpoint?: "/api/job-checks" | "/api/job-checks/destination";
 }) {
   const ids = useId();
   const [company, setCompany] = useState("");
@@ -73,7 +76,7 @@ export function JobPostingForm({
     if (demo) return setStatus(doneMessage(false));
     setSending(true);
     try {
-      const res = await fetch("/api/job-checks", {
+      const res = await fetch(endpoint, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ resumeId, roleSlug, company, title, text }),

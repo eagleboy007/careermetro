@@ -6,7 +6,9 @@ import { gapAnalyses, paths, pathSteps, profiles, resources, resumes } from "@/d
 import { skillGroupMembers, skills } from "@/content";
 import { loadPrompt } from "@/lib/ai/prompts";
 import { refIn, reserveCall, runReserved, usedToday } from "@/lib/ai/reserve";
+import { currentAnalysis } from "@/lib/gaps/current";
 import { getGapsForOwner, type GapsForOwner } from "@/lib/gaps/store";
+import { postingLabel } from "@/lib/jobs/posting-destination";
 import { swappedSkill } from "@/lib/goals/not-for-me";
 import { goalsOf, resourcesForSkills } from "@/lib/goals/store";
 import { moveOwnPitstops } from "@/lib/pitstops/store";
@@ -97,19 +99,43 @@ export async function getPathForOwner(
   deps: { db?: Db; client?: WriteClient; now?: Date } = {},
 ): Promise<PathForOwner> {
   return singleFlight(`cm-path:${ownerKey(owner)}:${resumeId}:${role.slug}:${weeklyHours}`, () =>
-    buildForOwner(resumeId, owner, role, weeklyHours, deps),
+    buildForOwner(owner, { title: role.title, gaps: (db) => getGapsForOwner(resumeId, owner, role, { db, now: deps.now }) }, weeklyHours, deps),
   );
 }
 
-async function buildForOwner(
+/**
+ * The path to the person's posting destination (C26 part 5, docs/plans/signup-levels-plan.md section 7): built over the
+ * posting's own analysis, so its steps are the posting's gaps, never the closest role's. Only while that posting is the
+ * destination, on the resume it was made from; otherwise not found.
+ */
+export async function getPathForPosting(
   resumeId: string,
+  userId: string,
+  checkId: string,
+  weeklyHours: number,
+  deps: { db?: Db; client?: WriteClient; now?: Date } = {},
+): Promise<PathForOwner & { title?: string }> {
+  const db = deps.db ?? getDb();
+  const current = await currentAnalysis(userId, db);
+  const posting = current?.result.posting;
+  if (!current || !posting || posting.jobCheckId !== checkId || current.resumeId !== resumeId) return { ok: false, reason: "not_found" };
+  const owner: Owner = { userId };
+  const title = postingLabel(posting);
+  const built = await singleFlight(`cm-path:${ownerKey(owner)}:${resumeId}:posting:${checkId}:${weeklyHours}`, () =>
+    // The model gets the job title only, as it gets a role's title; the company stays out of the call.
+    buildForOwner(owner, { title: posting.title, gaps: async () => ({ ok: true, analysisId: current.id, analysis: current.result, rating: null, sample: false, choosable: false }) }, weeklyHours, deps),
+  );
+  return { ...built, title };
+}
+
+async function buildForOwner(
   owner: Owner,
-  role: RoleProfile,
+  source: { title: string; gaps: (db: Db) => Promise<GapsForOwner> },
   weeklyHours: number,
   deps: { db?: Db; client?: WriteClient; now?: Date },
 ): Promise<PathForOwner> {
   const db = deps.db ?? getDb();
-  const gaps = await getGapsForOwner(resumeId, owner, role, { db, now: deps.now });
+  const gaps = await source.gaps(db);
   if (!gaps.ok) return gaps;
   if (gaps.analysis.gaps.length === 0) return { ok: false, reason: "no_gaps" };
   const statusBySkill = new Map(gaps.analysis.gaps.map((g) => [g.skillId, g.status]));
@@ -149,7 +175,7 @@ async function buildForOwner(
   const { plan, titles } = first;
   const worded = first.reservedId
     ? await runReserved(db, first.reservedId, () =>
-        writePath(plan, role.title, titles, { gapAnalysisId: gaps.analysisId, weeklyHours: String(weeklyHours) }, deps.client),
+        writePath(plan, source.title, titles, { gapAnalysisId: gaps.analysisId, weeklyHours: String(weeklyHours) }, deps.client),
       )
     : { path: plan, calls: [], callId: null };
   const callId = worded.callId;

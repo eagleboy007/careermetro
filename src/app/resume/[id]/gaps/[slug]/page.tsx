@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { destinationTitle } from "@/lib/gaps/destination-title";
 import { ChevronDown } from "lucide-react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -67,7 +68,7 @@ async function Gaps({ params }: { params: Promise<{ id: string; slug: string }> 
   if (choosable && owner?.userId !== undefined) {
     try {
       const current = await currentAnalysis(owner.userId);
-      currentTitle = current ? (roleProfiles.find((r) => r.slug === current.result.roleSlug)?.title ?? null) : null;
+      currentTitle = current ? destinationTitle(current.result) : null;
     } catch (error) {
       logEvent("error", "destination_read_failed", { route: "/resume/[id]/gaps/[slug]", role: slug, ...errorFields(error) });
     }

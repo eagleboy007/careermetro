@@ -1,9 +1,10 @@
 import "server-only";
+import { destinationTitle } from "@/lib/gaps/destination-title";
 import { and, asc, count, eq, inArray, isNotNull, isNull, lt, ne, sql } from "drizzle-orm";
 import { getDb } from "@/db";
 import type { Tx } from "@/db/lock";
 import { resourceReports, resources, resourceSuggestions, rideDays, userGoals, userResources } from "@/db/schema";
-import { resources as catalog, eliteShelfEntries, roleProfiles, skillGroupMembers, skills } from "@/content";
+import { resources as catalog, eliteShelfEntries, skillGroupMembers, skills } from "@/content";
 import { eliteOn } from "@/lib/elite/store";
 import { swappedSkill } from "@/lib/goals/not-for-me";
 import { goalOnCurrentLine } from "@/lib/gaps/current";
@@ -103,9 +104,8 @@ export async function libraryFor(userId: string, now = new Date(), db: Db = getD
     doneToday: new Set(days.find((d) => d.day === today)?.taskIds ?? []),
     doneThisWeek: new Set(),
   });
-  const role = roleProfiles.find((r) => r.slug === line.result.roleSlug);
   return buildLibrary({
-    role: role?.title ?? line.result.roleSlug,
+    role: destinationTitle(line.result),
     pathHref: line.path.href,
     goals: line.goals,
     learnSkill,

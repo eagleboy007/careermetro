@@ -1,5 +1,6 @@
 import { ArrowRight, BriefcaseBusiness, Map as MapIcon, MessagesSquare, Route, Target, User } from "lucide-react";
 import Link from "next/link";
+import { pasteJobHref } from "@/lib/jobs/posting-level";
 import type { ReactNode } from "react";
 
 /** Before the resume: what is open without one. Junction comes in a later build step, so it has no link yet. */
@@ -115,7 +116,7 @@ export function SetDestinationCard({ destination }: { destination: DestinationPr
         <Link href={`${stand}#where-next`} className="inline-flex min-h-11 items-center rounded-full bg-accent px-4 text-[0.86rem] font-[550] text-on-accent hover:opacity-90">
           See roles near your level
         </Link>
-        <Link href={`/resume/${destination.resumeId}/role/other`} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-[0.86rem] font-[550] text-ink hover:bg-surface-2">
+        <Link href={pasteJobHref(destination.resumeId, destination.level)} className="inline-flex min-h-11 items-center rounded-full border border-line-strong bg-surface px-4 text-[0.86rem] font-[550] text-ink hover:bg-surface-2">
           Paste a job description
         </Link>
       </div>

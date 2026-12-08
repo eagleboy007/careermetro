@@ -90,7 +90,8 @@ export const previousLine = z.object({
 });
 
 export const mapLine = z.object({
-  role: z.object({ slug: z.string().min(1), title: z.string().min(1) }),
+  /** `postingId`: the destination is a pasted job (C26 part 5); `slug` is then its closest role. */
+  role: z.object({ slug: z.string().min(1), title: z.string().min(1), postingId: z.uuid().optional() }),
   /** Links back to the resume, gaps and path. Null in example data. */
   resumeId: z.string().min(1).nullable(),
   skillsFound: z.number().int().min(0),

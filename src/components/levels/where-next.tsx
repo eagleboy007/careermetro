@@ -16,7 +16,8 @@ const ROLE = "flex w-full min-w-0 items-center justify-between gap-3 rounded-md 
  * roles near the level (3 at the level, 3 one step up, each with its reason, no percentages), or decide later. Every
  * choice first confirms the profile as it was read, as "Looks right" does. Without a resume id (/design) nothing is saved.
  */
-export function WhereNext({ resumeId, atLevel, oneUp, level }: { resumeId?: string; atLevel: NearRole[]; oneUp: NearRole[]; level: string }) {
+/** `pasteHref`: where "Paste a job description" goes (the destination page from L6 up, C26 part 5); the check otherwise. */
+export function WhereNext({ resumeId, atLevel, oneUp, level, pasteHref }: { resumeId?: string; atLevel: NearRole[]; oneUp: NearRole[]; level: string; pasteHref?: string }) {
   const id = useId();
   const router = useRouter();
   const [open, setOpen] = useState(false);
@@ -61,7 +62,7 @@ export function WhereNext({ resumeId, atLevel, oneUp, level }: { resumeId?: stri
       <h2 id={`${id}-h`} className="font-sans text-[1.05rem] font-semibold">
         Where next?
       </h2>
-      <button type="button" className={CHOICE} disabled={busy !== null} onClick={() => go("paste", `/resume/${resumeId}/role/other`)}>
+      <button type="button" className={CHOICE} disabled={busy !== null} onClick={() => go("paste", pasteHref ?? `/resume/${resumeId}/role/other`)}>
         <FileText size={18} {...ICON} className="mt-0.5 shrink-0" />
         <span className="min-w-0 flex-1">
           <b className="block font-[550]">Paste a job description</b>

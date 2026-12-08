@@ -1,8 +1,8 @@
 import "server-only";
+import { destinationTitle } from "@/lib/gaps/destination-title";
 import { and, desc, eq, inArray } from "drizzle-orm";
 import { getDb } from "@/db";
 import { gapAnalyses, profiles, resumes } from "@/db/schema";
-import { roleProfiles } from "@/content";
 import { currentAnalysis, type CurrentAnalysis, type Db } from "@/lib/gaps/current";
 import { readLevel, shownLevel } from "@/lib/levels/level";
 import { levelInfo } from "@/lib/levels/stand";
@@ -95,7 +95,7 @@ export async function todayStateFor(
   }
 
   const result = analysis.result;
-  const role = { slug: result.roleSlug, title: roleProfiles.find((r) => r.slug === result.roleSlug)?.title ?? result.roleSlug };
+  const role = { slug: result.roleSlug, title: destinationTitle(result) };
   const today = await todayRideFor(userId, now, db, role.title, { analysis });
   if (today && (today.streak.days > 0 || today.ride.pitstop > today.ride.pitstopCount)) {
     return {
