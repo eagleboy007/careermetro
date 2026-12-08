@@ -1893,7 +1893,7 @@ export default function DesignPage() {
           </p>
           <ProfileEditor resumeId="example" initial={exampleProfile} demo />
           <p className="text-sm text-muted">Shown above the check once the resume is confirmed.</p>
-          <ResumeDownload resumeId="example" named={false} demo />
+          <ResumeDownload resumeId="example" named={false} editable demo />
           <p className="text-sm text-muted">
             The sample resume (&ldquo;Try a sample resume&rdquo; on Today): this note tops the check, and the tag also marks the Resume card on Me
             (&ldquo;Sample resume&rdquo;).

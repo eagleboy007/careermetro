@@ -1,12 +1,16 @@
 import { Download } from "lucide-react";
+import { EditInBuilder } from "./edit-in-builder";
 
 /**
  * FR-20: download the confirmed resume as PDF or Word. Plain links: the route sends the file as an attachment, and a
  * refusal (say the session expired) opens as a short page instead of a saved error file.
  * `demo` points nowhere (/design).
  */
-/** `named`: the file will carry the account's name; otherwise the person adds it. */
-export function ResumeDownload({ resumeId, named, demo = false }: { resumeId: string; named: boolean; demo?: boolean }) {
+/**
+ * `named`: the file will carry the account's name; otherwise the person adds it. `editable`: signed in, so "Edit in
+ * builder" sits next to the files (docs/plans/edit-resume-plan.md); the builder saves as it goes, so it needs an account.
+ */
+export function ResumeDownload({ resumeId, named, editable = false, demo = false }: { resumeId: string; named: boolean; editable?: boolean; demo?: boolean }) {
   const href = (format: "pdf" | "docx") => (demo ? undefined : `/api/resume/${resumeId}/export?format=${format}`);
   return (
     <section aria-labelledby="resume-download" className="flex flex-col gap-3 rounded-lg border border-line bg-surface p-4">
@@ -36,6 +40,12 @@ export function ResumeDownload({ resumeId, named, demo = false }: { resumeId: st
           </a>
         ))}
       </div>
+      {editable && (
+        <div className="flex flex-col gap-1 border-t border-line pt-3">
+          <p className="text-sm text-muted">Want to change the wording or add something? Open it in the builder with every section filled in.</p>
+          <EditInBuilder resumeId={resumeId} demo={demo} />
+        </div>
+      )}
     </section>
   );
 }

@@ -25,6 +25,8 @@ async function Review({ params }: { params: Promise<{ id: string }> }) {
 
   if (!resume) return <ResumeNotFound />;
   const named = Boolean(resumeName(owner?.userId ? await currentAccount() : null));
+  // "Edit in builder" needs an account: the builder saves as it goes.
+  const editable = Boolean(owner?.userId);
   return (
     <div className="flex flex-col gap-6">
       {resume.sample && <SampleResumeNote />}
@@ -37,10 +39,10 @@ async function Review({ params }: { params: Promise<{ id: string }> }) {
           or change anything below and confirm again.
         </p>
       )}
-      {resume.confirmed && !resume.sample && <ResumeDownload resumeId={resume.resumeId} named={named} />}
+      {resume.confirmed && !resume.sample && <ResumeDownload resumeId={resume.resumeId} named={named} editable={editable} />}
       {/* Not confirmed yet: the download appears as soon as "Looks right" saves (FR-20; the builder's review sends people here for it). */}
       {/* The sample has none: a file of it would put a made-up person's work under the person's name. */}
-      <ProfileEditor resumeId={resume.resumeId} initial={resume.profile} download={resume.confirmed || resume.sample ? undefined : { named }} />
+      <ProfileEditor resumeId={resume.resumeId} initial={resume.profile} download={resume.confirmed || resume.sample ? undefined : { named, editable }} />
     </div>
   );
 }

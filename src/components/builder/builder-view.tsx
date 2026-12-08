@@ -44,7 +44,11 @@ const SAVE_AFTER_MS = 2000;
  * enters the resume unless it came from an answer; "Suggested, not added" waits for "Yes, add it". Without actions
  * (example data, /design) nothing is saved.
  */
-export function BuilderView({ data, actions }: { data: BuilderData; actions?: BuilderActions }) {
+/**
+ * `openReview`: the page was opened by "Edit in builder" (docs/plans/edit-resume-plan.md), so it starts on the review
+ * page when every section is ready, or on the first section that still needs an answer, with what it needs.
+ */
+export function BuilderView({ data, actions, openReview = false }: { data: BuilderData; actions?: BuilderActions; openReview?: boolean }) {
   const [a, setA] = useState<BuilderAnswers>(data.answers);
   const [step, setStep] = useState(0);
   const [review, setReview] = useState<BuilderReview | null>(null);
@@ -187,6 +191,22 @@ export function BuilderView({ data, actions }: { data: BuilderData; actions?: Bu
       }
     });
   };
+
+  useEffect(() => {
+    if (!openReview) return;
+    // After the first paint, and cancelled on unmount, so a remount in development opens it once.
+    const opening = setTimeout(() => {
+      // A reload or Back shouldn't build again: the page forgets how it was opened.
+      window.history.replaceState(null, "", "/builder");
+      const first = BUILDER_SECTIONS.findIndex((s) => missing[s]);
+      if (first < 0) return toReview();
+      go(first);
+      setMessage(`${Object.entries(missing).map(([s, why]) => `${BUILDER_SECTION_LABELS[s as BuilderSection]}: ${why}`).join(" ")}`);
+    }, 0);
+    return () => clearTimeout(opening);
+    // Runs once, for the resume the builder was filled from.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   if (review)
     return (
@@ -472,8 +492,8 @@ function JobsCard({ a, set, err }: CardProps) {
                   {(id, invalid) => <input id={id} className={input} {...invalid} value={j.company} maxLength={120} onChange={(x) => patch({ company: x.target.value })} />}
                 </Field>
                 <Field label="Title" error={err(`jobs.${i}.title`)}>{(id, invalid) => <input id={id} className={input} {...invalid} value={j.title} maxLength={120} onChange={(x) => patch({ title: x.target.value })} />}</Field>
-                <Field label="From" error={err(`jobs.${i}.from`)}>{(id, invalid) => <input id={id} type="month" className={input} {...invalid} value={j.from} onChange={(x) => patch({ from: MONTH.test(x.target.value) ? x.target.value : "" })} />}</Field>
-                <Field label="To" error={err(`jobs.${i}.to`)}>
+                <Field label="From" hint={j.title && !j.from ? "Add the month you started." : undefined} error={err(`jobs.${i}.from`)}>{(id, invalid) => <input id={id} type="month" className={input} {...invalid} value={j.from} onChange={(x) => patch({ from: MONTH.test(x.target.value) ? x.target.value : "" })} />}</Field>
+                <Field label="To" hint={j.title && !j.to ? "Add the month you left, or tick \"I still work here\"." : undefined} error={err(`jobs.${i}.to`)}>
                   {(id, invalid) => (
                     <span className="flex flex-col gap-1.5">
                       <input id={id} type="month" className={input} {...invalid} disabled={j.to === "now"} value={j.to === "now" ? "" : j.to} onChange={(x) => patch({ to: MONTH.test(x.target.value) ? x.target.value : "" })} />

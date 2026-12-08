@@ -7,7 +7,8 @@ import { exportAccountData } from "@/lib/account/export";
 import { confirmProfile, getResumeForOwner, MAX_PROFILE_VERSIONS } from "@/lib/resume/store";
 import { builderAnswers, EMPTY_BUILDER_ANSWERS } from "@/lib/schemas";
 import type { RewordClient } from "./reword";
-import { BUILDER_MIME, buildResume, loadDraft, readyForGaps, reviewDraft, saveDraft } from "./store";
+import { SAMPLE_MIME } from "@/lib/resume/sample-mime";
+import { BUILDER_MIME, buildResume, fillDraftFromResume, loadDraft, readyForGaps, reviewDraft, saveDraft } from "./store";
 
 vi.mock("server-only", () => ({}));
 
@@ -186,5 +187,46 @@ describe.skipIf(!db)("builder store (database)", () => {
     await saveDraft(a, answers, { db: db!, now });
     const data = await exportAccountData(a, db!);
     expect(data?.builderDraft?.answers).toEqual(answers);
+  });
+  it("Edit in builder: fills the draft from the person's own confirmed upload, asks before replacing, never the sample", async () => {
+    const a = await person();
+    const uploaded = {
+      headline: null,
+      totalYearsExperience: 2,
+      roles: [{ title: "Security Analyst", employer: "Example Bank", start: "2023-04", end: null, highlights: ["Triaged about 40 alerts a day in Splunk."] }],
+      skills: [{ name: "Splunk", lastUsed: null, evidence: ["Triaged about 40 alerts a day in Splunk."] }],
+      education: [{ qualification: "B.Sc. Computer Science", institution: "Example College", year: "2022" }],
+      certifications: [],
+    };
+    const upload = async (mimeType: string, confirmed: boolean, userId = a) => {
+      const [r] = await db!.insert(schema.resumes).values({ userId, mimeType, sizeBytes: 100, status: "parsed" }).returning({ id: schema.resumes.id });
+      await db!.insert(schema.profiles).values({ resumeId: r.id, version: 1, data: uploaded, confirmedByUser: confirmed });
+      return r.id;
+    };
+    const pdf = await upload("application/pdf", true);
+
+    // Someone else's resume, an unconfirmed one and the sample can't be filled from.
+    expect(await fillDraftFromResume(await person(), pdf, { replace: true }, { db: db!, now })).toEqual({ ok: false, error: "no_resume" });
+    expect(await fillDraftFromResume(a, await upload("application/pdf", false), { replace: true }, { db: db!, now })).toEqual({ ok: false, error: "no_resume" });
+    expect(await fillDraftFromResume(a, await upload(SAMPLE_MIME, true), { replace: true }, { db: db!, now })).toEqual({ ok: false, error: "no_resume" });
+
+    expect(await fillDraftFromResume(a, pdf, { replace: false }, { db: db!, now })).toEqual({ ok: true });
+    const filled = await loadDraft(a, db!);
+    expect(filled.resumeId).toBeNull();
+    expect(filled.answers.jobs[0]).toMatchObject({ company: "Example Bank", title: "Security Analyst", from: "2023-04", to: "now", did: "Triaged about 40 alerts a day in Splunk." });
+    expect(filled.answers.tools).toEqual(["Splunk"]);
+
+    // Saved answers are kept unless the person presses Replace.
+    await saveDraft(a, answers, { db: db!, now });
+    expect(await fillDraftFromResume(a, pdf, { replace: false }, { db: db!, now })).toEqual({ ok: false, error: "has_draft" });
+    expect((await loadDraft(a, db!)).answers).toEqual(answers);
+    expect(await fillDraftFromResume(a, pdf, { replace: true }, { db: db!, now })).toEqual({ ok: true });
+    expect((await loadDraft(a, db!)).answers.jobs[0].company).toBe("Example Bank");
+
+    // The upload stays as it was, and building from the filled answers makes a new builder resume.
+    const built = await buildResume(a, { db: db!, now, client: client(new Error("down")).client });
+    if (!built.ok) throw new Error(built.error);
+    expect(built.resumeId).not.toBe(pdf);
+    expect((await getResumeForOwner(pdf, { userId: a }, db!))?.profile).toMatchObject(uploaded);
   });
 });

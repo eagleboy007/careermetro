@@ -3049,6 +3049,15 @@ await step("builder: seven sections, one click each, and Review drops the model'
     await q.getByRole("heading", { name: "Download your resume" }).waitFor({ timeout: 15000 });
     const pdf = await api(q, "get", BASE + (await q.getByRole("link", { name: "PDF", exact: true }).getAttribute("href")));
     if (pdf.status() !== 200 || !(await pdf.body()).subarray(0, 5).toString("latin1").startsWith("%PDF-")) throw new Error(`the built resume's PDF download gave ${pdf.status()}`);
+    // Edit in builder (docs/plans/edit-resume-plan.md): with answers already saved it asks first, inline; Replace fills
+    // the builder from this resume. This person hasn't worked and a resume carries no "where you are now", so it opens on
+    // the Role section with what is missing instead of the review, and the project typed earlier is filled in.
+    await q.getByRole("button", { name: "Edit in builder" }).click();
+    await q.getByRole("button", { name: "Replace your saved answers with this resume" }).click();
+    await q.waitForURL(/\/builder/, { timeout: 15000 });
+    await section("Role").waitFor({ timeout: 15000 });
+    await q.getByText("Pick where you are now.", { exact: false }).first().waitFor({ timeout: 5000 });
+    if (new URL(q.url()).search) throw new Error("the builder kept ?from=resume after opening, so a reload would build again");
   } finally {
     await ctxB.close();
   }
