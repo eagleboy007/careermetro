@@ -264,14 +264,6 @@
     "addedOn": "2026-10-20"
   },
   {
-    "company": "Genesis Global",
-    "ats": "lever",
-    "token": "genesis",
-    "careersUrl": "https://jobs.lever.co/genesis",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
-  },
-  {
     "company": "ValGenesis",
     "ats": "lever",
     "token": "valgenesis",
@@ -289,11 +281,11 @@
   },
   {
     "company": "Sophos",
-    "ats": "lever",
+    "ats": "ashby",
     "token": "sophos",
-    "careersUrl": "https://jobs.lever.co/sophos",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
+    "careersUrl": "https://jobs.ashbyhq.com/sophos",
+    "addedBy": "Development (moved to Ashby; checked by the board check)",
+    "addedOn": "2026-12-08"
   },
   {
     "company": "Dun & Bradstreet",
@@ -308,14 +300,6 @@
     "ats": "lever",
     "token": "levelai",
     "careersUrl": "https://jobs.lever.co/levelai",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
-  },
-  {
-    "company": "ConverseNow.ai",
-    "ats": "lever",
-    "token": "ConverseNow",
-    "careersUrl": "https://jobs.lever.co/ConverseNow",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-20"
   },
@@ -364,14 +348,6 @@
     "ats": "greenhouse",
     "token": "adyen",
     "careersUrl": "https://job-boards.greenhouse.io/adyen",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
-  },
-  {
-    "company": "SmartBear",
-    "ats": "greenhouse",
-    "token": "smartbear",
-    "careersUrl": "https://job-boards.greenhouse.io/smartbear",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-20"
   },
@@ -540,14 +516,6 @@
     "ats": "ashby",
     "token": "signoz",
     "careersUrl": "https://jobs.ashbyhq.com/signoz",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
-  },
-  {
-    "company": "Playpower Labs",
-    "ats": "ashby",
-    "token": "playpowerlabs",
-    "careersUrl": "https://jobs.ashbyhq.com/playpowerlabs",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-20"
   },
@@ -889,11 +857,11 @@
   },
   {
     "company": "Arkose Labs",
-    "ats": "greenhouse",
+    "ats": "ashby",
     "token": "arkoselabs",
-    "careersUrl": "https://job-boards.greenhouse.io/arkoselabs",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
+    "careersUrl": "https://jobs.ashbyhq.com/arkoselabs",
+    "addedBy": "Development (moved to Ashby; checked by the board check)",
+    "addedOn": "2026-12-08"
   },
   {
     "company": "DeepIntent",
@@ -1236,14 +1204,6 @@
     "ats": "greenhouse",
     "token": "speechify",
     "careersUrl": "https://job-boards.greenhouse.io/speechify",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-26"
-  },
-  {
-    "company": "Fospha",
-    "ats": "greenhouse",
-    "token": "fosphamarketing",
-    "careersUrl": "https://job-boards.greenhouse.io/fosphamarketing",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-26"
   },
