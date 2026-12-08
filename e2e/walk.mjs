@@ -278,7 +278,13 @@ await step("C26 Where you stand: the level, the facts behind it and one step, on
   try {
     await p.goto(`${BASE}/resume/${id}/stand`);
     await settled();
-    await p.getByRole("heading", { name: /here is where you stand\.$/ }).waitFor({ timeout: 10000 });
+    // "Asha, here is where you stand." with a name, "Here is where you stand." without one.
+    await p
+      .getByRole("heading", { name: /here is where you stand\.$/i })
+      .waitFor({ timeout: 10000 })
+      .catch(async (e) => {
+        throw new Error(`no Where you stand heading; the page's h1 reads "${await p.locator("h1").first().textContent().catch(() => "none")}" (${e.message})`);
+      });
     await p.getByRole("heading", { name: "Behind your level" }).waitFor({ timeout: 5000 });
     if ((await p.getByRole("list", { name: "Levels L1 to L8" }).locator('[aria-current="step"]').count()) !== 1) throw new Error("the ladder marks no level");
     await a11y("where-you-stand");
