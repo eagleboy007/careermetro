@@ -2,7 +2,7 @@
 
 This page is the current state only: read it first, then the one plan file the task needs. At the end of every task, change it in 2–3 lines in the same PR. Facts carry a PR or doc link. Everything this page held up to 2026-10-31 (each merged feature, test-run fix and feed change, word for word) is in [`docs/plans/status-history-2026-10.md`](plans/status-history-2026-10.md). How to work is in `.claude/skills/careermetro-dev/SKILL.md`.
 
-Last updated: 2026-11-26 (C26 part 4: the upload opens Where you stand; Where next? offers a pasted job, roles near the level and Decide later, each confirming the profile as read; Today shows Set your destination until a line is drawn; the target role chips are gone and FR-8 says so)
+Last updated: 2026-12-08 (C26 parts 2 to 4 merged in PRs 321, 326, 327; parse eval runs a fixed 40-resume sample on PRs, full set by hand; Edit my resume planned)
 
 ## Live (https://careermetro.vercel.app)
 
@@ -16,7 +16,9 @@ Last updated: 2026-11-26 (C26 part 4: the upload opens Where you stand; Where ne
 
 ## In progress
 
-- C26 sign-up without a target role (Milin approved the flow 2026-11-17 and the design 2026-11-18; `docs/plans/signup-levels-plan.md`): part 1 (level data, Director roles) merged in PR 320; part 2 (parse v4, level code) in PR 321; part 3 (Where you stand, level step, title picker, migration 0060) and part 4 (Where next, Set your destination, no role chips) next; then Where you stand, Where next and the Today "Set your destination" card, then a pasted job as the main destination for L6 and up.
+- C26 sign-up without a target role (`docs/plans/signup-levels-plan.md`): parts 1 to 4 merged (PRs 320, 321, 326, 327). Part 5 next: an addendum first, then a pasted job as the main destination for L6 and up.
+- Edit my resume (`docs/plans/edit-resume-plan.md`, approved by Project manager 2 for Milin 2026-12-08): fill the builder from the confirmed profile, "Edit in builder" next to Download; no migration, no prompt change. Build next, one PR.
+- AI eval spend cap (Milin 2026-12-08): $50 in total; $19.21 used. PRs run the 40-resume parse sample (about $2); the full set (about $17) only by hand and only within the cap.
 - Scale check (`docs/scale-check.md`, `.github/workflows/scale.yml`, CI Postgres only): 10,000 synthetic members, page p95 budget 2.5 s, crons at 80% of maxDuration. Open: the events digest may never reach people behind opted-in members with no event that week.
 - CSP: the host allow-list policy is report-only (`src/proxy.ts`, `src/lib/csp.ts`); the walk prints `CSP: none` or each violation. Enforcing waits on the log drain and on Milin (`docs/dev/security-sweep-2026-10-20.md`).
 - Expert review pack (pending item 27): `node scripts/review/build-review-pack.mjs` writes `docs/review/pack/`; every role, certificate and question above waits on it.
