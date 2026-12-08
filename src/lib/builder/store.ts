@@ -9,9 +9,12 @@ import { HEALTH_PURPOSE } from "@/lib/health";
 import { logEvent } from "@/lib/log";
 import { LIMITS as PARSE_LIMITS } from "@/lib/resume/ingest";
 import { nameHashes } from "@/lib/resume/name-match";
-import { MAX_PROFILE_VERSIONS } from "@/lib/resume/store";
 import { builderAnswers, builderMissing, EMPTY_BUILDER_ANSWERS, type BuilderAnswers, type BuilderIssues, type BuilderReword } from "@/lib/schemas";
 import { LIMITS, takeShared } from "@/lib/shared-limit";
+import { roleProfiles } from "@/content";
+import { currentAnalysis } from "@/lib/gaps/current";
+import { getResumeForOwner, MAX_PROFILE_VERSIONS } from "@/lib/resume/store";
+import { answersFromProfile } from "./from-profile";
 import { buildProfile, checkedLines, type BuilderLines } from "./profile";
 import { BUILD_MODEL, rewordAnswers, type RewordClient } from "./reword";
 
@@ -26,7 +29,7 @@ type Deps = { db?: Db; now?: Date; client?: RewordClient };
 /** A built resume: no file, so a type of its own instead of a file type. */
 export const BUILDER_MIME = "application/vnd.careermetro.builder+json";
 
-export type BuilderError = "limit" | "invalid" | "not_ready" | "not_true" | "no_account" | "too_many" | "busy";
+export type BuilderError = "limit" | "invalid" | "not_ready" | "not_true" | "no_account" | "too_many" | "busy" | "no_resume";
 export const BUILDER_ERROR_TEXT: Record<BuilderError, string> = {
   limit: "That's a lot of changes at once. Your answers are kept on this page; please wait a few minutes and try again.",
   invalid: "Some answers need a look. Check the fields marked in red.",
@@ -35,6 +38,7 @@ export const BUILDER_ERROR_TEXT: Record<BuilderError, string> = {
   no_account: "Please sign in again.",
   too_many: "This resume has been saved as many times as it can be. Download it, or upload it as a new resume.",
   busy: "Your resume is being written in another tab. Please try again in a moment.",
+  no_resume: "We couldn't open that resume in the builder. Confirm it first, then try again.",
 };
 
 const fail = (error: BuilderError) => ({ ok: false as const, error });
@@ -207,6 +211,36 @@ export async function reviewDraft(userId: string, raw: unknown, deps: Deps = {})
   const saved = await saveDraft(userId, raw, { ...deps, db, now, counted: false });
   if (!saved.ok) return saved;
   return buildResume(userId, { ...deps, db, now });
+}
+
+const ROLE_SLUGS = new Set(roleProfiles.map((r) => r.slug));
+
+export type FillResult = { ok: true } | { ok: false; error: "has_draft" | BuilderError };
+
+/**
+ * Edit my resume (docs/plans/edit-resume-plan.md): fills the person's draft from one of their own confirmed resumes,
+ * never the sample. Saved answers are replaced only with `replace`; without it a draft with answers comes back as
+ * `has_draft` and nothing changes. The draft is unlinked from any earlier built resume, so the next Review makes a
+ * new one and the uploaded resume stays as it is. Counts as one save. Logs counts only, never the answers.
+ */
+export async function fillDraftFromResume(userId: string, resumeId: string, opts: { replace: boolean }, deps: Deps = {}): Promise<FillResult> {
+  const db = deps.db ?? getDb();
+  const now = deps.now ?? new Date();
+  const resume = await getResumeForOwner(resumeId, { userId }, db);
+  if (!resume || resume.sample || !resume.confirmed) return fail("no_resume");
+  if (!opts.replace) {
+    const draft = await loadDraft(userId, db);
+    if (JSON.stringify(draft.answers) !== JSON.stringify(EMPTY_BUILDER_ANSWERS)) return { ok: false, error: "has_draft" };
+  }
+  const slug = (await currentAnalysis(userId, db))?.result.roleSlug ?? null;
+  const { answers, counts } = answersFromProfile(resume.profile, { roleSlug: slug && ROLE_SLUGS.has(slug) ? slug : null });
+  if (!(await takeShared(LIMITS.builderSavesPerUserHour, userId, { db, now: now.getTime() }))) return fail("limit");
+  await db
+    .insert(resumeDrafts)
+    .values({ userId, answers, resumeId: null, updatedAt: now })
+    .onConflictDoUpdate({ target: resumeDrafts.userId, set: { answers, resumeId: null, updatedAt: now } });
+  logEvent("info", "builder_filled_from_resume", counts);
+  return { ok: true };
 }
 
 /** For Download your data: the draft as stored. */

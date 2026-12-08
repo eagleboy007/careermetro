@@ -161,7 +161,7 @@ export function ProfileEditor({
   resumeId: string;
   initial: Profile;
   demo?: boolean;
-  download?: { named: boolean };
+  download?: { named: boolean; editable?: boolean };
 }) {
   const [profile, setProfile] = useState<Profile>(initial);
   const [newSkill, setNewSkill] = useState("");
@@ -401,7 +401,7 @@ export function ProfileEditor({
                 </div>
               )}
             </div>
-            {download && !demo && <ResumeDownload resumeId={resumeId} named={download.named} />}
+            {download && !demo && <ResumeDownload resumeId={resumeId} named={download.named} editable={download.editable} />}
           </>
         ) : (
           <Button type="button" onClick={save} disabled={state.kind === "saving"} className="self-start">

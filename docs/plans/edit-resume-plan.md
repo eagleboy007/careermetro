@@ -55,3 +55,12 @@ The model sees only what it sees today: the free-text answers, through `prompts/
 - A built resume can never claim more than the upload: tools come from the confirmed profile, lines from the person's own text, and reworded lines are checked.
 - Replacing saved answers needs a press; keeping them is the default.
 - The original upload is untouched, so the person can always go back to it.
+
+## Built (2026-12-08, Development 5)
+
+- **Decided by Development:** the fill unlinks the draft from any earlier built resume (`resume_drafts.resume_id` set to null), so the next Review makes a new built resume instead of adding a version to an older one; the older built resume stays as it was.
+- The builder keeps at most 4 lines per job or project (`BUILDER_LINES_MAX`), so a role with more highlights shows its first ones up to the 600-character answer; the person can edit them.
+- The "add the month" notes are field hints on any job row with a title and no month, so they show for typed rows too.
+- Built skills carry no evidence lines (as for any built resume, `profileFromAnswers`): a skill's line stays in its job's "What you did", and the matcher reads it from the resume text.
+- Opening on the review is a Review press: it uses one of the person's 5 rewords a day when the model is used, and makes a new built resume waiting for the confirm step.
+- The page opened by "Edit in builder" forgets `?from=resume` at once, so a reload doesn't build again.

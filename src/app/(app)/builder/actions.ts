@@ -3,7 +3,7 @@
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { currentAccount } from "@/lib/auth/server";
-import { BUILDER_ERROR_TEXT, readyForGaps, reviewDraft, saveDraft } from "@/lib/builder/store";
+import { BUILDER_ERROR_TEXT, fillDraftFromResume, readyForGaps, reviewDraft, saveDraft } from "@/lib/builder/store";
 import type { BuilderActions } from "@/lib/builder/types";
 
 /*
@@ -39,3 +39,17 @@ export const checkMyGaps: BuilderActions["gaps"] = async (resumeId, truthful) =>
   // The same confirm step and gap match as an upload.
   redirect(`/resume/${resumeId}`);
 };
+
+/**
+ * "Edit in builder" on a confirmed resume (docs/plans/edit-resume-plan.md): fills the draft from it and opens the
+ * builder's review. Returns "has_draft" when saved answers would be replaced and `replace` wasn't pressed, or the
+ * words to show when it can't.
+ */
+export async function editInBuilder(resumeId: string, replace: boolean): Promise<{ hasDraft: true } | { error: string }> {
+  if (!z.uuid().safeParse(resumeId).success) return { error: BUILDER_ERROR_TEXT.no_resume };
+  const account = await currentAccount();
+  if (!account) return { error: SIGN_IN };
+  const filled = await fillDraftFromResume(account.id, resumeId, { replace: replace === true });
+  if (!filled.ok) return filled.error === "has_draft" ? { hasDraft: true } : { error: BUILDER_ERROR_TEXT[filled.error] };
+  redirect("/builder?from=resume");
+}

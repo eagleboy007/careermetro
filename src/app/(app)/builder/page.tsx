@@ -15,24 +15,27 @@ import { checkMyGaps, reviewBuiltResume, saveBuilderDraft } from "./actions";
 export const metadata: Metadata = { title: "Build your resume · CareerMetro", robots: { index: false } };
 
 /** Build your resume (FR-36, handoff 12k). Without accounts (the example preview) it shows example answers and saves nothing. */
-async function Builder() {
+async function Builder({ searchParams }: { searchParams: PageProps<"/builder">["searchParams"] }) {
   await connection();
   const accounts = !!authConfig() || testSignInEnabled();
   const account = accounts ? await currentAccount() : null;
   if (!account) return <BuilderView data={{ ...exampleBuilder, roles, roleTools, roleLinks }} />;
   const { answers } = await loadDraft(account.id);
+  // "Edit in builder" on a resume (docs/plans/edit-resume-plan.md) opens on the review page.
+  const openReview = (await searchParams).from === "resume";
   return (
     <BuilderView
+      openReview={openReview}
       data={{ answers, name: displayName(account.name), roles, roleTools, roleLinks }}
       actions={{ save: saveBuilderDraft, review: reviewBuiltResume, gaps: checkMyGaps }}
     />
   );
 }
 
-export default function BuilderPage() {
+export default function BuilderPage({ searchParams }: PageProps<"/builder">) {
   return (
     <Suspense fallback={<PageLoading />}>
-      <Builder />
+      <Builder searchParams={searchParams} />
     </Suspense>
   );
 }
