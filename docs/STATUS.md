@@ -16,7 +16,8 @@ Last updated: 2026-12-08 (Edit my resume: "Edit in builder" next to Download fil
 
 ## In progress
 
-- C26 sign-up without a target role (Milin approved the flow 2026-11-17 and the design 2026-11-18; `docs/plans/signup-levels-plan.md`): part 1 (level data, Director roles) merged in PR 320; part 2 (parse v4, level code) in PR 321; part 3 (Where you stand, level step, title picker, migration 0060) and part 4 (Where next, Set your destination, no role chips) next; then Where you stand, Where next and the Today "Set your destination" card, then a pasted job as the main destination for L6 and up.
+- C26 sign-up without a target role (`docs/plans/signup-levels-plan.md`): parts 1 to 4 merged (PRs 320, 321, 326, 327). Part 5 next: an addendum first, then a pasted job as the main destination for L6 and up.
+- AI eval spend cap (Milin 2026-12-08): $50 in total; $19.21 used. PRs run the 40-resume parse sample (about $2); the full set (about $17) only by hand and only within the cap.
 - Scale check (`docs/scale-check.md`, `.github/workflows/scale.yml`, CI Postgres only): 10,000 synthetic members, page p95 budget 2.5 s, crons at 80% of maxDuration. Open: the events digest may never reach people behind opted-in members with no event that week.
 - CSP: the host allow-list policy is report-only (`src/proxy.ts`, `src/lib/csp.ts`); the walk prints `CSP: none` or each violation. Enforcing waits on the log drain and on Milin (`docs/dev/security-sweep-2026-10-20.md`).
 - Expert review pack (pending item 27): `node scripts/review/build-review-pack.mjs` writes `docs/review/pack/`; every role, certificate and question above waits on it.
