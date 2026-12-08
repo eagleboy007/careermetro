@@ -1685,7 +1685,6 @@
     "category": "web",
     "aliases": [
       "android sdk",
-      "android studio",
       "jetpack compose",
       "android apps"
     ],
@@ -14551,7 +14550,6 @@
       "analog ic layout",
       "mixed-signal layout",
       "ams layout",
-      "cadence virtuoso",
       "virtuoso layout",
       "virtuoso layout editor",
       "virtuoso vle",

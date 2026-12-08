@@ -284,10 +284,11 @@ describe.skipIf(!db)("Credly check (database)", () => {
     it("never lets Verified outlive the badge: the expiry becomes the earlier of the typed date and Credly's", async () => {
       const cases: [string | null, string | null, string | null][] = [
         // typed, Credly's, stored after verifying
-        ["2028-03-01", "2027-01-01", "2027-01-01"],
-        [null, "2027-01-01", "2027-01-01"],
-        ["2026-12-01", "2027-01-01", "2026-12-01"],
-        ["2028-03-01", null, "2028-03-01"],
+        // Dates well ahead, so none passes and turns the goal to "renew" (2026-12-08: "2026-12-01" did).
+        ["2038-03-01", "2037-01-01", "2037-01-01"],
+        [null, "2037-01-01", "2037-01-01"],
+        ["2036-12-01", "2037-01-01", "2036-12-01"],
+        ["2038-03-01", null, "2038-03-01"],
         [null, null, null],
       ];
       for (const [i, [typed, theirs, stored]] of cases.entries()) {

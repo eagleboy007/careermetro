@@ -48,7 +48,7 @@ Tokens live in `src/app/globals.css` and are exposed to Tailwind as `bg`, `surfa
 - `npm run dev` — local app at http://localhost:3000
 - `npm run db:generate` — create a migration after changing `src/db/schema.ts`
 - `npm run db:migrate` — apply migrations to `DATABASE_URL`
-- `npm run eval:parse` — run the parse prompt over `fixtures/evals` with the real API (needs `ANTHROPIC_API_KEY`, about $1)
-- `npm run eval:explain` — run the explain-gaps prompt over the matcher's gaps for `fixtures/evals` with the real API (needs `ANTHROPIC_API_KEY`, about $1; never in CI)
+- `npm run eval:parse` — run the parse prompt over `fixtures/evals` with the real API (needs `ANTHROPIC_API_KEY`; about 5 cents a resume, so about $17 for the ~370 eval resumes as of 2026-12-08)
+- `npm run eval:explain` — run the explain-gaps prompt over the matcher's gaps for `fixtures/evals` with the real API (needs `ANTHROPIC_API_KEY`; the cost grows with the eval set, now ~370 resumes, so several dollars or more; never in CI)
 - `npm run eval:build` — run the build-resume prompt over the synthetic answers in `fixtures/evals/builder` with the real API (needs `ANTHROPIC_API_KEY`, a few cents; never in CI)
 - `npm run eval:mock` — run the mock-interview prompt over the synthetic answers in `fixtures/evals/mock` with the real API (needs `ANTHROPIC_API_KEY`, a few cents; never in CI)

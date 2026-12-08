@@ -1,6 +1,7 @@
 name: Parse eval
 
-# Runs the real resume-parse prompt over the synthetic eval resumes (AI-4). It costs about $1 a run,
+# Runs the real resume-parse prompt over the synthetic eval resumes (AI-4). It costs about 5 cents a resume
+# (about $17 for the ~370 resumes as of 2026-12-08),
 # so it runs only when the parser, its prompt or the eval set changes, or by hand.
 on:
   pull_request:
