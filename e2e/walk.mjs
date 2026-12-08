@@ -291,7 +291,7 @@ await step("C26 Where you stand: the level, the facts behind it and one step, on
     await p.getByRole("heading", { name: "Behind your level" }).waitFor({ timeout: 5000 });
     if ((await p.getByRole("list", { name: "Levels L1 to L8" }).locator('[aria-current="step"]').count()) !== 1) throw new Error("the ladder marks no level");
     await a11y("where-you-stand");
-    await p.getByRole("button", { name: "One step up" }).click();
+    await p.getByRole("button", { name: "One step up", exact: true }).click();
     await p.getByText(/^Moved one step up on /).waitFor({ timeout: 10000 });
     await p.reload();
     await settled();
