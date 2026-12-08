@@ -33,6 +33,8 @@ describe.skipIf(!process.env.ANTHROPIC_API_KEY)("parse eval", () => {
       loadEvalCases(),
       parseCase,
       { promptVersion: loadPrompt("parse-resume").id, model: PARSE_MODEL },
+      // 8 calls at a time keeps the ~370 cases inside the eval timeout; EVAL_CONCURRENCY overrides it.
+      Number(process.env.EVAL_CONCURRENCY ?? 8),
     );
 
     const summary = formatParseEval(report);
