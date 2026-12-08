@@ -1,7 +1,9 @@
 import { z } from "zod";
+import { LEVELS, TITLE_LABEL_MAX } from "./constants";
+
+export { LEVELS };
 
 /** Career levels L1 to L8 (C26, docs/plans/signup-levels-plan.md). The level comes from resume facts, never a title. */
-export const LEVELS = ["L1", "L2", "L3", "L4", "L5", "L6", "L7", "L8"] as const;
 export const levelId = z.enum(LEVELS);
 export type LevelId = z.infer<typeof levelId>;
 
@@ -62,3 +64,18 @@ export const roleLevelsFile = z
   })
   .strict();
 export type RoleLevelsFile = z.infer<typeof roleLevelsFile>;
+
+/** "Not quite right?" on Where you stand: one step down or up, once per resume. */
+export const levelStep = z.union([z.literal(-1), z.literal(1)]);
+export type LevelStep = z.infer<typeof levelStep>;
+export const levelStepRequest = z.object({ step: levelStep }).strict();
+
+/**
+ * The title the person picks or types on Where you stand: a label shown next to the level and on Me, never read by the
+ * matcher or the level code. Spaces are tidied; an empty title clears it.
+ */
+export const titleLabel = z
+  .string()
+  .transform((s) => s.replace(/\s+/g, " ").trim())
+  .pipe(z.string().max(TITLE_LABEL_MAX));
+export const titleLabelRequest = z.object({ title: titleLabel }).strict();

@@ -31,7 +31,7 @@ import { consents, gapAnalyses, gapProofs, jobChecks, jobDescriptions, paths, pa
 type Db = ReturnType<typeof getDb>;
 
 /** Bumped when the shape of the download changes, so a person comparing two downloads can tell. */
-export const EXPORT_VERSION = 40;
+export const EXPORT_VERSION = 41;
 
 /**
  * Everything we hold about the person, for "Download your data" (DPDP Act right to access). The original resume file
@@ -60,7 +60,19 @@ export async function exportAccountData(userId: string, db: Db = getDb(), now = 
 
   const resumeRows = await db
     // screening: the FR-34 layout flags and heading codes found at upload (counts and codes, never text).
-    .select({ id: resumes.id, createdAt: resumes.createdAt, status: resumes.status, mimeType: resumes.mimeType, sizeBytes: resumes.sizeBytes, screening: resumes.screening, source: resumes.source })
+    // levelStep, levelSteppedAt and titleLabel (version 41, C26): "Not quite right?" and the title picked on Where you stand.
+    .select({
+      id: resumes.id,
+      createdAt: resumes.createdAt,
+      status: resumes.status,
+      mimeType: resumes.mimeType,
+      sizeBytes: resumes.sizeBytes,
+      screening: resumes.screening,
+      source: resumes.source,
+      levelStep: resumes.levelStep,
+      levelSteppedAt: resumes.levelSteppedAt,
+      titleLabel: resumes.titleLabel,
+    })
     .from(resumes)
     .where(eq(resumes.userId, userId))
     .orderBy(asc(resumes.createdAt));

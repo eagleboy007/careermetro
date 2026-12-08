@@ -269,6 +269,46 @@ await step("gaps say how often postings ask for a skill, where we measured it", 
   const labels = await p.locator("article").getByText(/^Asked in (\d+|fewer than 1) of 10 postings$/).count();
   if (labels < 1) throw new Error("no gap says how often postings ask for it");
 });
+// C26 (docs/plans/signup-levels-plan.md section 5): Where you stand shows the level from the resume facts, the ladder and the
+// facts behind it; "Not quite right?" moves it one step, once, and a reload keeps the move with no more buttons.
+await step("C26 Where you stand: the level, the facts behind it and one step, once", async () => {
+  const back = p.url();
+  const id = /\/resume\/([0-9a-f-]+)\//.exec(back)?.[1];
+  if (!id) throw new Error("no resume id in " + back);
+  try {
+    await p.goto(`${BASE}/resume/${id}/stand`);
+    await settled();
+    // "Asha, here is where you stand." with a name, "Here is where you stand." without one.
+    await p
+      .getByRole("heading", { name: /here is where you stand\.$/i })
+      .waitFor({ timeout: 10000 })
+      .catch(async (e) => {
+        throw new Error(`no Where you stand heading; the page's h1 reads "${await p.locator("h1").first().textContent().catch(() => "none")}" (${e.message})`);
+      });
+    await p.getByRole("heading", { name: "Behind your level" }).waitFor({ timeout: 5000 });
+    if ((await p.getByRole("list", { name: "Levels L1 to L8" }).locator('[aria-current="step"]').count()) !== 1) throw new Error("the ladder marks no level");
+    await a11y("where-you-stand");
+    await p.getByRole("button", { name: "One step up" }).click();
+    await p.getByText(/^Moved one step up on /).waitFor({ timeout: 10000 });
+    await p.reload();
+    await settled();
+    await p.getByText(/^Moved one step up on /).waitFor({ timeout: 10000 });
+    if (await p.getByRole("button", { name: /^One step (up|down)$/ }).count()) throw new Error("a second step is offered");
+    await shot("where-you-stand");
+    await p.setViewportSize({ width: 390, height: 844 });
+    await p.emulateMedia({ colorScheme: "dark" });
+    await p.reload();
+    await settled();
+    const over = await p.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 1) throw new Error(`Where you stand (dark) scrolls sideways at 390px (${over}px)`);
+    await a11y("where-you-stand-phone-dark");
+  } finally {
+    await p.setViewportSize({ width: 1280, height: 900 });
+    await p.emulateMedia({ colorScheme: "light" });
+    await p.goto(back);
+    await settled();
+  }
+});
 await step("screening check: keywords, layout and headings for the uploaded PDF, and nothing added without a yes", async () => {
   // FR-34 (dev/resume-check-plan.md). The walk uploaded a one-column PDF with standard headings.
   const check = p.locator('section[aria-labelledby="screening-check"]');
@@ -1000,7 +1040,7 @@ if (process.env.DATABASE_URL) {
       await p.waitForFunction(() => document.querySelector("fieldset[data-map-share]")?.disabled === false, null, { timeout: 10000 });
       await a11y("on-your-line-me");
       const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-      if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+      if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
       if (data.settings?.showOnMap !== true) throw new Error("the download lacks showOnMap");
       // Bina is a connection, so she is in the Network part of the download (FR-49); the others on the pitstop are not.
       if (/Chetan|Asha Kulkarni/.test(JSON.stringify(data))) throw new Error("the download names other people on the pitstop");
@@ -1922,7 +1962,7 @@ await step("job search: off pauses Departures, Arrivals and Today's board, back 
   await notice.getByText(/^Last working day: /).waitFor({ timeout: 10000 });
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
   const js = data.jobSearch;
-  if (data.exportVersion !== 40 || js?.lookingForAJob !== true || js?.noticeDays !== 60 || js?.resignedOn !== resigned) throw new Error("the download lacks the job search values");
+  if (data.exportVersion !== 41 || js?.lookingForAJob !== true || js?.noticeDays !== 60 || js?.resignedOn !== resigned) throw new Error("the download lacks the job search values");
   await ready("Change").waitFor({ timeout: 10000 });
   await notice.getByRole("button", { name: "Change", exact: true }).click();
   await ready("Stop the countdown").waitFor({ timeout: 10000 });
@@ -2268,7 +2308,7 @@ await step("account settings part 2: username, privacy and pay saved, never on t
 
   // The download has it all.
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-  if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+  if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
   if (data.account.username !== handle || data.account.headline !== "Data work, moving into analytics") throw new Error("download lacks username or headline");
   if (data.pay?.currentLakh !== 4.2 || data.pay?.expectedLakh !== 6) throw new Error("download lacks pay");
   if (data.settings?.visibility !== "signed_in") throw new Error("download lacks privacy settings");
@@ -2426,7 +2466,7 @@ await step("settings columns: message requests off, Open to work in filters Depa
     await p.emulateMedia({ colorScheme: "light" });
 
     const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
     if (data.settings?.messageRequests !== false) throw new Error("the download lacks message requests off");
     if (JSON.stringify(data.settings?.openToWorkIn) !== JSON.stringify(["Remote", "Pune"])) throw new Error("the download lacks Open to work in");
     if (JSON.stringify(data.availability?.usuallyFree) !== JSON.stringify(["mon 17:00", "mon 18:00"])) throw new Error("the download lacks Usually free");
@@ -2590,7 +2630,7 @@ await step("me editing: add, edit and delete a role, education, a story and inte
 
   // The download has what is left: one interest.
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-  if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+  if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
   if (data.interests?.map((x) => x.name).join() !== "Photography" || data.stories?.length || data.meRoles?.length || data.meEducation?.length) throw new Error("the download doesn't match Me");
 
   await p.emulateMedia({ colorScheme: "dark" });
@@ -3076,7 +3116,7 @@ await step("elite: turn it on from /elite, see it in the menu and on the profile
     await plan.getByRole("link", { name: "See Elite", exact: true }).waitFor();
     await axeOn(q, "elite-settings-free");
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
     if (data.plan?.plan !== "free" || data.plan.eliteSince !== null || data.plan.badgeShown !== false) throw new Error("the download's plan is wrong: " + JSON.stringify(data.plan));
     await q.goto(BASE + "/me");
     await q.getByRole("region", { name: "Your plan" }).getByText("You're on Free", { exact: true }).waitFor({ timeout: 15000 });
@@ -3174,7 +3214,7 @@ await step("mock: the bank opens 5 on Free; with Elite, a timed test and its rev
     await drills.getByText("Show answer").first().waitFor({ timeout: 5000 });
     await axeOn(q, "library-elite-on");
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
     if (data.timedTests?.length !== 1 || typeof data.timedTests[0].right !== "number" || !data.timedTests[0].endedAt) throw new Error("the download's timed test is wrong");
   } finally {
     await ctxM.close();
@@ -3283,7 +3323,7 @@ await step("mock interview: a full round with follow-ups, answered, ended, with 
     await axeOn(q, "mock-interview-feedback");
 
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 40) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
     const round = data.mockSessions?.[0];
     if (data.mockSessions?.length !== 1 || round.length !== "full" || !round.endedAt || round.answers?.length !== 3 || !round.summary) throw new Error("the download's mock interview is wrong");
     const ups = round.answers.map((a) => a.followUp);

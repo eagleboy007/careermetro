@@ -100,6 +100,8 @@ import { EliteView } from "@/components/elite/elite-view";
 import { MePlanCard } from "@/components/elite/me-plan-card";
 import { PlanCard } from "@/components/settings/plan-card";
 import { MockView } from "@/components/mock/mock-view";
+import { WhereYouStand } from "@/components/levels/where-you-stand";
+import { buildStandView, levelNames } from "@/lib/levels/stand";
 import { exampleDeparturesPrep, exampleJobPrep, exampleMockFollowUp, exampleMockPage, exampleMockResult, exampleMockSession, exampleTimedReview, exampleTimedTest } from "@/lib/mock/fixtures";
 import { CompanyAudit } from "@/components/corporate/audit-view";
 import { CompanyChat, CompanyMessages } from "@/components/corporate/company-messages";
@@ -360,6 +362,45 @@ const exampleSteps: PathStepView[] = [
   },
   { key: "powerbi", title: "One Power BI project", hours: 6, week: 3, closes: "Power BI (weak on your resume)", action: <MarkDone stepId="demo-3" title="Power BI project" done={false} demo /> },
 ];
+
+/** C26 Where you stand: a made-up IT support and security person with level facts, read on a fixed day. */
+const standProfile: Profile = {
+  headline: "IT support and security",
+  totalYearsExperience: 2.75,
+  roles: [
+    {
+      title: "IT Support and Security Associate",
+      employer: "Example Logistics Pvt Ltd",
+      start: "2024-02",
+      end: null,
+      highlights: ["Handled first-line security alerts for 40 users and 3 branches", "Ran monthly vulnerability scans and tracked fixes"],
+    },
+  ],
+  skills: [
+    { name: "Vulnerability scans", lastUsed: null, evidence: ["Ran monthly vulnerability scans and tracked fixes", "Wrote the patch report for each scan"] },
+    { name: "Incident notes", lastUsed: null, evidence: ["Wrote the incident notes template the IT team still uses"] },
+    { name: "Linux", lastUsed: null, evidence: ["Looked after Linux and Windows servers at two branches"] },
+    { name: "Active Directory", lastUsed: null, evidence: [] },
+    { name: "Ticketing", lastUsed: null, evidence: [] },
+  ],
+  education: [],
+  certifications: [],
+  levelFacts: {
+    yearsInThisWork: 2.3,
+    thisWork: "IT support and security",
+    peopleLed: null,
+    peopleLedQuote: null,
+    managesManagers: false,
+    managesManagersQuote: null,
+    budget: null,
+    reportsTo: "IT manager",
+    reportsToQuote: "Reported to the IT manager",
+    scope: "Handled first-line security alerts for 40 users and 3 branches",
+  },
+};
+const standDay = new Date("2026-11-18T00:00:00Z");
+const standPlain = buildStandView(standProfile, { levelStep: null, levelSteppedAt: null, titleLabel: "IT Support and Security Associate" }, standDay);
+const standStepped = buildStandView(standProfile, { levelStep: 1, levelSteppedAt: standDay, titleLabel: null }, standDay);
 
 const exampleProfile: Profile = {
   headline: "Data Analyst",
@@ -1083,6 +1124,17 @@ export default function DesignPage() {
         </div>
         <p className="text-sm text-muted">Practice with Elite on: no daily cap of 10.</p>
         <PracticeView view={{ ...examplePractice, left: null }} sampleFeedback={exampleFeedback} />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-2xl font-semibold">Where you stand (C26)</h2>
+        <p className="text-sm text-muted">
+          Handoff section 4, prototype v55: the level worked out from resume facts (never a title), the L1 to L8 ladder, Not quite right? with one
+          step once, Your strengths with their resume lines, Behind your level, Skills we found and the title picker (a label only). Ink and grey
+          only. Then the same screen after One step up: the move, its date and no more buttons. Example data, so nothing saves.
+        </p>
+        <WhereYouStand view={standPlain} name="Priya" levelNames={levelNames()} steppedAtText={null} />
+        <WhereYouStand view={standStepped} name="Priya" levelNames={levelNames()} steppedAtText="18 Nov 2026" />
       </section>
 
       <section className="flex flex-col gap-4">
