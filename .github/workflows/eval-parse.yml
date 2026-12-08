@@ -6,6 +6,8 @@ name: Parse eval
 # eval resumes, or skills.json (the skill aliases the scorer resolves names through). Board lists, roles, links, copy and
 # package updates do not trigger it (PM 2, 2026-12-08, to keep the $50 eval cap for prompt work). A change to
 # normalizeSkillTerm in src/content/index.ts is not watched, because every role batch edits that file: run it by hand then.
+# src/lib/schemas/gap.ts is not watched either: the eval reads only gapStatus from it, and the free cases.test.ts
+# already checks every eval resume against that schema on each PR.
 # Run the full set by hand (Actions > Parse eval > Run workflow, sample empty) before a prompt change goes live.
 on:
   pull_request:
@@ -16,6 +18,8 @@ on:
       - "src/lib/resume/mask.ts"
       - "src/lib/schemas/profile.ts"
       - "src/lib/schemas/eval-case.ts"
+      - "src/lib/schemas/constants.ts"
+      - "src/lib/cut-text.ts"
       - "src/lib/ai/**"
       - "src/content/skills.json"
       - "src/evals/parse*.ts"
