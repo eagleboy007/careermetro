@@ -2,8 +2,13 @@ name: Parse eval
 
 # Runs the real resume-parse prompt over the synthetic eval resumes (AI-4). It costs about 5 cents a resume
 # (about $17 for the ~370 resumes as of 2026-12-08), so a pull request runs a fixed sample of 40 (about $2), and only when
-# the parser, its prompt or the eval set changes. Run the full set by hand (Actions > Parse eval > Run workflow) before a
-# prompt change goes live.
+# something the parse eval reads changes: the prompts, the parser and its helpers, the AI client code, the eval code, the
+# eval resumes, or skills.json (the skill aliases the scorer resolves names through). Board lists, roles, links, copy and
+# package updates do not trigger it (PM 2, 2026-12-08, to keep the $50 eval cap for prompt work). A change to
+# normalizeSkillTerm in src/content/index.ts is not watched, because every role batch edits that file: run it by hand then.
+# src/lib/schemas/gap.ts is not watched either: the eval reads only gapStatus from it, and the free cases.test.ts
+# already checks every eval resume against that schema on each PR.
+# Run the full set by hand (Actions > Parse eval > Run workflow, sample empty) before a prompt change goes live.
 on:
   pull_request:
     paths:
@@ -12,11 +17,15 @@ on:
       - "src/lib/resume/verify.ts"
       - "src/lib/resume/mask.ts"
       - "src/lib/schemas/profile.ts"
+      - "src/lib/schemas/eval-case.ts"
+      - "src/lib/schemas/constants.ts"
+      - "src/lib/cut-text.ts"
       - "src/lib/ai/**"
-      - "src/content/**"
-      - "package-lock.json"
-      - "src/evals/**"
-      - "fixtures/evals/**"
+      - "src/content/skills.json"
+      - "src/evals/parse*.ts"
+      - "src/evals/cases.ts"
+      - "src/evals/score.ts"
+      - "fixtures/evals/*.json"
   workflow_dispatch:
     inputs:
       sample:
