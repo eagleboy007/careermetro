@@ -7,6 +7,7 @@ import { Suspense } from "react";
 import { PageLoading } from "@/components/app/page-loading";
 import { DeparturesView } from "@/components/departures/departures-view";
 import { DEPARTURES_LEDE } from "@/lib/departures/filter";
+import { expressApplyOn, launchScope } from "@/lib/launch-scope";
 import { PostedJobs } from "@/components/departures/posted-jobs";
 import { mockQuestions, roleProfiles } from "@/content";
 import { JobSearchGate, JobSearchPaused, JobSearchProvider, JobSearchSwitch } from "@/components/job-search/job-search";
@@ -213,7 +214,9 @@ async function DeparturesScreen({ searchParams }: PageProps<"/departures">) {
   // Every read starts at once (docs/plans/perf-pass.md): fit waits only for the analysis, and the posted jobs' states
   // and criteria only for the posted jobs, instead of the whole page waiting for each in turn.
   const analysisRead: Promise<CurrentAnalysis | null> = account ? currentAnalysis(account.id) : Promise.resolve(null);
-  const postedRead = postedJobs(role?.slug);
+  // The launch scope hides Express apply (LEAN_LAUNCH, src/lib/launch-scope.ts): no posted jobs are read or shown then.
+  const applyOn = expressApplyOn(launchScope());
+  const postedRead = applyOn ? postedJobs(role?.slug) : Promise.resolve(null);
   const sharedRead = account ? sharedFor(account.id, params.shared, params.check === "1") : Promise.resolve(null);
   const [analysis, read, board, fit, states, criteria, elite, search, places] = await Promise.all([
     analysisRead,
@@ -252,27 +255,29 @@ async function DeparturesScreen({ searchParams }: PageProps<"/departures">) {
     <JobSearchProvider initialOn={search.on} action={account ? switchJobSearch : undefined}>
       <JobSearchGate paused={<JobSearchPaused title="Departures" lede={DEPARTURES_LEDE} />}>
         <div className="flex flex-col gap-4">
-          {role && read && (
+          {role && (read || !applyOn) && (
             <p className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md bg-surface-2 px-3.5 py-2 text-[0.8rem] text-muted">
               <span>
-                {posted.length ? "Posted jobs for " : "No posted jobs for "}
+                {!applyOn ? "Jobs for " : posted.length ? "Posted jobs for " : "No posted jobs for "}
                 <b className="font-medium text-ink">{role.title}</b>
-                {posted.length ? " only." : " right now."}
+                {!applyOn || posted.length ? " only." : " right now."}
               </span>
               <Link href="/departures" className="font-medium text-ink underline underline-offset-2">
                 Show every job
               </Link>
             </p>
           )}
-          <PostedJobs
-            jobs={posted}
-            report={account ? reportJobAction : undefined}
-            apply={account ? applyAction : undefined}
-            preview={account ? previewAction : undefined}
-            states={states}
-            criteria={criteria}
-            canJoin={suggestedCanJoin(search, indiaDay(new Date()))}
-          />
+          {applyOn && (
+            <PostedJobs
+              jobs={posted}
+              report={account ? reportJobAction : undefined}
+              apply={account ? applyAction : undefined}
+              preview={account ? previewAction : undefined}
+              states={states}
+              criteria={criteria}
+              canJoin={suggestedCanJoin(search, indiaDay(new Date()))}
+            />
+          )}
           {!account && (
             <p className="rounded-md bg-surface-2 px-3.5 py-2 text-[0.8rem] text-muted">
               Example roles and an example person&apos;s fit. Signed in, you see roles from public company job boards and your own saved and applied lists.

@@ -65,8 +65,11 @@ export function InboxView({
   note,
   actions,
   usuallyFree = [],
+  arrivals = true,
 }: {
   threads: InboxThread[];
+  /** False while the launch scope hides Arrivals (LEAN_LAUNCH, read on the server): no "See on Arrivals" link then. */
+  arrivals?: boolean;
   note?: ReactNode;
   actions?: InboxActions;
   /** The person's "Usually free" hours (FR-55), "mon 17:00": the panel edits them and "Ask for times" pre-ticks from them. */
@@ -417,7 +420,7 @@ export function InboxView({
                 </small>
               </div>
               <span className="hidden flex-1 min-[760px]:block" />
-              {current.kind === "application" && !current.found && (
+              {arrivals && current.kind === "application" && !current.found && (
                 <Link href="/arrivals" className={`${ghost} hidden min-[760px]:inline-flex`}>
                   See on Arrivals
                 </Link>

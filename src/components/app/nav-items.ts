@@ -44,5 +44,12 @@ export const MENU_NAV = (["inbox", "corporate", "library", "practice", "mock", "
 export const withJunction = <T extends NavItem>(items: readonly T[], junction: boolean): T[] =>
   items.map((item) => (item.key === "junction" ? { ...item, built: junction } : item));
 
+/**
+ * The launch scope (LEAN_LAUNCH, src/lib/launch-scope.ts) drops hidden sections from every menu. The list is decided on
+ * the server per request and passed down; an empty list leaves the menus as they are.
+ */
+export const withoutHidden = <T extends NavItem>(items: readonly T[], hidden: readonly string[]): T[] =>
+  hidden.length ? items.filter((item) => !hidden.includes(item.key)) : [...items];
+
 /** CareerMetro's own company review page. In the avatar menu only for admins, decided on the server (src/lib/admin). */
 export const ADMIN_LINK = { label: "Admin", href: "/admin/companies", Icon: Shield } as const;

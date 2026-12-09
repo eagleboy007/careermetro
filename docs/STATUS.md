@@ -2,7 +2,7 @@
 
 This page is the current state only: read it first, then the one plan file the task needs. At the end of every task, change it in 2–3 lines in the same PR. Facts carry a PR or doc link. Everything this page held up to 2026-10-31 (each merged feature, test-run fix and feed change, word for word) is in [`docs/plans/status-history-2026-10.md`](plans/status-history-2026-10.md). How to work is in `.claude/skills/careermetro-dev/SKILL.md`.
 
-Last updated: 2026-12-09 (landing copy no longer asks for a role first; sign-in line corrected. Earlier: paid parse eval narrowed, 313 boards, C26 part 5 in PR 330)
+Last updated: 2026-12-09 (launch scope LEAN_LAUNCH hides Arrivals and Express apply in production; landing copy and sign-in line fixed. Earlier: paid parse eval narrowed, 313 boards, C26 part 5 in PR 330)
 
 ## Live (https://careermetro.vercel.app)
 
@@ -22,6 +22,7 @@ Last updated: 2026-12-09 (landing copy no longer asks for a role first; sign-in 
 - CSP: the host allow-list policy is report-only (`src/proxy.ts`, `src/lib/csp.ts`); the walk prints `CSP: none` or each violation. Enforcing waits on the log drain and on Milin (`docs/dev/security-sweep-2026-10-20.md`).
 - Expert review pack (pending item 27): `node scripts/review/build-review-pack.mjs` writes `docs/review/pack/`; every role, certificate and question above waits on it.
 - Junction (FR-61, `docs/plans/junction-plan.md`), parts 1–4: data, rules, moderation and admin rows, `/junction`, post detail, Your posts, the rail, pins and the "Junction posts" switch on Me and `/u`, and the Today tip. All behind `JUNCTION_ENABLED` (off in production; on for CI's e2e build and app server, since build and runtime must agree). Grievance officer Milin Shah, still `placeholder: true`. Part 5 (launch switch) waits on a backup officer, the lawyer and the grievance mailbox.
+- Launch scope (`LEAN_LAUNCH`, `src/lib/launch-scope.ts`, beta readiness item 2): unset means lean in production. Lean hides Arrivals and Express apply from the menus, their pages return not-found, and Departures shows no posted jobs. `0` shows everything. `2` also hides Corporate, Network, Inbox, Market and Timetable, which stay visible until Milin confirms. No data is deleted. Previews, CI and staging stay full.
 - Paid parse eval (`eval-parse.yml`, ~$2 sample on a PR): since 8 Dec it runs only when prompts, the parser and its helpers, `src/lib/ai`, the eval code, the top-level eval resumes or `skills.json` change. Roles, boards, links, copy and package updates no longer trigger it (PR 331 cost $1.92 that way). Run it by hand after a `normalizeSkillTerm` change. Eval spend so far: about $21.13 of the $50 cap.
 - Departures boards: 313 (8 Dec: Sophos and Arkose Labs moved from Lever and Greenhouse to Ashby, checked by the board check; SmartBear, Fospha, Genesis Global, Playpower Labs and ConverseNow.ai dropped after 14 to 36 runs with no India post or a 404. Bazaarvoice removed 2 Nov). The board check passed 50 of Research's 53 non-tech candidates (31 Oct); 40 joined `job-boards.json`. Left out: 3 with no India post, 9 recruiters posting for clients, and EBANX (one stale post). Workable rows are not checked (not one of the four ATS APIs).
 
