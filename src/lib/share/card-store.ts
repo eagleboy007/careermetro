@@ -1,9 +1,10 @@
 import "server-only";
+import { cache } from "react";
 import { randomBytes } from "node:crypto";
 import { and, eq, isNull } from "drizzle-orm";
 import { getDb } from "@/db";
 import { shareCards, users } from "@/db/schema";
-import { destinationTitle } from "@/lib/gaps/destination-title";
+import { publicDestinationTitle } from "@/lib/gaps/destination-title";
 import { indiaToday, provedSkills } from "@/lib/goals/store";
 import { shownLevelOf } from "@/lib/jobs/posting-store";
 import { levelNames } from "@/lib/levels/stand";
@@ -48,6 +49,13 @@ export async function stopSharing(userId: string, db: Db = getDb()): Promise<voi
  * deleted. Built through shareCardFrom only, so the page can't show more than the card's short list.
  */
 export async function shareCardByToken(token: string, db: Db = getDb(), now = new Date()): Promise<ShareCard | null> {
+  return readShareCard(token, db, now);
+}
+
+/** One read per token for a request: the page, its metadata and its image all ask for the same card. */
+export const shareCardForPage = cache((token: string): Promise<ShareCard | null> => readShareCard(token, getDb(), new Date()));
+
+async function readShareCard(token: string, db: Db, now: Date): Promise<ShareCard | null> {
   if (!SHARE_TOKEN.test(token)) return null;
   const [owner] = await db
     .select({ userId: users.id, name: users.name, firstName: users.firstName })
@@ -65,7 +73,7 @@ export async function shareCardByToken(token: string, db: Db = getDb(), now = ne
   const verified = profileCertifications({ proofs: certRows.filter((p) => !p.pending), resume: [], today }).filter((c) => c.status === "verified" && c.expired === null).length;
   return shareCardFrom({
     name: owner.firstName?.trim() || owner.name,
-    destination: real ? destinationTitle(real.analysis.result) : null,
+    destination: real ? publicDestinationTitle(real.analysis.result) : null,
     level: levelId ? { id: levelId, name: levelNames()[levelId].name } : null,
     metSkillIds: real ? real.analysis.result.metSkillIds : null,
     gapSkillIds: real ? real.analysis.result.gaps.map((g) => g.skillId) : null,

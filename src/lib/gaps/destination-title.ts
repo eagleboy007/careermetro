@@ -10,3 +10,12 @@ export function destinationTitle(result: Pick<GapAnalysis, "roleSlug" | "posting
   if (result.posting) return postingLabel(result.posting);
   return roleProfiles.find((r) => r.slug === result.roleSlug)?.title ?? result.roleSlug;
 }
+
+/**
+ * The destination as the public share card names it (docs/plans/linkedin-share-plan.md): a pasted job by its title
+ * only, never its company, which the card must not show.
+ */
+export function publicDestinationTitle(result: Pick<GapAnalysis, "roleSlug" | "posting">): string {
+  if (result.posting) return result.posting.title;
+  return destinationTitle(result);
+}

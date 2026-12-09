@@ -6,7 +6,7 @@ import { connection } from "next/server";
 import { Suspense } from "react";
 import { Logo } from "@/components/ui/logo";
 import { shareCardWords } from "@/lib/share/card";
-import { shareCardByToken } from "@/lib/share/card-store";
+import { shareCardForPage } from "@/lib/share/card-store";
 
 /*
  * A share card (docs/plans/linkedin-share-plan.md part 2, approved by PM 2 for Milin 2026-12-09): the one public page
@@ -20,7 +20,7 @@ export async function generateMetadata({ params }: PageProps<"/c/[token]">): Pro
   // Per request: the card is read from the database, and LinkedIn's preview needs its words in the page head.
   await connection();
   const { token } = await params;
-  const card = await shareCardByToken(token);
+  const card = await shareCardForPage(token);
   if (!card) return { title: "Page not found · CareerMetro", robots: { index: false, follow: false } };
   const { title, line } = shareCardWords(card);
   return {
@@ -47,7 +47,7 @@ export default function ShareCardPage({ params }: PageProps<"/c/[token]">) {
 async function Card({ params }: { params: PageProps<"/c/[token]">["params"] }) {
   await connection();
   const { token } = await params;
-  const card = await shareCardByToken(token);
+  const card = await shareCardForPage(token);
   if (!card) notFound();
   const { title } = shareCardWords(card);
   return (

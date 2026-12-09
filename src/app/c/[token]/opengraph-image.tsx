@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 import { connection } from "next/server";
 import { shareCardWords } from "@/lib/share/card";
-import { shareCardByToken } from "@/lib/share/card-store";
+import { shareCardForPage } from "@/lib/share/card-store";
 
 /*
  * The share card's own preview image for LinkedIn (docs/plans/linkedin-share-plan.md part 2): the card's title and one
@@ -22,7 +22,7 @@ const LINE = "#dce0e8"; // --line
 export default async function Image({ params }: { params: Promise<{ token: string }> }) {
   await connection();
   const { token } = await params;
-  const card = await shareCardByToken(token);
+  const card = await shareCardForPage(token);
   const words = card ? shareCardWords(card) : { title: "CareerMetro", line: "Your next role, one pitstop at a time." };
   return new ImageResponse(
     (

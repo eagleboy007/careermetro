@@ -65,7 +65,11 @@ async function SettingsScreen() {
     weeklyPreviewFor(account.id, now),
     eventsDigestOn(account.id),
     showOnMapFor(account.id),
-    shareTokenFor(account.id),
+    // A side part: if the share card can't be read, its control is left out and the rest of Settings still shows.
+    shareTokenFor(account.id).catch((error: unknown) => {
+      logEvent("error", "share_card_read_failed", errorFields(error));
+      return undefined;
+    }),
   ]);
   // An account saved before first and last name were asked for starts from its full name.
   const names = account.firstName ? { first: account.firstName, last: account.lastName ?? "" } : splitName(account.name);
@@ -105,7 +109,7 @@ async function SettingsScreen() {
       jobSearch={<SettingsJobSearch view={search} today={indiaDay(now)} actions={{ jobSearch: switchJobSearch, notice: saveNotice }} />}
       weekly={week === undefined ? undefined : <WeeklyPreview view={week} name={names.first || null} />}
       digest={<EventsDigestSwitch initial={digestOn} action={eventsDigestAction} />}
-      shareCard={<ShareCardControl token={shareToken} origin={siteOrigin()} actions={{ start: startShareCard, stop: stopShareCard }} />}
+      shareCard={shareToken === undefined ? undefined : <ShareCardControl token={shareToken} origin={siteOrigin()} actions={{ start: startShareCard, stop: stopShareCard }} />}
     />
   );
 }

@@ -2652,10 +2652,6 @@ await step("me editing: add, edit and delete a role, education, a story and inte
   await p.setViewportSize({ width: 1280, height: 900 });
   if (overflow) throw new Error("/me scrolls sideways at 360px with the story form open");
 });
-// Hardening (since PR 240): folded sections (C23) by keyboard. On Me, three interests added with Enter fold the list past
-// three; Enter on "Show 1 more" opens it with focus kept on the button, Space folds it again. View as others opens and
-// closes by keyboard with focus moved to the control that undoes it, and folds its own copy. The resume editor opens one
-// section at a time from its heading buttons. Light, then dark at 390 px after a reload. The interests go in `finally`.
 // LinkedIn share part 2 (docs/plans/linkedin-share-plan.md): Post on LinkedIn asks first, then the card is public to a
 // signed-out visitor with no last name, LinkedIn's share link points at it, and Stop sharing makes the old link 404.
 await step("share card: Post on LinkedIn asks first, the public card signed out, Stop sharing ends the link", async () => {
@@ -2683,7 +2679,9 @@ await step("share card: Post on LinkedIn asks first, the public card signed out,
     if (!robots || !robots.includes("noindex")) throw new Error("share card is not noindex");
     const og = await q.locator('meta[property="og:title"]').getAttribute("content");
     if (!og) throw new Error("share card has no og:title");
-    const image = await q.request.get(BASE + path + "/opengraph-image");
+    const imageUrl = await q.locator('meta[property="og:image"]').first().getAttribute("content");
+    if (!imageUrl || !imageUrl.includes(path)) throw new Error(`share card og:image ${imageUrl}`);
+    const image = await q.request.get(BASE + new URL(imageUrl).pathname + new URL(imageUrl).search);
     if (image.status() !== 200 || !(image.headers()["content-type"] ?? "").includes("image/png")) throw new Error(`share card image ${image.status()}`);
     await shot("share-card-public");
     await share.getByRole("button", { name: "Stop sharing" }).click();
@@ -2697,6 +2695,10 @@ await step("share card: Post on LinkedIn asks first, the public card signed out,
   }
 });
 
+// Hardening (since PR 240): folded sections (C23) by keyboard. On Me, three interests added with Enter fold the list past
+// three; Enter on "Show 1 more" opens it with focus kept on the button, Space folds it again. View as others opens and
+// closes by keyboard with focus moved to the control that undoes it, and folds its own copy. The resume editor opens one
+// section at a time from its heading buttons. Light, then dark at 390 px after a reload. The interests go in `finally`.
 await step("hardening: folded sections by keyboard on Me, View as others and the resume editor, dark at 390 px", async () => {
   const ADDED = ["Hardening chess", "Hardening trekking", "Hardening sketching"];
   const main = p.locator("main").first();
