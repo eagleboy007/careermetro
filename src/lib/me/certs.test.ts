@@ -34,7 +34,15 @@ describe("profileCertifications", () => {
       note: null,
       canCheck: true,
     });
+    expect(c.linkedInAdd).toMatch(/^https:\/\/www\.linkedin\.com\/profile\/add\?startTask=CERTIFICATION_NAME&name=AWS/);
     expect(meCertification.safeParse(c).success).toBe(true);
+  });
+
+  it("offers Add to LinkedIn profile only on a current verified certificate", () => {
+    const [added] = profileCertifications({ proofs: [proof({ issuedOn: "2025-05-01" })], resume: [], today: TODAY });
+    expect(added.linkedInAdd).toBeUndefined();
+    const [old] = profileCertifications({ proofs: [proof({ verifier: "credly", expiresOn: "2020-01-01" })], resume: [], today: TODAY });
+    expect(old.linkedInAdd).toBeUndefined();
   });
 
   it("labels an unchecked or mismatched one Added by you, with the reason for the owner and no link", () => {

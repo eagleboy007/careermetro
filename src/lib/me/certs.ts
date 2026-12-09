@@ -1,6 +1,7 @@
 import { certifications } from "@/content";
 import { readYearMonth } from "@/lib/map/life-layout";
 import { credlyBadgeId, credlyBadgePage } from "@/lib/proofs/credly";
+import { linkedInAddHref } from "./linkedin";
 import { CREDLY_NOTE_MESSAGES } from "@/lib/proofs/messages";
 import type { Certification, CredlyCheckNote, HeldCertification, MeCertification } from "@/lib/schemas";
 
@@ -81,6 +82,10 @@ export function profileCertifications(input: { proofs: ProofCertRow[]; resume: H
         badgeUrl: p.verified && p.badgeId ? credlyBadgePage(p.badgeId) : null,
         note: !p.verified && p.checkNote ? CREDLY_NOTE_MESSAGES[p.checkNote] : null,
         canCheck,
+        // LinkedIn's Add to Profile (docs/plans/linkedin-share-plan.md part 1): verified and current only, never "Added by you".
+        ...(p.verified && p.badgeId && !expired
+          ? { linkedInAdd: linkedInAddHref({ name: cert.name, issuer: cert.issuer, issuedOn: p.issuedOn, expiresOn: p.expiresOn, certUrl: credlyBadgePage(p.badgeId) }) }
+          : {}),
       };
     });
 

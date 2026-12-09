@@ -103,6 +103,11 @@ export const meCertification = z.object({
   note: z.string().max(200).nullable(),
   /** Owner only: it has a Credly badge link we can check. */
   canCheck: z.boolean(),
+  /**
+   * Owner only: LinkedIn's public "Add to Profile" link for a current verified certificate
+   * (docs/plans/linkedin-share-plan.md part 1). Absent otherwise; the public profile never carries it.
+   */
+  linkedInAdd: z.string().max(2000).startsWith("https://www.linkedin.com/profile/add?").optional(),
 });
 
 export const meProfile = z.object({

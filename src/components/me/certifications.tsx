@@ -126,7 +126,7 @@ function CertificationRow({ cert: c, own, addedBy, onCheck }: { cert: MeCertific
           {own && c.note && !verified && <span className="text-[0.76rem] text-muted">{c.note}</span>}
         </div>
       </div>
-      {(c.badgeUrl || (own && c.canCheck)) && (
+      {(c.badgeUrl || (own && (c.canCheck || c.linkedInAdd))) && (
         <div className="flex flex-wrap items-center gap-x-3 pl-[25px]">
           {c.badgeUrl && (
             <a
@@ -138,6 +138,18 @@ function CertificationRow({ cert: c, own, addedBy, onCheck }: { cert: MeCertific
               See the badge on Credly
               <ExternalLink size={13} {...ICON} />
               <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          )}
+          {own && c.linkedInAdd && (
+            <a
+              href={c.linkedInAdd}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-11 items-center gap-1 text-[0.78rem] font-[550] text-muted underline-offset-2 hover:text-ink hover:underline"
+            >
+              Add to LinkedIn profile
+              <ExternalLink size={13} {...ICON} />
+              <span className="sr-only"> (opens LinkedIn in a new tab)</span>
             </a>
           )}
           {own && c.canCheck && (
