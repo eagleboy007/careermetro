@@ -1,3 +1,7 @@
+import { ShareCardControl } from "@/components/share/share-card-control";
+import { siteOrigin } from "@/lib/share/card";
+import { shareTokenFor } from "@/lib/share/card-store";
+import { startShareCard, stopShareCard } from "./share-card-actions";
 import type { Metadata } from "next";
 import { unstable_rethrow } from "next/navigation";
 import { connection } from "next/server";
@@ -51,7 +55,7 @@ async function SettingsScreen() {
   const [account, identity] = await Promise.all([currentAccount(), currentIdentity()]);
   if (!account) return <SettingsView data={exampleSettings} />;
   const now = new Date();
-  const [saved, discovery, network, plan, blocked, search, week, digestOn, onMap] = await Promise.all([
+  const [saved, discovery, network, plan, blocked, search, week, digestOn, onMap, shareToken] = await Promise.all([
     readAccountSettings(account.id, now),
     discoveryFor(account.id, { now }),
     networkSettingsFor(account.id),
@@ -61,6 +65,11 @@ async function SettingsScreen() {
     weeklyPreviewFor(account.id, now),
     eventsDigestOn(account.id),
     showOnMapFor(account.id),
+    // A side part: if the share card can't be read, its control is left out and the rest of Settings still shows.
+    shareTokenFor(account.id).catch((error: unknown) => {
+      logEvent("error", "share_card_read_failed", errorFields(error));
+      return undefined;
+    }),
   ]);
   // An account saved before first and last name were asked for starts from its full name.
   const names = account.firstName ? { first: account.firstName, last: account.lastName ?? "" } : splitName(account.name);
@@ -100,6 +109,7 @@ async function SettingsScreen() {
       jobSearch={<SettingsJobSearch view={search} today={indiaDay(now)} actions={{ jobSearch: switchJobSearch, notice: saveNotice }} />}
       weekly={week === undefined ? undefined : <WeeklyPreview view={week} name={names.first || null} />}
       digest={<EventsDigestSwitch initial={digestOn} action={eventsDigestAction} />}
+      shareCard={shareToken === undefined ? undefined : <ShareCardControl token={shareToken} origin={siteOrigin()} actions={{ start: startShareCard, stop: stopShareCard }} />}
     />
   );
 }

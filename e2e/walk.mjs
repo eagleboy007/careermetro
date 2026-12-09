@@ -1043,7 +1043,7 @@ if (process.env.DATABASE_URL) {
       await p.waitForFunction(() => document.querySelector("fieldset[data-map-share]")?.disabled === false, null, { timeout: 10000 });
       await a11y("on-your-line-me");
       const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-      if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+      if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
       if (data.settings?.showOnMap !== true) throw new Error("the download lacks showOnMap");
       // Bina is a connection, so she is in the Network part of the download (FR-49); the others on the pitstop are not.
       if (/Chetan|Asha Kulkarni/.test(JSON.stringify(data))) throw new Error("the download names other people on the pitstop");
@@ -1965,7 +1965,7 @@ await step("job search: off pauses Departures, Arrivals and Today's board, back 
   await notice.getByText(/^Last working day: /).waitFor({ timeout: 10000 });
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
   const js = data.jobSearch;
-  if (data.exportVersion !== 41 || js?.lookingForAJob !== true || js?.noticeDays !== 60 || js?.resignedOn !== resigned) throw new Error("the download lacks the job search values");
+  if (data.exportVersion !== 42 || js?.lookingForAJob !== true || js?.noticeDays !== 60 || js?.resignedOn !== resigned) throw new Error("the download lacks the job search values");
   await ready("Change").waitFor({ timeout: 10000 });
   await notice.getByRole("button", { name: "Change", exact: true }).click();
   await ready("Stop the countdown").waitFor({ timeout: 10000 });
@@ -2312,7 +2312,7 @@ await step("account settings part 2: username, privacy and pay saved, never on t
 
   // The download has it all.
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-  if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+  if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
   if (data.account.username !== handle || data.account.headline !== "Data work, moving into analytics") throw new Error("download lacks username or headline");
   if (data.pay?.currentLakh !== 4.2 || data.pay?.expectedLakh !== 6) throw new Error("download lacks pay");
   if (data.settings?.visibility !== "signed_in") throw new Error("download lacks privacy settings");
@@ -2470,7 +2470,7 @@ await step("settings columns: message requests off, Open to work in filters Depa
     await p.emulateMedia({ colorScheme: "light" });
 
     const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
     if (data.settings?.messageRequests !== false) throw new Error("the download lacks message requests off");
     if (JSON.stringify(data.settings?.openToWorkIn) !== JSON.stringify(["Remote", "Pune"])) throw new Error("the download lacks Open to work in");
     if (JSON.stringify(data.availability?.usuallyFree) !== JSON.stringify(["mon 17:00", "mon 18:00"])) throw new Error("the download lacks Usually free");
@@ -2634,7 +2634,7 @@ await step("me editing: add, edit and delete a role, education, a story and inte
 
   // The download has what is left: one interest.
   const data = await api(p, "get", BASE + "/api/account/export").then((r) => r.json());
-  if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+  if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
   if (data.interests?.map((x) => x.name).join() !== "Photography" || data.stories?.length || data.meRoles?.length || data.meEducation?.length) throw new Error("the download doesn't match Me");
 
   await p.emulateMedia({ colorScheme: "dark" });
@@ -2652,6 +2652,49 @@ await step("me editing: add, edit and delete a role, education, a story and inte
   await p.setViewportSize({ width: 1280, height: 900 });
   if (overflow) throw new Error("/me scrolls sideways at 360px with the story form open");
 });
+// LinkedIn share part 2 (docs/plans/linkedin-share-plan.md): Post on LinkedIn asks first, then the card is public to a
+// signed-out visitor with no last name, LinkedIn's share link points at it, and Stop sharing makes the old link 404.
+await step("share card: Post on LinkedIn asks first, the public card signed out, Stop sharing ends the link", async () => {
+  await p.goto(BASE + "/me");
+  await settled();
+  const share = p.getByRole("region", { name: "Share your progress" });
+  await share.getByRole("button", { name: "Post on LinkedIn" }).click();
+  await share.getByText(/This makes a public page anyone with the link can open/).waitFor({ timeout: 5000 });
+  await share.getByRole("button", { name: "Make it public" }).click();
+  await share.getByText("Your share card is public. Post it on LinkedIn when you're ready.").waitFor({ timeout: 15000 });
+  const page = await share.getByRole("link", { name: /See your share card/ }).getAttribute("href");
+  const linkedIn = await share.getByRole("link", { name: /Post on LinkedIn/ }).getAttribute("href");
+  const path = new URL(page).pathname;
+  if (!/^\/c\/[A-Za-z0-9_-]{43}$/.test(path)) throw new Error(`share card path ${path}`);
+  if (!linkedIn.startsWith("https://www.linkedin.com/sharing/share-offsite/?url=") || !linkedIn.includes(encodeURIComponent(path))) throw new Error("LinkedIn link");
+  await shot("share-card-on");
+  await a11y("share-card-on");
+  const other = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  try {
+    const q = await other.newPage();
+    const open = await q.goto(BASE + path);
+    if (open.status() !== 200) throw new Error(`share card answered ${open.status()}`);
+    await q.getByText("Share card", { exact: true }).first().waitFor({ timeout: 15000 });
+    const robots = await q.locator('meta[name="robots"]').getAttribute("content");
+    if (!robots || !robots.includes("noindex")) throw new Error("share card is not noindex");
+    const og = await q.locator('meta[property="og:title"]').getAttribute("content");
+    if (!og) throw new Error("share card has no og:title");
+    const imageUrl = await q.locator('meta[property="og:image"]').first().getAttribute("content");
+    if (!imageUrl || !imageUrl.includes(path)) throw new Error(`share card og:image ${imageUrl}`);
+    const image = await q.request.get(BASE + new URL(imageUrl).pathname + new URL(imageUrl).search);
+    if (image.status() !== 200 || !(image.headers()["content-type"] ?? "").includes("image/png")) throw new Error(`share card image ${image.status()}`);
+    await shot("share-card-public");
+    await share.getByRole("button", { name: "Stop sharing" }).click();
+    await share.getByText("You stopped sharing. The old link no longer opens anything.").waitFor({ timeout: 15000 });
+    // notFound() inside the streamed page may come after a 200, so the words are what count.
+    await q.goto(BASE + path);
+    await q.getByText("We can't find that page").waitFor({ timeout: 15000 });
+    if (await q.getByText("Share card", { exact: true }).count()) throw new Error("the stopped share card still shows");
+  } finally {
+    await other.close();
+  }
+});
+
 // Hardening (since PR 240): folded sections (C23) by keyboard. On Me, three interests added with Enter fold the list past
 // three; Enter on "Show 1 more" opens it with focus kept on the button, Space folds it again. View as others opens and
 // closes by keyboard with focus moved to the control that undoes it, and folds its own copy. The resume editor opens one
@@ -3129,7 +3172,7 @@ await step("elite: turn it on from /elite, see it in the menu and on the profile
     await plan.getByRole("link", { name: "See Elite", exact: true }).waitFor();
     await axeOn(q, "elite-settings-free");
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
     if (data.plan?.plan !== "free" || data.plan.eliteSince !== null || data.plan.badgeShown !== false) throw new Error("the download's plan is wrong: " + JSON.stringify(data.plan));
     await q.goto(BASE + "/me");
     await q.getByRole("region", { name: "Your plan" }).getByText("You're on Free", { exact: true }).waitFor({ timeout: 15000 });
@@ -3227,7 +3270,7 @@ await step("mock: the bank opens 5 on Free; with Elite, a timed test and its rev
     await drills.getByText("Show answer").first().waitFor({ timeout: 5000 });
     await axeOn(q, "library-elite-on");
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
     if (data.timedTests?.length !== 1 || typeof data.timedTests[0].right !== "number" || !data.timedTests[0].endedAt) throw new Error("the download's timed test is wrong");
   } finally {
     await ctxM.close();
@@ -3336,7 +3379,7 @@ await step("mock interview: a full round with follow-ups, answered, ended, with 
     await axeOn(q, "mock-interview-feedback");
 
     const data = await api(q, "get", BASE + "/api/account/export").then((r) => r.json());
-    if (data.exportVersion !== 41) throw new Error(`export version ${data.exportVersion}`);
+    if (data.exportVersion !== 42) throw new Error(`export version ${data.exportVersion}`);
     const round = data.mockSessions?.[0];
     if (data.mockSessions?.length !== 1 || round.length !== "full" || !round.endedAt || round.answers?.length !== 3 || !round.summary) throw new Error("the download's mock interview is wrong");
     const ups = round.answers.map((a) => a.followUp);

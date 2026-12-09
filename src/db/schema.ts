@@ -2558,6 +2558,24 @@ export const auditLogs = pgTable(
 );
 
 /**
+ * A share card (docs/plans/linkedin-share-plan.md part 2, approved by PM 2 for Milin 2026-12-09): one opt-in public
+ * page per person at /c/<token>, for "Post on LinkedIn". The token is 32 random bytes in base64url (256 bits) and is
+ * the only way in. "Stop sharing" deletes the row, so the page is gone at once and sharing again makes a new token. The
+ * page shows only what src/lib/share/card.ts builds: never gaps, resume lines, company, pay, contact details or handle.
+ */
+export const shareCards = pgTable(
+  "share_cards",
+  {
+    userId: uuid("user_id")
+      .primaryKey()
+      .references(() => users.id, { onDelete: "cascade" }),
+    token: text("token").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [uniqueIndex("share_cards_token").on(t.token), check("share_cards_token_shape", sql`${t.token} ~ '^[A-Za-z0-9_-]{43}$'`)],
+);
+
+/**
  * Abuse limits shared by every server (H11): one row per limit, keyed hash and fixed window, counting hits. The key is
  * an HMAC of the email or IP, never the value itself. Windows that started over two days ago are deleted by the daily
  * cleanup (clearOldRateLimits, api/cron/cleanup).

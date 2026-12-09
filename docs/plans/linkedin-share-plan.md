@@ -21,3 +21,8 @@ Rules: public LinkedIn links only. No LinkedIn API, no LinkedIn sign-in, no toke
 
 ## Order
 Part 1 as one PR now. Part 2 after PM 2 (or Milin) approves the public card, as one PR with the migration.
+
+## Built (Development 5, 2026-12-09)
+- Part 1: `src/lib/me/linkedin.ts` (`linkedInAddHref`), `linkedInAdd` on `meCertification` (owner only, current verified only), and the link on Me > Certifications.
+- Part 2: migration 0061 `share_cards` (user_id PK, unique token with a shape check, cascade, RLS); `src/lib/share/card.ts` (the card's short list, words, token shape, LinkedIn share link, site origin); `src/lib/share/card-store.ts` (start, stop, read by token; suspended accounts and accounts waiting for deletion get none); public page `src/app/c/[token]` with noindex metadata, og tags and `opengraph-image.tsx`; `ShareCardControl` on Me ("Share your progress") and in Settings > Privacy; the privacy policy section "Your share card" (marked for the legal adviser); Download your data version 42 (`shareCard`).
+- Not done yet: the Map button. Me and Settings cover it for now.

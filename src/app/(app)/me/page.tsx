@@ -25,6 +25,10 @@ import { practiceTrendsFor } from "@/lib/practice/store";
 import { DEFAULT_SETTINGS, type MeProfile, type PlanView } from "@/lib/schemas";
 import { switchEliteBadge } from "../elite/actions";
 import { switchJobSearch } from "../settings/job-search-actions";
+import { ShareCardControl } from "@/components/share/share-card-control";
+import { siteOrigin } from "@/lib/share/card";
+import { shareTokenFor } from "@/lib/share/card-store";
+import { startShareCard, stopShareCard } from "../settings/share-card-actions";
 import { switchShowOnMap } from "../settings/map-share-actions";
 import {
   addInterestAction,
@@ -70,7 +74,7 @@ async function MeScreen() {
     );
   }
   const now = new Date();
-  const [me, saved, practice, plan, searching, storyGoals, onMap] = await Promise.all([
+  const [me, saved, practice, plan, searching, storyGoals, onMap, shareToken] = await Promise.all([
     meFor(account.id, now),
     readAccountSettings(account.id, now),
     // Practice confidence is a side section: if it can't be read, the rest of the profile still shows.
@@ -98,6 +102,11 @@ async function MeScreen() {
       logEvent("error", "map_share_read_failed", errorFields(error));
       return false;
     }),
+    // The share card for "Post on LinkedIn": if it can't be read, the button is left out.
+    shareTokenFor(account.id).catch((error: unknown) => {
+      logEvent("error", "share_card_read_failed", errorFields(error));
+      return undefined;
+    }),
   ]);
   // "On Junction" (FR-61, part 4): your pinned posts and the "Junction posts" switch, only while Junction is on. A side
   // section: if it can't be read, it is left out and the rest of the profile still shows.
@@ -116,6 +125,14 @@ async function MeScreen() {
           ? "Only you can see this page. Pick a username and who can open your profile in Account settings."
           : "Others see only the parts you choose in Account settings. Your resume lines never show. Interests show to anyone who can open your profile."}
       </p>
+      {me && shareToken !== undefined && (
+        <section aria-labelledby="me-share" className="flex flex-col gap-1.5 rounded-lg border border-line bg-surface px-4 py-3">
+          <h2 id="me-share" className="font-sans text-sm font-semibold tracking-normal">
+            Share your progress
+          </h2>
+          <ShareCardControl token={shareToken} origin={siteOrigin()} actions={{ start: startShareCard, stop: stopShareCard }} />
+        </section>
+      )}
       {me && (
         <JobSearchProvider initialOn={searching} action={switchJobSearch}>
           <MeView

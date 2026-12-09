@@ -1,3 +1,4 @@
+import { ShareCardControl } from "@/components/share/share-card-control";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { designGalleryEnabled } from "@/lib/preview";
@@ -861,6 +862,22 @@ export default function DesignPage() {
           story={exampleMe.stories[2]}
           goals={exampleStoryGoals}
         />
+      </section>
+
+      <section className="flex flex-col gap-4">
+        <h2 className="text-2xl font-semibold">Share card (Post on LinkedIn)</h2>
+        <p className="text-sm text-muted">
+          LinkedIn share part 2: the first press asks before the card goes public; then Post on LinkedIn (LinkedIn&apos;s public share link), See your share
+          card and Stop sharing. Example data, so nothing is shared.
+        </p>
+        <div className="grid gap-6 min-[760px]:grid-cols-2">
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <ShareCardControl token={null} origin="https://careermetro.example" />
+          </div>
+          <div className="rounded-lg border border-line bg-surface p-4">
+            <ShareCardControl token={"x".repeat(43)} origin="https://careermetro.example" />
+          </div>
+        </div>
       </section>
 
       <section className="flex flex-col gap-4">

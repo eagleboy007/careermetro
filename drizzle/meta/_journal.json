@@ -428,6 +428,13 @@
       "when": 1792788000000,
       "tag": "0060_resume_level",
       "breakpoints": true
+    },
+    {
+      "idx": 61,
+      "version": "7",
+      "when": 1792874400000,
+      "tag": "0061_share_cards",
+      "breakpoints": true
     }
   ]
 }

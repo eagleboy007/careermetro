@@ -132,6 +132,23 @@ const sections: (LegalSection & { junctionOnly?: true })[] = [
     ),
   },
   {
+    // Share cards (docs/plans/linkedin-share-plan.md part 2, 2026-12-09): NEEDS THE LEGAL ADVISER'S READ, like the rest
+    // of this draft. It is the one page that shows a member to anyone with its link.
+    id: "share-card",
+    heading: "Your share card",
+    body: (
+      <ul>
+        <li>
+          If you press <strong>Post on LinkedIn</strong> and confirm, we make one public page that anyone with its link can open, including people who are
+          not on CareerMetro. It shows your first name, your destination, your level, how many of that role&apos;s skills you have and have proved, and how many
+          of your certificates are verified with Credly. It never shows your gaps, resume, company, pay, contact details or @handle.
+        </li>
+        <li>The link is long and random, and search engines are asked not to list the page. We don&apos;t post anything to LinkedIn for you.</li>
+        <li>Stop sharing, on Me or in Settings, deletes the page at once. Sharing again makes a new link, so an old one never works again.</li>
+      </ul>
+    ),
+  },
+  {
     id: "how-long",
     heading: "How long we keep it",
     body: (
