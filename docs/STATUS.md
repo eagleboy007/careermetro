@@ -2,7 +2,7 @@
 
 This page is the current state only: read it first, then the one plan file the task needs. At the end of every task, change it in 2–3 lines in the same PR. Facts carry a PR or doc link. Everything this page held up to 2026-10-31 (each merged feature, test-run fix and feed change, word for word) is in [`docs/plans/status-history-2026-10.md`](plans/status-history-2026-10.md). How to work is in `.claude/skills/careermetro-dev/SKILL.md`.
 
-Last updated: 2026-12-08 (paid parse eval now runs only on parse-related changes; 7 dead job boards fixed, 313 boards; C26 part 5 merged in PR 330)
+Last updated: 2026-12-09 (landing copy no longer asks for a role first; sign-in line corrected. Earlier: paid parse eval narrowed, 313 boards, C26 part 5 in PR 330)
 
 ## Live (https://careermetro.vercel.app)
 
@@ -12,7 +12,7 @@ Last updated: 2026-12-08 (paid parse eval now runs only on parse-related changes
 - **Employer:** Corporate steps 1–7, Express apply, "Let companies find me", Find people (T44), verified current job by work email (FR-47).
 - **Admin:** `/admin/reports` with removal tools (FR-45, FR-46), `/admin/library`, company review, event suggestions (kept as `pending` only).
 - **Platform:** RLS on every table; hardening H1–H12 except H7; the daily Departures feed over `src/content/job-boards.json` (313 boards of the 500 cap, `FEED_LIMITS`); feed health in `job_feed_boards`, `/api/health` and the 6-hourly smoke; app email through Resend; CI e2e walk plus the max-data oversize check (T150).
-- **Switched off until keys arrive:** real sign-in (preview uses a test user; emailed code with the Supabase values, Google once `GOOGLE_SIGNIN=1`), company sign-up, join and re-check codes and the current-job check (`RESEND_API_KEY`, `EMAIL_FROM`, `NAME_HASH_KEY`; `dev/email-sender-steps.md`), find-people, phone sharing, and photo and certificate upload. `/privacy` and `/terms` are drafts behind the preview gate until the legal adviser approves them.
+- **Sign-in:** live in production since 25 Oct (emailed code through Resend, `RESEND_API_KEY` and `EMAIL_FROM` set). Google sign-in stays off until `GOOGLE_SIGNIN=1` (Milin wants a separate CareerMetro Google account first). On 9 Dec, production `/api/health` named no missing `CRON_SECRET`, `NAME_HASH_KEY` or `IP_HASH_KEY`, so work-email checks, phone sharing and Find people are no longer held back by keys. Not checked again since October: company sign-up, join and re-check codes, photo and certificate upload, and whether `/privacy` and `/terms` are still drafts behind the preview gate (they wait on the legal adviser).
 
 ## In progress
 
