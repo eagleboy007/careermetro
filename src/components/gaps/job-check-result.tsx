@@ -5,6 +5,7 @@ import { ConfirmKeyword, KeywordAnnouncer } from "@/components/resume/confirm-ke
 import { StatusChip } from "@/components/ui/status-chip";
 import { istDayWords } from "@/lib/day-words";
 import type { JobCheckView } from "@/lib/jobs/groups";
+import { SKILL_MATCH_NOTE, skillMatchPercent } from "@/lib/jobs/skill-match";
 import { AddGoal, RemoveCheck, type GoalState } from "./job-check-actions";
 
 
@@ -74,6 +75,7 @@ export function JobCheckResult({
   demo?: boolean;
 }) {
   const asked = check.covered.length + check.alsoGoals.length + check.onlyThisJob.length;
+  const match = skillMatchPercent(check.covered.length, asked);
   // Keywords this posting asks for that the resume doesn't name at all (FR-34): the person can confirm they have one.
   const unnamed = [...check.alsoGoals, ...check.onlyThisJob].filter((s) => s.status === "missing").length;
   const confirm = (s: { skillId: string; skillName: string; status: string }) =>
@@ -94,11 +96,20 @@ export function JobCheckResult({
           {check.title} <span className="font-normal text-muted">at</span> {check.company}
         </h3>
         <p className="font-mono text-xs text-muted">Checked {istDayWords(check.createdAt, { year: true })}</p>
-        <p className="text-sm">
-          {asked === 0
-            ? "This posting asks for no skills we can check yet."
-            : `You cover ${check.covered.length} of the ${asked} skills this job asks for.`}
-        </p>
+        {match === null ? (
+          <p className="text-sm">This posting asks for no skills we can check yet.</p>
+        ) : (
+          <p className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 text-sm">
+            <span>
+              <span className="font-mono text-xs uppercase tracking-wider text-muted">Skill match</span>{" "}
+              <b className="font-semibold">{match}%</b>
+            </span>
+            <span>
+              · You cover {check.covered.length} of the {asked} {asked === 1 ? "skill" : "skills"} this job asks for.
+            </span>
+            <span className="w-full text-xs text-muted">{SKILL_MATCH_NOTE}</span>
+          </p>
+        )}
         {unnamed > 0 && profileVersion !== null && (
           <p className="text-sm text-muted">
             {unnamed === 1 ? "One skill marked Missing isn't named" : `${unnamed} skills marked Missing aren't named`} on your resume, and screening software

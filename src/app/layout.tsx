@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(site),
   title: "CareerMetro",
   description:
-    "Upload your resume, pick a target role, and see the exact skills you are missing, with a short path to close them.",
+    "Upload your resume to see where you stand, the exact skills you are missing for where you want to go next, and a short path to close them.",
 };
 
 // viewport-fit=cover lets fixed bars pad for the phone home indicator (safe-area insets).
