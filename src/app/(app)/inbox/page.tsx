@@ -1,3 +1,4 @@
+import { hiddenSections, launchScope } from "@/lib/launch-scope";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { unstable_rethrow } from "next/navigation";
@@ -54,6 +55,7 @@ async function Inbox({ searchParams }: PageProps<"/inbox">) {
     <InboxView
       threads={threads}
       usuallyFree={usuallyFree}
+      arrivals={!hiddenSections(launchScope()).includes("arrivals")}
       actions={{
         send: sendInboxMessage,
         accept: acceptInboxRequest,

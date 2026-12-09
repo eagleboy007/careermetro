@@ -12,6 +12,7 @@ import type { ReportReason } from "@/lib/schemas/inbox";
 import { deadlinesFor } from "@/lib/legal-timings";
 import { notificationView, notifyInput, openNotificationsInput, type NotificationExport, type NotifyInput } from "@/lib/schemas/notifications";
 import { LIMITS, takeShared } from "@/lib/shared-limit";
+import { hiddenPath, launchScope } from "@/lib/launch-scope";
 import { APPLICATION_KINDS, hrefFor, relativeTime, sentenceFor } from "./rules";
 import type { NotificationView } from "./types";
 
@@ -166,6 +167,7 @@ const applicationOf = sql`${applications.id} = coalesce(${notifications.applicat
 export async function notificationsFor(userId: string, deps: Deps = {}): Promise<NotificationView[]> {
   const db = deps.db ?? getDb();
   const now = deps.now ?? new Date();
+  const scope = launchScope();
   const rows = await db
     .select({
       id: notifications.id,
@@ -222,7 +224,9 @@ export async function notificationsFor(userId: string, deps: Deps = {}): Promise
       reportReason: reason ? REPORT_REASON_LABELS[reason] : null,
       decideBy: r.reportDecideBy ?? (reason && r.reportedAt ? deadlinesFor(reason, r.reportedAt).decideBy : null),
     };
-    const view = notificationView.safeParse({ id: r.id, kind: r.kind, text: sentenceFor(facts), href: hrefFor(facts), when: relativeTime(r.createdAt, now), isNew: r.readAt === null });
+    // A link into a section the launch scope hides (LEAN_LAUNCH: Arrivals) would land on not-found, so it opens Today.
+    const href = hrefFor(facts);
+    const view = notificationView.safeParse({ id: r.id, kind: r.kind, text: sentenceFor(facts), href: hiddenPath(href.split("?")[0], scope) ? "/today" : href, when: relativeTime(r.createdAt, now), isNew: r.readAt === null });
     // A row that doesn't fit (a name too long, say) is left out rather than failing the panel; logged by kind only.
     if (!view.success) logEvent("warn", "notification_unshown", { kind: r.kind });
     return view.success ? [view.data] : [];
