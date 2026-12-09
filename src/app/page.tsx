@@ -19,7 +19,7 @@ export default function Home() {
         <p className="font-mono text-xs uppercase tracking-wider text-muted">For job seekers in India</p>
         <h1 className="text-4xl font-semibold leading-[1.05] sm:text-6xl">Know exactly what stands between you and the job.</h1>
         <p className="text-lg text-muted">
-          Upload your resume and pick the role you want. CareerMetro shows the specific skills you are missing and a short,
+          Upload your resume. CareerMetro shows where you stand, the specific skills you are missing for where you want to go next, and a short,
           free path to close them.
         </p>
       </section>
