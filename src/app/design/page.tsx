@@ -867,7 +867,7 @@ export default function DesignPage() {
         <h2 className="text-2xl font-semibold">Certifications on a profile</h2>
         <p className="text-sm text-muted">
           Pending item 13: from accepted certificates and the resume. The owner sees every one, the reason a Credly check didn&apos;t verify one, an
-          expired one marked, and Check with Credly (example data, so nothing is checked). Others see at most 5 current ones: Verified with Credly
+          expired one marked, Check with Credly (example data, so nothing is checked) and Add to LinkedIn profile on a current verified one. Others see at most 5 current ones: Verified with Credly
           first, with the public badge link, then Added by the person.
         </p>
         <div className="grid gap-6 min-[760px]:grid-cols-2">
