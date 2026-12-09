@@ -229,8 +229,8 @@ describe.skipIf(!db)("notifications (database)", () => {
     const b = await person("Yusuf");
     await requestConnection(b, a, "same_line", deps());
     const data = await exportAccountData(a, db! as never);
-    expect(EXPORT_VERSION).toBe(41);
-    expect(data!.exportVersion).toBe(41);
+    expect(EXPORT_VERSION).toBe(42);
+    expect(data!.exportVersion).toBe(42);
     expect(data!.notifications.map((x) => notificationExport.parse(x))).toEqual([{ kind: "connection_request", created_at: now.toISOString(), read_at: null }]);
     expect(JSON.stringify(data!.notifications)).not.toContain(tag);
 

@@ -2656,6 +2656,47 @@ await step("me editing: add, edit and delete a role, education, a story and inte
 // three; Enter on "Show 1 more" opens it with focus kept on the button, Space folds it again. View as others opens and
 // closes by keyboard with focus moved to the control that undoes it, and folds its own copy. The resume editor opens one
 // section at a time from its heading buttons. Light, then dark at 390 px after a reload. The interests go in `finally`.
+// LinkedIn share part 2 (docs/plans/linkedin-share-plan.md): Post on LinkedIn asks first, then the card is public to a
+// signed-out visitor with no last name, LinkedIn's share link points at it, and Stop sharing makes the old link 404.
+await step("share card: Post on LinkedIn asks first, the public card signed out, Stop sharing ends the link", async () => {
+  await p.goto(BASE + "/me");
+  await settled();
+  const share = p.getByRole("region", { name: "Share your progress" });
+  await share.getByRole("button", { name: "Post on LinkedIn" }).click();
+  await share.getByText(/This makes a public page anyone with the link can open/).waitFor({ timeout: 5000 });
+  await share.getByRole("button", { name: "Make it public" }).click();
+  await share.getByText("Your share card is public. Post it on LinkedIn when you're ready.").waitFor({ timeout: 15000 });
+  const page = await share.getByRole("link", { name: /See your share card/ }).getAttribute("href");
+  const linkedIn = await share.getByRole("link", { name: /Post on LinkedIn/ }).getAttribute("href");
+  const path = new URL(page).pathname;
+  if (!/^\/c\/[A-Za-z0-9_-]{43}$/.test(path)) throw new Error(`share card path ${path}`);
+  if (!linkedIn.startsWith("https://www.linkedin.com/sharing/share-offsite/?url=") || !linkedIn.includes(encodeURIComponent(path))) throw new Error("LinkedIn link");
+  await shot("share-card-on");
+  await a11y("share-card-on");
+  const other = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  try {
+    const q = await other.newPage();
+    const open = await q.goto(BASE + path);
+    if (open.status() !== 200) throw new Error(`share card answered ${open.status()}`);
+    await q.getByText("Share card", { exact: true }).first().waitFor({ timeout: 15000 });
+    const robots = await q.locator('meta[name="robots"]').getAttribute("content");
+    if (!robots || !robots.includes("noindex")) throw new Error("share card is not noindex");
+    const og = await q.locator('meta[property="og:title"]').getAttribute("content");
+    if (!og) throw new Error("share card has no og:title");
+    const image = await q.request.get(BASE + path + "/opengraph-image");
+    if (image.status() !== 200 || !(image.headers()["content-type"] ?? "").includes("image/png")) throw new Error(`share card image ${image.status()}`);
+    await shot("share-card-public");
+    await share.getByRole("button", { name: "Stop sharing" }).click();
+    await share.getByText("You stopped sharing. The old link no longer opens anything.").waitFor({ timeout: 15000 });
+    // notFound() inside the streamed page may come after a 200, so the words are what count.
+    await q.goto(BASE + path);
+    await q.getByText("We can't find that page").waitFor({ timeout: 15000 });
+    if (await q.getByText("Share card", { exact: true }).count()) throw new Error("the stopped share card still shows");
+  } finally {
+    await other.close();
+  }
+});
+
 await step("hardening: folded sections by keyboard on Me, View as others and the resume editor, dark at 390 px", async () => {
   const ADDED = ["Hardening chess", "Hardening trekking", "Hardening sketching"];
   const main = p.locator("main").first();

@@ -77,6 +77,7 @@ export function SettingsView({
   jobSearch,
   weekly,
   digest,
+  shareCard,
 }: {
   data: SettingsData;
   discoveryActions?: DiscoveryActions;
@@ -91,6 +92,8 @@ export function SettingsView({
   weekly?: ReactNode;
   /** "Send me this week's events" (EventsDigestSwitch, Timetable PR 5), saved apart from the draft; example data without it. */
   digest?: ReactNode;
+  /** The share card for "Post on LinkedIn" (ShareCardControl), with Stop sharing; left out on example data. */
+  shareCard?: ReactNode;
 }) {
   return (
     <div className="-mx-4 -mt-6 grid min-[760px]:grid-cols-[220px_minmax(0,1fr)]">
@@ -157,6 +160,13 @@ export function SettingsView({
           <PrivacyFields />
           <FindMeSwitch initial={data.peopleCanFind} action={data.editable ? findMe : undefined} />
           <MapShareSwitch initial={data.showOnMap} action={data.editable ? mapShare : undefined} legend />
+          {shareCard && (
+            <div className="flex flex-col gap-1">
+              <p className="text-[0.9rem] font-semibold">Share card</p>
+              <p className="text-[0.8rem] text-muted">One public page for posting on LinkedIn. Stop sharing deletes it, and sharing again makes a new link.</p>
+              {shareCard}
+            </div>
+          )}
           <WhoSeesWhat />
           <BlockedPeople people={data.blockedPeople} unblock={data.editable ? unblockPerson : undefined} />
           <CompanyDiscovery data={data.discovery} actions={data.editable ? discoveryActions : undefined} />
