@@ -8,7 +8,7 @@ import { StreakChip } from "@/components/today/streak-chip";
 import { Logo } from "@/components/ui/logo";
 import type { OpenNotifications } from "@/lib/notifications/types";
 import { NotificationsBell } from "./notifications-bell";
-import { ADMIN_LINK, MENU_NAV, TAB_NAV as TABS, TOP_NAV as TOP, withJunction, type NavItem } from "./nav-items";
+import { ADMIN_LINK, MENU_NAV, TAB_NAV as TABS, TOP_NAV as TOP, withJunction, withoutHidden, type NavItem } from "./nav-items";
 
 export type ShellUser = {
   name: string;
@@ -50,6 +50,7 @@ export function AppShell({
   embedded = false,
   openNotifications,
   junction = false,
+  hidden = [],
 }: {
   user: ShellUser | null;
   children: ReactNode;
@@ -58,9 +59,11 @@ export function AppShell({
   openNotifications?: OpenNotifications;
   /** JUNCTION_ENABLED, read on the server: Junction is a link only while it is on, and "Soon" otherwise. */
   junction?: boolean;
+  /** Sections the launch scope hides (LEAN_LAUNCH, read on the server): left out of every menu. */
+  hidden?: readonly string[];
 }) {
-  const TOP_NAV = withJunction(TOP, junction);
-  const TAB_NAV = withJunction(TABS, junction);
+  const TOP_NAV = withoutHidden(withJunction(TOP, junction), hidden);
+  const TAB_NAV = withoutHidden(withJunction(TABS, junction), hidden);
   const path = usePathname();
   const active = (item: NavItem) => path === item.href || path.startsWith(`${item.href}/`);
   return (
@@ -79,8 +82,8 @@ export function AppShell({
           <div className="ml-auto flex items-center gap-2.5">
             {user?.showStreak && <StreakChip days={user.streakDays} todayCounted={user.todayCounted} />}
             {user && <NotificationsBell count={user.notificationsNew ?? 0} open={openNotifications} />}
-            <InboxLink unread={user?.inboxUnread ?? 0} active={path === "/inbox" || path.startsWith("/inbox/")} />
-            {user ? <AvatarMenu user={user} /> : <span aria-hidden="true" className="size-9 rounded-full bg-surface-2" />}
+            {!hidden.includes("inbox") && <InboxLink unread={user?.inboxUnread ?? 0} active={path === "/inbox" || path.startsWith("/inbox/")} />}
+            {user ? <AvatarMenu user={user} hidden={hidden} /> : <span aria-hidden="true" className="size-9 rounded-full bg-surface-2" />}
           </div>
         </div>
       </header>
@@ -89,7 +92,7 @@ export function AppShell({
         aria-label="Main tabs"
         className={`${embedded ? "absolute" : "fixed"} inset-x-0 bottom-0 z-20 border-t border-line bg-surface pb-[env(safe-area-inset-bottom)] min-[760px]:hidden`}
       >
-        <ul className="grid grid-cols-5">
+        <ul className={`grid ${TAB_NAV.length === 4 ? "grid-cols-4" : "grid-cols-5"}`}>
           {TAB_NAV.map((item) => (
             <li key={item.key}>
               <TabLink item={item} active={active(item)} />
@@ -177,7 +180,7 @@ function TabLink({ item, active }: { item: NavItem; active: boolean }) {
   );
 }
 
-function AvatarMenu({ user }: { user: ShellUser }) {
+function AvatarMenu({ user, hidden }: { user: ShellUser; hidden: readonly string[] }) {
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const menuId = useId();
@@ -269,7 +272,7 @@ function AvatarMenu({ user }: { user: ShellUser }) {
               {user.elite ? "Elite is on" : "Elite, free in the beta"}
             </Link>
           </li>
-          {MENU_NAV.map((item) =>
+          {withoutHidden(MENU_NAV, hidden).map((item) =>
             item.built ? (
               <li key={item.key}>
                 <Link href={item.href} onClick={() => setOpen(false)} aria-current={path === item.href ? "page" : undefined} className={`${row} hover:bg-surface-2`}>

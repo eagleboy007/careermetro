@@ -23,6 +23,7 @@ import { openNotificationsAction } from "./notifications/actions";
 import { eliteOnRequest, jobSearchForRequest } from "@/lib/request-reads";
 import { unreadCount } from "@/lib/inbox/types";
 import { exampleName, exampleStreak } from "@/lib/today/fixtures";
+import { hiddenSections, launchScope } from "@/lib/launch-scope";
 import { junctionEnabled, signedInPreviewEnabled } from "@/lib/preview";
 import { errorFields, logEvent } from "@/lib/log";
 
@@ -100,7 +101,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
       notificationsNew,
     };
     return (
-      <AppShell user={user} openNotifications={openNotificationsAction} junction={junctionEnabled()}>
+      <AppShell user={user} openNotifications={openNotificationsAction} junction={junctionEnabled()} hidden={hiddenSections(launchScope())}>
         {children}
       </AppShell>
     );
@@ -119,7 +120,7 @@ async function Shell({ children }: { children: React.ReactNode }) {
     };
   }
   return (
-    <AppShell user={user} junction={junctionEnabled()}>
+    <AppShell user={user} junction={junctionEnabled()} hidden={hiddenSections(launchScope())}>
       {children}
     </AppShell>
   );

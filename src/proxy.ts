@@ -4,6 +4,7 @@ import { authConfig } from "@/lib/auth/config";
 import { cspReportOnly, vercelToolbarAllowed } from "@/lib/csp";
 import { refreshSession } from "@/lib/auth/proxy-session";
 import { TEST_USER_COOKIE, testSignInEnabled, testUserIdentity } from "@/lib/auth/test-user";
+import { hiddenPath, launchScope } from "@/lib/launch-scope";
 import { junctionEnabled, signedInPreviewEnabled } from "@/lib/preview";
 
 /** Signed-in screens and the sign-in flow. Add new signed-in routes here. */
@@ -50,6 +51,7 @@ function notFoundKeeping(request: NextRequest, response?: NextResponse): NextRes
  * - Elsewhere it refreshes the sign-in session (the only place a refresh can be saved), sends signed-out visitors
  *   from signed-in screens to /sign-in and signed-in visitors from the home page to /today.
  * - Junction answers not-found, before any auth work, unless JUNCTION_ENABLED is "1" (src/lib/preview.ts).
+ * - Sections the launch scope hides (LEAN_LAUNCH, src/lib/launch-scope.ts; Arrivals in production) answer not-found too.
  * - The admin pages answer not-found to everyone but an admin (src/lib/admin/access.ts): signed out included, so the
  *   page never shows it exists. The page and its actions check again themselves.
  */
@@ -77,6 +79,8 @@ async function route(request: NextRequest): Promise<NextResponse> {
     return under(path, SIGNED_IN_PREFIXES) ? new NextResponse(null, { status: 404 }) : NextResponse.next();
   }
   if (under(path, JUNCTION_PREFIXES) && !junctionEnabled()) return notFoundKeeping(request);
+  // The launch scope (src/lib/launch-scope.ts): sections hidden at launch answer not-found; their data stays.
+  if (hiddenPath(path, launchScope())) return notFoundKeeping(request);
   const { response, signedIn: withProvider, identity: providerIdentity } = await refreshSession(request);
   // Until the real sign-in has its keys, previews use the stand-in test user instead.
   if (!authConfig() && !testSignInEnabled()) return adminPage ? notFoundKeeping(request, response) : response;

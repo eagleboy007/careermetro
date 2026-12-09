@@ -147,6 +147,28 @@ describe("proxy", () => {
     expect((await proxy(req("/junction", cookie))).headers.get("x-middleware-next")).toBe("1");
   });
 
+  it("answers the sections the launch scope hides with the normal not-found page (LEAN_LAUNCH)", async () => {
+    const rewrittenTo = (r: Response) => r.headers.get("x-middleware-rewrite");
+    const notFound = `https://careermetro.test${NOT_FOUND_PATH}`;
+    vi.stubEnv("TODAY_PREVIEW", "1");
+    vi.stubEnv("NEXT_PUBLIC_SUPABASE_URL", "");
+    refresh.mockResolvedValue({ response: NextResponse.next(), signedIn: false });
+    const cookie = testUserCookie({ email: "asha@example.com", name: "Asha" });
+    // Production with LEAN_LAUNCH unset is lean: Arrivals is hidden, Inbox (still pending Milin's call) is not.
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("LEAN_LAUNCH", "");
+    for (const p of ["/arrivals", "/arrivals/x"]) expect(rewrittenTo(await proxy(req(p, cookie)))).toBe(notFound);
+    expect(rewrittenTo(await proxy(req("/inbox", cookie)))).not.toBe(notFound);
+    vi.stubEnv("LEAN_LAUNCH", "2");
+    expect(rewrittenTo(await proxy(req("/inbox", cookie)))).toBe(notFound);
+    vi.stubEnv("LEAN_LAUNCH", "0");
+    expect(rewrittenTo(await proxy(req("/arrivals", cookie)))).not.toBe(notFound);
+    // Previews are full unless the setting says otherwise.
+    vi.stubEnv("VERCEL_ENV", "preview");
+    vi.stubEnv("LEAN_LAUNCH", "");
+    expect(rewrittenTo(await proxy(req("/arrivals", cookie)))).not.toBe(notFound);
+  });
+
   it("sends the report-only CSP on every answer, with the Vercel Toolbar's hosts only on a preview's own hosts, decided per request (T118)", async () => {
     const policy = (r: Response) => r.headers.get("Content-Security-Policy-Report-Only");
     const onPreview = (host: string, path = "/start") => new NextRequest(new URL(path, `https://${host}`));
