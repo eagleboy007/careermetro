@@ -3,6 +3,8 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 
 const refresh = vi.hoisted(() => vi.fn());
 vi.mock("@/lib/auth/proxy-session", () => ({ refreshSession: refresh }));
+const cardExists = vi.hoisted(() => vi.fn());
+vi.mock("@/lib/share/card-exists", () => ({ shareCardExists: cardExists }));
 
 import { NextResponse } from "next/server";
 import { TEST_USER_COOKIE, testUserCookie } from "@/lib/auth/test-user";
@@ -20,6 +22,7 @@ describe("proxy", () => {
   afterEach(() => {
     vi.unstubAllEnvs();
     refresh.mockReset();
+    cardExists.mockReset();
   });
 
   it("answers 404 for signed-in screens in production without the preview flag, and refreshes no session", async () => {
@@ -167,6 +170,26 @@ describe("proxy", () => {
     vi.stubEnv("VERCEL_ENV", "preview");
     vi.stubEnv("LEAN_LAUNCH", "");
     expect(rewrittenTo(await proxy(req("/arrivals", cookie)))).not.toBe(notFound);
+  });
+
+  it("answers a stopped or unknown share card with the not-found page before rendering, so it is a real 404 (T185)", async () => {
+    const rewrittenTo = (r: Response) => r.headers.get("x-middleware-rewrite");
+    const notFound = `https://careermetro.test${NOT_FOUND_PATH}`;
+    const token = "a".repeat(43);
+    vi.stubEnv("VERCEL_ENV", "production");
+    vi.stubEnv("TODAY_PREVIEW", "1");
+    cardExists.mockResolvedValue(false);
+    expect(rewrittenTo(await proxy(req(`/c/${token}`)))).toBe(notFound);
+    expect(rewrittenTo(await proxy(req(`/c/${token}/opengraph-image`)))).toBe(notFound);
+    expect(cardExists).toHaveBeenCalledWith(token);
+    cardExists.mockResolvedValue(true);
+    const live = await proxy(req(`/c/${token}`));
+    expect(rewrittenTo(live)).toBeNull();
+    expect(live.headers.get("x-middleware-next")).toBe("1");
+    // A database that can't be read leaves it to the page, as before.
+    cardExists.mockRejectedValue(new Error("down"));
+    expect((await proxy(req(`/c/${token}`))).headers.get("x-middleware-next")).toBe("1");
+    expect(refresh).not.toHaveBeenCalled();
   });
 
   it("sends the report-only CSP on every answer, with the Vercel Toolbar's hosts only on a preview's own hosts, decided per request (T118)", async () => {

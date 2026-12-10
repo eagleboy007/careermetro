@@ -73,6 +73,7 @@ function withReportOnlyCsp(request: NextRequest, response: NextResponse): NextRe
 
 async function route(request: NextRequest): Promise<NextResponse> {
   const path = request.nextUrl.pathname;
+  if (under(path, SHARE_CARD_PREFIXES)) return shareCardRoute(request, path);
   const adminPage = under(path, ADMIN_PREFIXES);
   if (!signedInPreviewEnabled()) {
     if (adminPage) return notFoundKeeping(request);
@@ -94,6 +95,27 @@ async function route(request: NextRequest): Promise<NextResponse> {
   }
   if (signedIn && (path === "/" || path === "/sign-in")) return redirectKeeping(response, new URL("/today", request.url));
   return response;
+}
+
+/** Share card pages and their preview image (docs/plans/linkedin-share-plan.md part 2). */
+const SHARE_CARD_PREFIXES = ["/c"];
+
+/**
+ * A share card answers a real 404 when its card is gone or never was (T185): the page reads the card inside Suspense,
+ * where notFound() comes after a 200 has gone out, and LinkedIn keeps a preview for a 200. The read is loaded only for
+ * these paths. If the database can't be read, the page decides as before.
+ */
+async function shareCardRoute(request: NextRequest, path: string): Promise<NextResponse> {
+  const token = path.split("/")[2] ?? "";
+  try {
+    const { shareCardExists } = await import("@/lib/share/card-exists");
+    if (!(await shareCardExists(token))) return notFoundKeeping(request);
+  } catch (error) {
+    // Loaded here so the log module (and the SDK error classes it reads) stays out of every other request's proxy.
+    const { errorFields, logEvent } = await import("@/lib/log");
+    logEvent("error", "share_card_check_failed", errorFields(error));
+  }
+  return NextResponse.next();
 }
 
 export const config = {

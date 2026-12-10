@@ -2686,8 +2686,9 @@ await step("share card: Post on LinkedIn asks first, the public card signed out,
     await shot("share-card-public");
     await share.getByRole("button", { name: "Stop sharing" }).click();
     await share.getByText("You stopped sharing. The old link no longer opens anything.").waitFor({ timeout: 15000 });
-    // notFound() inside the streamed page may come after a 200, so the words are what count.
-    await q.goto(BASE + path);
+    // The proxy checks the card before rendering (T185), so a stopped link is a real 404, with the not-found words.
+    const gone = await q.goto(BASE + path);
+    if (gone.status() !== 404) throw new Error(`stopped share card answered ${gone.status()}`);
     await q.getByText("We can't find that page").waitFor({ timeout: 15000 });
     if (await q.getByText("Share card", { exact: true }).count()) throw new Error("the stopped share card still shows");
   } finally {
