@@ -5,7 +5,6 @@ import { cspReportOnly, vercelToolbarAllowed } from "@/lib/csp";
 import { refreshSession } from "@/lib/auth/proxy-session";
 import { TEST_USER_COOKIE, testSignInEnabled, testUserIdentity } from "@/lib/auth/test-user";
 import { hiddenPath, launchScope } from "@/lib/launch-scope";
-import { errorFields, logEvent } from "@/lib/log";
 import { junctionEnabled, signedInPreviewEnabled } from "@/lib/preview";
 
 /** Signed-in screens and the sign-in flow. Add new signed-in routes here. */
@@ -112,6 +111,8 @@ async function shareCardRoute(request: NextRequest, path: string): Promise<NextR
     const { shareCardExists } = await import("@/lib/share/card-exists");
     if (!(await shareCardExists(token))) return notFoundKeeping(request);
   } catch (error) {
+    // Loaded here so the log module (and the SDK error classes it reads) stays out of every other request's proxy.
+    const { errorFields, logEvent } = await import("@/lib/log");
     logEvent("error", "share_card_check_failed", errorFields(error));
   }
   return NextResponse.next();
