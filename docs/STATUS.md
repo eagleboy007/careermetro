@@ -2,7 +2,7 @@
 
 This page is the current state only: read it first, then the one plan file the task needs. At the end of every task, change it in 2–3 lines in the same PR. Facts carry a PR or doc link. Everything this page held up to 2026-10-31 (each merged feature, test-run fix and feed change, word for word) is in [`docs/plans/status-history-2026-10.md`](plans/status-history-2026-10.md). How to work is in `.claude/skills/careermetro-dev/SKILL.md`.
 
-Last updated: 2026-12-10 (T185: stopped share links are a real 404. 9 Dec: LinkedIn share card and Add to LinkedIn profile; job check skill match %; launch scope LEAN_LAUNCH hides Arrivals and Express apply in production; landing copy and sign-in line fixed. Earlier: paid parse eval narrowed, 313 boards, C26 part 5 in PR 330)
+Last updated: 2026-12-10 (e2e walk covers the C26 front door: Where next, Decide later to Set your destination, pasted-job destination from L6. T185: stopped share links are a real 404. 9 Dec: LinkedIn share card and Add to LinkedIn profile; job check skill match %; launch scope LEAN_LAUNCH hides Arrivals and Express apply in production; landing copy and sign-in line fixed. Earlier: paid parse eval narrowed, 313 boards, C26 part 5 in PR 330)
 
 ## Live (https://careermetro.vercel.app)
 

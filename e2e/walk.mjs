@@ -2144,6 +2144,93 @@ const marketIsLive = async () => {
     .first()
     .waitFor();
 };
+// C26 sign-up, the beta's front door (Testing round 4 coverage gap): a senior person (a synthetic eval persona the mock
+// parse returns, 18 years, so L6 or up) sees Where next? on Where you stand, chooses Decide later, and Today asks them
+// to Set your destination. From there Paste a job description opens the destination page (L6 and up only); a fixture
+// posting, read by the mock AI, becomes the destination and the Map opens with the line drawn to it.
+await step("C26 front door: Where next, Decide later to Set your destination, then a pasted job as the destination from L6", async () => {
+  const persona = JSON.parse(readFileSync(new URL("../fixtures/evals/ciso-senior.json", import.meta.url), "utf8"));
+  const posting = JSON.parse(readFileSync(new URL("../fixtures/job-postings/example-analytics-data-analyst.json", import.meta.url), "utf8"));
+  const { Document, Packer, Paragraph } = await import("docx");
+  const doc = new Document({ sections: [{ children: persona.resumeText.split("\n").map((t) => new Paragraph(t)) }] });
+  const file = `${new URL("./results/", import.meta.url).pathname}front-door-senior.docx`;
+  const { writeFileSync } = await import("node:fs");
+  writeFileSync(file, await Packer.toBuffer(doc));
+  const ctx3 = await b.newContext({ viewport: { width: 1280, height: 900 }, reducedMotion: "reduce" });
+  const q = await ctx3.newPage();
+  q.on("pageerror", (e) => problems.push(`pageerror@${q.url()}: ${e.message.slice(0, 200)}`));
+  q.on("console", (m) => consoleError(m) && problems.push(`console@${q.url()}: ${m.text().slice(0, 200)}`));
+  q.on("response", (r) => r.status() >= 500 && problems.push(`${r.status()} ${r.request().method()} ${r.url()}`));
+  const qSettled = () => q.getByText(/Comparing your resume|Building your path|Loading…/).first().waitFor({ state: "detached", timeout: 60000 }).catch(() => {});
+  try {
+    await q.goto(BASE + "/today");
+    await q.waitForURL(/\/sign-in/);
+    await q.locator('input[name="name"]').fill(persona.resumeText.split("|")[0].trim());
+    await q.locator('input[name="email"]').fill(`frontdoor-${testEmail}`);
+    await q.locator('form button[type="submit"]').last().click();
+    await q.waitForURL(/\/sign-up\/finish/, { timeout: 15000 });
+    await q.locator('input[name="age"]').check();
+    await q.locator("form", { has: q.locator('input[name="age"]') }).locator('button[type="submit"]').click();
+    await q.waitForURL(/\/today/, { timeout: 15000 });
+    await q.goto(BASE + "/start");
+    await q.locator('input[type="file"]').setInputFiles(file);
+    for (const c of await q.locator('input[type="checkbox"]').all()) await c.check().catch(() => {});
+    await q.locator('button[type="submit"]').click();
+    await q.waitForURL(/\/resume\/[0-9a-f-]+\/stand$/, { timeout: 30000 });
+    const resumeId = /\/resume\/([0-9a-f-]+)\/stand$/.exec(q.url())[1];
+    await qSettled();
+
+    // Where you stand: L6 or up, and Where next? with its three choices.
+    const ladder = q.getByRole("list", { name: "Levels L1 to L8" });
+    const marked = (await ladder.locator('[aria-current="step"]').innerText()).trim();
+    if (!/L[678]/.test(marked)) throw new Error(`an 18-year resume stands at ${marked}, expected L6 or up`);
+    const next = q.getByRole("region", { name: "Where next?" });
+    await next.waitFor({ timeout: 10000 });
+    for (const choice of [/^Paste a job description/, /^Pick from roles near your level/, /^Decide later/]) await next.getByRole("button", { name: choice }).waitFor({ timeout: 5000 });
+    await a11yOn(q, "front-door-where-next");
+
+    // Decide later: Today asks for a destination, with both ways to choose; paste goes to the destination page from L6.
+    await next.getByRole("button", { name: /^Decide later/ }).click();
+    await q.waitForURL(/\/today$/, { timeout: 15000 });
+    await qSettled();
+    const card = q.getByRole("region", { name: "Set your destination" });
+    await card.waitFor({ timeout: 15000 });
+    await card.getByText("No line yet").waitFor();
+    if ((await card.getByRole("link", { name: "See roles near your level" }).getAttribute("href")) !== `/resume/${resumeId}/stand#where-next`) throw new Error("See roles near your level doesn't lead to Where next");
+    const paste = card.getByRole("link", { name: "Paste a job description" });
+    if ((await paste.getAttribute("href")) !== `/resume/${resumeId}/job/destination`) throw new Error(`Paste a job description leads to ${await paste.getAttribute("href")}, not the destination page`);
+    await q.screenshot({ path: `${OUT}${String(++i).padStart(2, "0")}-front-door-set-destination.png`, fullPage: true });
+    await a11yOn(q, "front-door-set-destination");
+
+    // The pasted job, read by the mock AI, becomes the destination; the Map opens with the line to it.
+    await paste.click();
+    await q.waitForURL(new RegExp(`/resume/${resumeId}/job/destination$`), { timeout: 15000 });
+    await q.getByLabel("Company", { exact: true }).fill(posting.company);
+    await q.getByLabel("Job title", { exact: true }).fill(posting.title);
+    await q.getByLabel("Job posting", { exact: true }).fill(posting.text);
+    await q.getByRole("button", { name: "Read this job" }).click();
+    await q.waitForURL(new RegExp(`/resume/${resumeId}/job/destination/[0-9a-f-]+$`), { timeout: 60000 });
+    await qSettled();
+    await q.getByRole("heading", { name: "Make this job your destination" }).waitFor({ timeout: 15000 });
+    const role = q.getByLabel("Closest role");
+    if (!(await role.inputValue())) {
+      const first = await role.locator("option").nth(1).getAttribute("value");
+      if (!first) throw new Error("no closest role to choose");
+      await role.selectOption(first);
+    }
+    await a11yOn(q, "front-door-posting-destination");
+    await q.getByRole("button", { name: "Make this my destination" }).click();
+    await q.waitForURL(/\/map$/, { timeout: 30000 });
+    await qSettled();
+    if (!(await q.content()).includes(posting.title)) throw new Error("the Map doesn't name the pasted job");
+    await q.goto(BASE + "/today");
+    await qSettled();
+    if (await q.getByRole("region", { name: "Set your destination" }).count()) throw new Error("Today still asks for a destination");
+  } finally {
+    await ctx3.close();
+  }
+});
+
 await step("market: live counts, no example label or pay, search, open a state, a thin one says Not enough data", async () => {
   await p.goto(BASE + "/today");
   await settled();
