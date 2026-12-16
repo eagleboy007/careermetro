@@ -56,14 +56,6 @@
     "addedOn": "2026-10-20"
   },
   {
-    "company": "bswift India",
-    "ats": "greenhouse",
-    "token": "bswiftindia",
-    "careersUrl": "https://job-boards.greenhouse.io/bswiftindia",
-    "addedBy": "Development",
-    "addedOn": "2026-10-20"
-  },
-  {
     "company": "Sigmoid",
     "ats": "greenhouse",
     "token": "sigmoid",
@@ -380,14 +372,6 @@
     "ats": "ashby",
     "token": "aiprise",
     "careersUrl": "https://jobs.ashbyhq.com/aiprise",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-20"
-  },
-  {
-    "company": "SpotOn",
-    "ats": "ashby",
-    "token": "spoton",
-    "careersUrl": "https://jobs.ashbyhq.com/spoton",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-20"
   },
@@ -1520,14 +1504,6 @@
     "addedOn": "2026-10-26"
   },
   {
-    "company": "Spotify",
-    "ats": "lever",
-    "token": "spotify",
-    "careersUrl": "https://jobs.lever.co/spotify",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-26"
-  },
-  {
     "company": "Couchbase",
     "ats": "greenhouse",
     "token": "couchbaseinc",
@@ -1540,14 +1516,6 @@
     "ats": "greenhouse",
     "token": "airtrunk",
     "careersUrl": "https://job-boards.greenhouse.io/airtrunk",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-26"
-  },
-  {
-    "company": "Grafana Labs",
-    "ats": "greenhouse",
-    "token": "grafanalabs",
-    "careersUrl": "https://job-boards.greenhouse.io/grafanalabs",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-26"
   },
@@ -2076,14 +2044,6 @@
     "ats": "greenhouse",
     "token": "harborglobal",
     "careersUrl": "https://job-boards.greenhouse.io/harborglobal",
-    "addedBy": "Data research (checked by the board check)",
-    "addedOn": "2026-10-30"
-  },
-  {
-    "company": "Liberis",
-    "ats": "greenhouse",
-    "token": "liberis",
-    "careersUrl": "https://job-boards.greenhouse.io/liberis",
     "addedBy": "Data research (checked by the board check)",
     "addedOn": "2026-10-30"
   },
