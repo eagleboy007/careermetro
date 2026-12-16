@@ -5670,7 +5670,7 @@
   },
   {
     "title": "Learn the architecture: Introducing CoreSight debug and trace",
-    "url": "https://developer.arm.com/documentation/102520",
+    "url": "https://developer.arm.com/documentation/102520/latest/",
     "provider": "Arm",
     "kind": "docs",
     "skillIds": [
@@ -6762,13 +6762,13 @@
   },
   {
     "title": "AutoSys Learning Path: Getting Started with AutoSys Job Creation",
-    "url": "https://techdocs.broadcom.com/us/en/ca-enterprise-software/intelligent-automation/autosys-workload-automation/24-2-00/getting-started/learning-autosys/autosys-education-and-training/lp-getting-started-with-autosys-job-creation.html",
-    "provider": "Broadcom",
+    "url": "https://academy.broadcom.com/learning-paths/getting-started-with-autosys-job-creation",
+    "provider": "Broadcom Academy",
     "kind": "course",
     "skillIds": [
       "batch-scheduling"
     ],
-    "minutes": 180,
+    "minutes": 360,
     "free": true
   },
   {
@@ -7048,14 +7048,14 @@
     "free": true
   },
   {
-    "title": "Kaggle Learn: Computer Vision",
-    "url": "https://www.kaggle.com/learn/computer-vision",
-    "provider": "Kaggle",
+    "title": "Introduction to computer vision concepts",
+    "url": "https://learn.microsoft.com/en-us/training/modules/introduction-computer-vision/",
+    "provider": "Microsoft Learn",
     "kind": "course",
     "skillIds": [
       "computer-vision"
     ],
-    "minutes": 240,
+    "minutes": 45,
     "free": true
   },
   {
@@ -9618,17 +9618,6 @@
     "free": true
   },
   {
-    "title": "SWGDE Best Practices for Computer Forensic Acquisitions",
-    "url": "https://www.swgde.org/wp-content/uploads/2024/03/2023-06-15-SWGDE-Best-Practices-for-Computer-Forensic-Acquisitions-17-F-002-2.0.pdf",
-    "provider": "SWGDE",
-    "kind": "docs",
-    "skillIds": [
-      "forensic-evidence-handling"
-    ],
-    "minutes": 45,
-    "free": true
-  },
-  {
     "title": "dbt Semantic Layer",
     "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-semantic-layer",
     "provider": "dbt Labs",
@@ -10086,14 +10075,14 @@
     "free": true
   },
   {
-    "title": "Tools & Resources for Salesforce B2C Commerce Developers",
-    "url": "https://trailhead.salesforce.com/content/learn/modules/b2c-developer-resources-and-tools",
-    "provider": "Salesforce Trailhead",
-    "kind": "course",
+    "title": "Get Started with B2C Commerce (developer workflow)",
+    "url": "https://developer.salesforce.com/docs/commerce/sfra/guide/developer-workflow.html",
+    "provider": "Salesforce Developers",
+    "kind": "docs",
     "skillIds": [
       "salesforce-b2c-commerce"
     ],
-    "minutes": 80,
+    "minutes": 60,
     "free": true
   },
   {
@@ -13264,17 +13253,6 @@
     "free": true
   },
   {
-    "title": "Fact sheet: Employer value proposition (February 2019)",
-    "url": "https://cct.mycpd.co.za/SABPP/FactSheets/2019/fact-sheet_february-2019_wit.pdf",
-    "provider": "SABPP (South African Board for People Practices)",
-    "kind": "docs",
-    "skillIds": [
-      "employer-branding"
-    ],
-    "minutes": 20,
-    "free": true
-  },
-  {
     "title": "Free employer branding courses (EBAx)",
     "url": "https://universumglobal.com/resources/news-press/free-employer-branding-courses",
     "provider": "Universum Employer Branding Academy",
@@ -15543,17 +15521,6 @@
     "free": true
   },
   {
-    "title": "Learn with Us: e-filing tutorial videos",
-    "url": "https://www.incometax.gov.in/iec/foportal/help/all-topics/videos",
-    "provider": "Income Tax Department",
-    "kind": "video",
-    "skillIds": [
-      "income-tax-compliance"
-    ],
-    "minutes": 90,
-    "free": true
-  },
-  {
     "title": "e-Proceedings User Manual",
     "url": "https://www.incometax.gov.in/iec/foportal/help/respond-to-e-proceedings",
     "provider": "Income Tax Department",
@@ -15832,17 +15799,6 @@
     "title": "Lok Adalats",
     "url": "https://nalsa.gov.in/lok-adalats/",
     "provider": "NALSA",
-    "kind": "docs",
-    "skillIds": [
-      "npa-recovery-legal"
-    ],
-    "minutes": 15,
-    "free": true
-  },
-  {
-    "title": "Debts Recovery Tribunals / Debts Recovery Appellate Tribunals",
-    "url": "https://financialservices.gov.in/drt-drat",
-    "provider": "Department of Financial Services",
     "kind": "docs",
     "skillIds": [
       "npa-recovery-legal"
@@ -16591,32 +16547,6 @@
     "kind": "docs",
     "skillIds": [
       "cics"
-    ],
-    "minutes": 30,
-    "free": true
-  },
-  {
-    "title": "Qualification file: Medical Sales Representative (LFS/Q0401)",
-    "url": "https://www.nqr.gov.in/qualification/file/Qualification%20File_Medical%20Sales%20Representative_15%20feb2023.pdf",
-    "provider": "NCVET National Qualifications Register",
-    "kind": "docs",
-    "skillIds": [
-      "medical-detailing",
-      "chemist-stockist-coverage",
-      "field-call-reporting",
-      "prescription-generation"
-    ],
-    "minutes": 45,
-    "free": true
-  },
-  {
-    "title": "Qualification file: Retail Chemist Prescription Audit",
-    "url": "https://nqr.gov.in/qualification/file/MCr3%20Qualification%20file%20Retail%20Chemist%20prescription%20Audit%2012%20December%202023.pdf",
-    "provider": "NCVET National Qualifications Register",
-    "kind": "docs",
-    "skillIds": [
-      "prescription-generation",
-      "chemist-stockist-coverage"
     ],
     "minutes": 30,
     "free": true
@@ -20853,14 +20783,14 @@
     "free": true
   },
   {
-    "title": "Introducing Bills of Material (BOMs)",
-    "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana/introducing-bills-of-material-boms-",
+    "title": "Exploring Basic Data for Manufacturing and Product Management in SAP S/4HANA (material BOMs units)",
+    "url": "https://learning.sap.com/courses/exploring-basic-data-for-manufacturing-and-product-management-in-sap-s-4hana",
     "provider": "SAP Learning",
     "kind": "course",
     "skillIds": [
       "bom-management"
     ],
-    "minutes": 45,
+    "minutes": 720,
     "free": true
   },
   {
@@ -22647,17 +22577,6 @@
     "free": true
   },
   {
-    "title": "SAS Programming 1: Essentials (free e-learning)",
-    "url": "https://www.sas.com/sas/training/offers/sas-programming-course/overview.html",
-    "provider": "SAS",
-    "kind": "course",
-    "skillIds": [
-      "sas-programming"
-    ],
-    "minutes": 1260,
-    "free": true
-  },
-  {
     "title": "SAS free online training",
     "url": "https://www.sas.com/en_us/training/offers/free-training.html",
     "provider": "SAS",
@@ -23611,17 +23530,6 @@
     "free": true
   },
   {
-    "title": "FIDIC Red Book 2017: Variations (training slides)",
-    "url": "https://events.development.asia/system/files/d2-s03-fidic-redbook-2017-variations-dinesh.pdf",
-    "provider": "Asian Development Bank (Development Asia)",
-    "kind": "docs",
-    "skillIds": [
-      "construction-contract-conditions"
-    ],
-    "minutes": 30,
-    "free": true
-  },
-  {
     "title": "NHAI model agreement (modified, 2022): change of scope and payment clauses",
     "url": "https://nhai.gov.in/nhai/sites/default/files/2020/Modified%20DCA%2022.07.2022.pdf",
     "provider": "National Highways Authority of India",
@@ -23665,18 +23573,6 @@
       "construction-contract-conditions"
     ],
     "minutes": 30,
-    "free": true
-  },
-  {
-    "title": "Civil special conditions of contract (cement and steel wastage limits)",
-    "url": "https://tenders.bhel.com/sites/default/files/civil-special-conditions-of-contract-1607752712.pdf",
-    "provider": "BHEL",
-    "kind": "docs",
-    "skillIds": [
-      "material-reconciliation",
-      "construction-contract-conditions"
-    ],
-    "minutes": 45,
     "free": true
   },
   {
@@ -25604,17 +25500,6 @@
     "free": true
   },
   {
-    "title": "Medicare Billing: CMS-1500 web-based training",
-    "url": "https://www.cms.gov/Outreach-and-Education/MLN/WBT/MLN4462429-MLN-WBT-1500/1500/splash/index.html",
-    "provider": "CMS Medicare Learning Network",
-    "kind": "course",
-    "skillIds": [
-      "charge-entry-claim-submission"
-    ],
-    "minutes": 60,
-    "free": true
-  },
-  {
     "title": "Medicare Claims Processing Manual, Chapter 26: Form CMS-1500 data set",
     "url": "https://www.hhs.gov/guidance/sites/default/files/hhs-guidance-documents/CMS/clm104c26.pdf",
     "provider": "CMS via HHS.gov",
@@ -26016,21 +25901,6 @@
       "housekeeping-chemical-safety"
     ],
     "minutes": 45,
-    "free": true
-  },
-  {
-    "title": "Participant Handbook: Guest Service Associate (Housekeeping)",
-    "url": "https://scpwd.in/pdf/PH_Guest%20Service%20Associate%20(Housekeeping)%20(Divyangjan.pdf",
-    "provider": "Skill Council for Persons with Disability (THSC-aligned)",
-    "kind": "course",
-    "skillIds": [
-      "room-inspection-standards",
-      "linen-inventory-control",
-      "public-area-cleaning",
-      "housekeeping-chemical-safety",
-      "lost-and-found-handling"
-    ],
-    "minutes": 480,
     "free": true
   },
   {
@@ -26841,18 +26711,6 @@
     "free": true
   },
   {
-    "title": "Test and design for testability (ELEC 5250/6250 slides)",
-    "url": "https://eng.auburn.edu/~nelsovp/courses/elec5250_6250/slides/Test_DFT.pdf",
-    "provider": "Auburn University",
-    "kind": "docs",
-    "skillIds": [
-      "dft-scan-atpg",
-      "dft-boundary-scan-ijtag"
-    ],
-    "minutes": 90,
-    "free": true
-  },
-  {
     "title": "Memory testing: MBIST, BIRA and BISR",
     "url": "https://www.design-reuse.com/articles/45915/memory-testing-self-repair-mechanism.html",
     "provider": "Design & Reuse",
@@ -27001,17 +26859,6 @@
     "free": true
   },
   {
-    "title": "Lab 3: inverter layout, DRC, extraction and LVS in Virtuoso",
-    "url": "https://www2.seas.gwu.edu/~vlsi/ece218/SPRING/reference/lab3_inverter_layout.pdf",
-    "provider": "George Washington University",
-    "kind": "practice",
-    "skillIds": [
-      "analog-custom-layout"
-    ],
-    "minutes": 120,
-    "free": true
-  },
-  {
     "title": "Cadence layout tutorial (EECE 7248)",
     "url": "https://ece.northeastern.edu/courses/eece7248/2019fa/Cadence/Tutorial_Layoutl.pdf",
     "provider": "Northeastern University",
@@ -27075,17 +26922,6 @@
       "finfet-layout"
     ],
     "minutes": 1200,
-    "free": true
-  },
-  {
-    "title": "Data converter design in FinFET processes (DesignWare technical bulletin)",
-    "url": "https://synopsys.com/designware-ip/technical-bulletin/data-converters-design-dwtb-q217.html",
-    "provider": "Synopsys",
-    "kind": "docs",
-    "skillIds": [
-      "finfet-layout"
-    ],
-    "minutes": 15,
     "free": true
   },
   {
@@ -32071,17 +31907,6 @@
     "free": true
   },
   {
-    "title": "Substance 3D Designer: Getting started",
-    "url": "https://experienceleague.adobe.com/en/docs/substance-3d-designer/using/getting-started/getting-started",
-    "provider": "Adobe",
-    "kind": "docs",
-    "skillIds": [
-      "pbr-texturing"
-    ],
-    "minutes": 30,
-    "free": true
-  },
-  {
     "title": "The PBR Guide, Part 2 (practical texturing, metal/roughness)",
     "url": "https://www.adobe.com/learn/substance-3d-designer/web/the-pbr-guide-part-2",
     "provider": "Adobe",
@@ -32823,40 +32648,6 @@
       "odoo-functional-apps"
     ],
     "minutes": 160,
-    "free": true
-  },
-  {
-    "title": "MX.3: Integrated Capital Markets Solution",
-    "url": "https://www.murex.com/en/solutions/mx3-leading-integrated-capital-markets-solution",
-    "provider": "Murex",
-    "kind": "docs",
-    "skillIds": [
-      "murex-platform"
-    ],
-    "minutes": 15,
-    "free": true
-  },
-  {
-    "title": "Smart Technology for Capital Markets (MX.3 platform architecture)",
-    "url": "https://murex.com/en/solutions/smart-technology-capital-markets",
-    "provider": "Murex",
-    "kind": "docs",
-    "skillIds": [
-      "murex-platform"
-    ],
-    "minutes": 15,
-    "free": true
-  },
-  {
-    "title": "MX.3 Enterprise Risk and Regulatory Suite",
-    "url": "https://murex.com/en/insights/mx3-enterprise-risk-and-regulatory-suite",
-    "provider": "Murex",
-    "kind": "docs",
-    "skillIds": [
-      "murex-platform",
-      "market-risk-pnl"
-    ],
-    "minutes": 15,
     "free": true
   },
   {
