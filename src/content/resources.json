@@ -9618,17 +9618,6 @@
     "free": true
   },
   {
-    "title": "SWGDE Best Practices for Computer Forensic Acquisitions",
-    "url": "https://www.swgde.org/wp-content/uploads/2024/03/2023-06-15-SWGDE-Best-Practices-for-Computer-Forensic-Acquisitions-17-F-002-2.0.pdf",
-    "provider": "SWGDE",
-    "kind": "docs",
-    "skillIds": [
-      "forensic-evidence-handling"
-    ],
-    "minutes": 45,
-    "free": true
-  },
-  {
     "title": "dbt Semantic Layer",
     "url": "https://docs.getdbt.com/docs/use-dbt-semantic-layer/dbt-semantic-layer",
     "provider": "dbt Labs",
@@ -25912,21 +25901,6 @@
       "housekeeping-chemical-safety"
     ],
     "minutes": 45,
-    "free": true
-  },
-  {
-    "title": "Participant Handbook: Guest Service Associate (Housekeeping)",
-    "url": "https://scpwd.in/pdf/PH_Guest%20Service%20Associate%20(Housekeeping)%20(Divyangjan.pdf",
-    "provider": "Skill Council for Persons with Disability (THSC-aligned)",
-    "kind": "course",
-    "skillIds": [
-      "room-inspection-standards",
-      "linen-inventory-control",
-      "public-area-cleaning",
-      "housekeeping-chemical-safety",
-      "lost-and-found-handling"
-    ],
-    "minutes": 480,
     "free": true
   },
   {
