@@ -10086,14 +10086,14 @@
     "free": true
   },
   {
-    "title": "Salesforce B2C Commerce for Developers",
-    "url": "https://trailhead.salesforce.com/content/learn/modules/cc-digital-for-developers",
-    "provider": "Salesforce Trailhead",
-    "kind": "course",
+    "title": "Get Started with B2C Commerce (developer workflow)",
+    "url": "https://developer.salesforce.com/docs/commerce/sfra/guide/developer-workflow.html",
+    "provider": "Salesforce Developers",
+    "kind": "docs",
     "skillIds": [
       "salesforce-b2c-commerce"
     ],
-    "minutes": 45,
+    "minutes": 60,
     "free": true
   },
   {
@@ -32674,17 +32674,6 @@
       "odoo-functional-apps"
     ],
     "minutes": 160,
-    "free": true
-  },
-  {
-    "title": "MX.3: Murex's integrated capital markets platform",
-    "url": "https://www.murex.com/en/mx3",
-    "provider": "Murex",
-    "kind": "docs",
-    "skillIds": [
-      "murex-platform"
-    ],
-    "minutes": 15,
     "free": true
   },
   {
